@@ -6,49 +6,29 @@
 <title>Cognitive Learning - Tuition Center</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
 /*=====================================================
         PART 1 - ROOT, RESET & HEADER
 ======================================================*/
 
-/*===============================
-  ROOT VARIABLES
-================================*/
-
 :root{
-
-    /* Colors */
     --primary:#06184b;
     --secondary:#0d6efd;
     --accent:#facc15;
-
     --white:#ffffff;
     --light:#f8fbff;
     --dark:#111827;
     --text:#555555;
-
-    /* Layout */
     --container:1200px;
     --section-padding:80px;
-
-    /* Border Radius */
     --radius:18px;
-
-    /* Shadow */
     --shadow:0 12px 30px rgba(0,0,0,.08);
-
-    /* Navigation */
     --nav-height:72px;
-
-    /* Transition */
     --transition:.35s ease;
-
 }
 
-
-/*===============================
-  RESET
-================================*/
+/* RESET */
 
 *,
 *::before,
@@ -64,406 +44,460 @@ html{
 }
 
 body{
-
-    font-family:
-    "Segoe UI",
-    Tahoma,
-    Geneva,
-    Verdana,
-    sans-serif;
-
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
     background:#fff;
-
     color:var(--dark);
-
     overflow-x:hidden;
-
     line-height:1.6;
-
 }
 
 img{
-
     display:block;
-
     width:100%;
-
 }
 
 a{
-
     text-decoration:none;
-
     color:inherit;
-
 }
 
 button{
-
     font-family:inherit;
-
     cursor:pointer;
-
     border:none;
-
     transition:var(--transition);
-
 }
 
 ul{
-
     list-style:none;
-
 }
 
-
-/*=========================================
-        GLOBAL SECTION SPACING
-=========================================*/
+/* GLOBAL SECTION SPACING */
 
 section{
-
     width:100%;
-
     max-width:1280px;
-
     margin:35px auto;
-
     padding:70px 35px;
-
     border-radius:24px;
-
     overflow:hidden;
-
 }
-
-/* Container */
 
 .container{
-
     width:100%;
-
     max-width:1180px;
-
     margin:auto;
-
 }
-
-/* Large Laptop */
 
 @media(max-width:1200px){
-
-section{
-
-    max-width:95%;
-
-    padding:65px 30px;
-
+    section{
+        max-width:95%;
+        padding:65px 30px;
+    }
 }
-
-}
-
-/* Laptop */
 
 @media(max-width:992px){
-
-section{
-
-    max-width:94%;
-
-    padding:60px 28px;
-
-    margin:30px auto;
-
+    section{
+        max-width:94%;
+        padding:60px 28px;
+        margin:30px auto;
+    }
 }
-
-}
-
-/* Tablet */
 
 @media(max-width:768px){
-
-section{
-
-    max-width:95%;
-
-    padding:55px 25px;
-
-    margin:25px auto;
-
-    border-radius:20px;
-
+    section{
+        max-width:95%;
+        padding:55px 25px;
+        margin:25px auto;
+        border-radius:20px;
+    }
 }
-
-}
-
-/* Mobile */
 
 @media(max-width:480px){
-
-section{
-
-    max-width:94%;
-
-    padding:45px 18px;
-
-    margin:20px auto;
-
-    border-radius:18px;
-
+    section{
+        max-width:94%;
+        padding:45px 18px;
+        margin:20px auto;
+        border-radius:18px;
+    }
 }
-
-}
-
-/* Small Mobile */
 
 @media(max-width:375px){
-
-section{
-
-    max-width:95%;
-
-    padding:40px 15px;
-
+    section{
+        max-width:95%;
+        padding:40px 15px;
+    }
 }
 
-}
 /*===============================
   HEADER
 ================================*/
 
 header{
-
     position:fixed;
-
     top:0;
-
     left:0;
-
     width:100%;
-
     height:var(--nav-height);
-
     background:#fff;
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
-
     padding:0 40px;
-
     box-shadow:0 4px 20px rgba(0,0,0,.08);
-
     z-index:1000;
-
 }
 
-/* Logo */
-
 .logo-container{
-
     display:flex;
-
     align-items:center;
-
     gap:12px;
-
 }
 
 .logo-img{
-
     width:80px;
-
     height:auto;
-
 }
 
 .logo-text{
-
     font-size:14px;
-
     font-weight:700;
-
     line-height:1.2;
-
     color:var(--primary);
-
 }
 
 /* Desktop Navigation */
 
 nav{
-
     display:flex;
-
     align-items:center;
-
     gap:10px;
-
 }
 
 nav a{
-
     padding:10px 16px;
-
     border-radius:10px;
-
     font-weight:600;
-
     transition:var(--transition);
-
 }
 
 nav a:hover{
-
     background:#eef5ff;
-
     color:var(--secondary);
-
 }
 
-/*=========================================
-            HAMBURGER BUTTON
-=========================================*/
+/* HAMBURGER BUTTON */
 
 #menuBtn{
-
     display:none;
-
     width:46px;
-
     height:46px;
-
     border:none;
-
-      font-size:28px;
-
+    font-size:28px;
     cursor:pointer;
-
     transition:.3s;
-
 }
-
-
-
-/* Tablet */
 
 @media(max-width:768px){
+    #menuBtn{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+}
 
-#menuBtn{
+/* RESPONSIVE HEADER */
 
-    display:flex;
+@media(max-width:992px){
+    header{
+        padding:0 25px;
+    }
 
-    justify-content:center;
+    nav{
+        gap:5px;
+    }
 
+    nav a{
+        padding:8px 12px;
+        font-size:15px;
+    }
+}
+
+@media(max-width:768px){
+    nav{
+        display:none;
+    }
+
+    #menuBtn{
+        display:block;
+    }
+
+    .logo-img{
+        width:48px;
+    }
+
+    .logo-text{
+        font-size:15px;
+    }
+
+    header{
+        padding:0 20px;
+    }
+}
+
+@media(max-width:480px){
+    header{
+        height:68px;
+    }
+
+    .logo-img{
+        width:80px;
+    }
+
+    .logo-text{
+        font-size:14px;
+    }
+
+    #menuBtn{
+        font-size:28px;
+    }
+
+    #mobileMenu{
+        top:68px;
+    }
+}
+
+/*=====================================================
+             TEACHER LOGIN BUTTON
+======================================================*/
+
+.teacher-login-btn{
+    display:inline-flex;
     align-items:center;
-
-}
-
-}
-
-/*====================================================
-              RESPONSIVE HEADER
-====================================================*/
-
-/* Laptop */
-
-@media (max-width:992px){
-
-header{
-
-    padding:0 25px;
-
-}
-
-nav{
-
-    gap:5px;
-
-}
-
-nav a{
-
-    padding:8px 12px;
-
-    font-size:15px;
-
-}
-
-}
-
-/* Tablet */
-
-@media (max-width:768px){
-
-nav{
-
-    display:none;
-
-}
-
-#menuBtn{
-
-    display:block;
-
-}
-
-.logo-img{
-
-    width:48px;
-
-}
-
-.logo-text{
-
-    font-size:15px;
-
-}
-
-header{
-
-    padding:0 20px;
-
-}
-
-}
-
-/* Mobile */
-
-@media (max-width:480px){
-
-header{
-
-    height:68px;
-
-}
-
-.logo-img{
-
-    width:80px;
-
-}
-
-.logo-text{
-
+    justify-content:center;
+    gap:8px;
+    padding:10px 19px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#06184b,#0d6efd);
+    color:#fff;
     font-size:14px;
-
+    font-weight:700;
+    white-space:nowrap;
+    transition:.3s ease;
 }
 
-#menuBtn{
-
-    font-size:28px;
-
+.teacher-login-btn:hover{
+    background:linear-gradient(135deg,#0d6efd,#06184b);
+    color:#fff;
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(13,110,253,.25);
 }
 
-#mobileMenu{
-
-    top:68px;
-
+.mobile-login-btn{
+    margin-top:5px;
+    width:190px;
+    padding:12px 18px;
 }
 
+/*=====================================================
+             TEACHER LOGIN POPUP
+======================================================*/
+
+.login-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(3,12,40,.75);
+    backdrop-filter:blur(5px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:10000;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s ease;
+}
+
+.login-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.login-box{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    background:#fff;
+    border-radius:22px;
+    padding:35px 32px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    transform:translateY(25px) scale(.97);
+    transition:.3s ease;
+}
+
+.login-overlay.active .login-box{
+    transform:translateY(0) scale(1);
+}
+
+.login-close{
+    position:absolute;
+    top:15px;
+    right:18px;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#f1f4f9;
+    color:#06184b;
+    font-size:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-close:hover{
+    background:#06184b;
+    color:#fff;
+}
+
+.login-logo{
+    width:85px;
+    height:70px;
+    object-fit:contain;
+    margin:0 auto 10px;
+}
+
+.login-heading{
+    text-align:center;
+    color:#06184b;
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.login-description{
+    text-align:center;
+    color:#778197;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.login-form-group{
+    margin-bottom:18px;
+}
+
+.login-form-group label{
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    color:#06184b;
+    margin-bottom:7px;
+}
+
+.login-form-group input{
+    width:100%;
+    height:48px;
+    border:1px solid #dce3ef;
+    border-radius:10px;
+    padding:0 14px;
+    font-size:14px;
+    color:#263451;
+    outline:none;
+    transition:.3s ease;
+}
+
+.login-form-group input:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 0 3px rgba(13,110,253,.10);
+}
+
+.password-wrapper{
+    position:relative;
+}
+
+.password-wrapper input{
+    padding-right:48px;
+}
+
+.password-toggle{
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    background:transparent;
+    color:#68758d;
+    font-size:16px;
+    padding:5px;
+}
+
+.password-toggle:hover{
+    color:#0d6efd;
+}
+
+.login-submit{
+    width:100%;
+    height:49px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#06184b,#0d6efd);
+    color:#fff;
+    font-size:15px;
+    font-weight:700;
+    margin-top:5px;
+}
+
+.login-submit:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 20px rgba(13,110,253,.25);
+}
+
+.login-message{
+    min-height:22px;
+    margin-top:12px;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+}
+
+.demo-credentials{
+    margin-top:20px;
+    padding:14px;
+    border-radius:12px;
+    background:#f1f6ff;
+    border:1px dashed #9db9ed;
+}
+
+.demo-credentials h4{
+    color:#06184b;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.demo-credentials p{
+    color:#45536b;
+    font-size:12px;
+    line-height:1.8;
+    word-break:break-word;
+}
+
+.demo-credentials strong{
+    color:#0d6efd;
+}
+
+.login-note{
+    text-align:center;
+    color:#929bad;
+    font-size:11px;
+    margin-top:13px;
+}
+
+@media(max-width:480px){
+    .login-box{
+        padding:30px 22px;
+        border-radius:18px;
+    }
+
+    .login-heading{
+        font-size:24px;
+    }
 }
 
 /*=====================================================
@@ -481,12 +515,8 @@ header{
     position:relative;
     overflow:hidden;
     color:#fff;
-    background:#000; /* Fallback if video doesn't load */
+    background:#000;
 }
-
-/*=====================================================
-                  BACKGROUND VIDEO
-======================================================*/
 
 .hero-video{
     position:absolute;
@@ -498,8 +528,6 @@ header{
     z-index:0;
 }
 
-/* Dark Overlay */
-
 .hero::before{
     content:"";
     position:absolute;
@@ -507,10 +535,6 @@ header{
     background:rgba(0,0,0,.45);
     z-index:1;
 }
-
-/*=====================================================
-                  HERO CONTENT
-======================================================*/
 
 .hero h1{
     max-width:900px;
@@ -531,10 +555,6 @@ header{
     position:relative;
     z-index:2;
 }
-
-/*=====================================================
-                HERO BUTTONS
-======================================================*/
 
 .hero-buttons{
     display:flex;
@@ -575,480 +595,300 @@ header{
     box-shadow:0 12px 25px rgba(0,0,0,.25);
 }
 
+@media(max-width:992px){
+    .hero{
+        padding:110px 20px 60px;
+    }
 
-/*=====================================================
-                HERO RESPONSIVE
-======================================================*/
+    .hero h1{
+        font-size:3rem;
+    }
 
-/* Laptop */
-
-@media (max-width:992px){
-
-.hero{
-
-    padding:110px 20px 60px;
-
+    .hero-why{
+        grid-template-columns:1fr;
+        max-width:700px;
+    }
 }
 
-.hero h1{
+@media(max-width:768px){
+    .hero{
+        min-height:auto;
+        padding:100px 20px 60px;
+    }
 
-    font-size:3rem;
+    .hero h1{
+        font-size:2.4rem;
+    }
 
+    .hero p{
+        font-size:16px;
+    }
+
+    .hero-buttons{
+        gap:10px;
+    }
+
+    .hero-buttons button{
+        flex:1;
+        min-width:0;
+        height:50px;
+        font-size:14px;
+        padding:0 12px;
+    }
+
+    .hero-why{
+        grid-template-columns:1fr;
+    }
 }
 
-.hero-why{
+@media(max-width:480px){
+    .hero{
+        padding:90px 15px 50px;
+    }
 
-    grid-template-columns:1fr;
+    .hero h1{
+        font-size:1.9rem;
+    }
 
-    max-width:700px;
+    .hero p{
+        font-size:15px;
+        margin-bottom:25px;
+    }
 
+    .hero-buttons{
+        gap:8px;
+    }
+
+    .hero-buttons button{
+        flex:1;
+        font-size:12px;
+        height:46px;
+        padding:0 8px;
+        white-space:nowrap;
+    }
+
+    .hero-why-card{
+        padding:22px;
+    }
+
+    .hero-why-card h3{
+        font-size:18px;
+    }
+
+    .hero-why-card .why-number{
+        font-size:40px;
+    }
 }
 
-}
-
-/* Tablet */
-
-@media (max-width:768px){
-
-.hero{
-
-    min-height:auto;
-
-    padding:100px 20px 60px;
-
-}
-
-.hero h1{
-
-    font-size:2.4rem;
-
-}
-
-.hero p{
-
-    font-size:16px;
-
-}
-
-.hero-buttons{
-
-    gap:10px;
-
-}
-
-.hero-buttons button{
-
-    flex:1;
-
-    min-width:0;
-
-    height:50px;
-
-    font-size:14px;
-
-    padding:0 12px;
-
-}
-
-.hero-why{
-
-    grid-template-columns:1fr;
-
-}
-
-}
-
-/* Mobile */
-
-@media (max-width:480px){
-
-.hero{
-
-    padding:90px 15px 50px;
-
-}
-
-.hero h1{
-
-    font-size:1.9rem;
-
-}
-
-.hero p{
-
-    font-size:15px;
-
-    margin-bottom:25px;
-
-}
-
-.hero-buttons{
-
-    gap:8px;
-
-}
-
-.hero-buttons button{
-
-    flex:1;
-
-    font-size:12px;
-
-    height:46px;
-
-    padding:0 8px;
-
-    white-space:nowrap;
-
-}
-
-.hero-why-card{
-
-    padding:22px;
-
-}
-
-.hero-why-card h3{
-
-    font-size:18px;
-
-}
-
-.hero-why-card .why-number{
-
-    font-size:40px;
-
-}
-
-}
 /*=====================================================
             ABOUT SECTION
 ======================================================*/
 
 .article-section{
-
     background:var(--light);
-
     padding:70px 20px;
-
 }
 
 .article-container{
-
     max-width:1200px;
-
     margin:auto;
-
     display:grid;
-
     grid-template-columns:1fr 1fr;
-
     gap:50px;
-
     align-items:center;
-
 }
 
 .article-image{
-
     display:flex;
-
     justify-content:center;
-
 }
 
 .article-image img{
-
     width:100%;
-
     max-width:450px;
-
     border-radius:20px;
-
     box-shadow:var(--shadow);
-
     transition:.4s;
-
 }
 
 .article-image img:hover{
-
     transform:scale(1.03);
-
 }
 
 .article-content h2{
-
     font-size:36px;
-
     margin-bottom:20px;
-
     color:var(--primary);
-
 }
 
 .article-content p{
-
     font-size:16px;
-
     color:var(--text);
-
     line-height:1.8;
-
     text-align:justify;
-
 }
 
-/* About Buttons */
-
 .about-features{
-
     display:flex;
-
     flex-wrap:wrap;
-
     gap:12px;
-
     margin-top:25px;
-
 }
 
 .about-features a{
-
     padding:12px 18px;
-
     background:#fff;
-
     color:var(--primary);
-
     border-radius:30px;
-
     font-weight:600;
-
     box-shadow:0 8px 20px rgba(0,0,0,.08);
-
     transition:.3s;
-
 }
 
 .about-features a:hover{
-
     background:var(--secondary);
-
     color:#fff;
-
     transform:translateY(-3px);
-
 }
 
-
-/*=====================================================
-          MISSION & VISION
-======================================================*/
+/* MISSION & VISION */
 
 .mission-section,
 .vision-section{
-
     padding:70px 20px;
-
 }
 
 .vision-section{
-
     background:#f7f9fc;
-
 }
 
 .mission-container,
 .vision-container{
-
     max-width:1200px;
-
     margin:auto;
-
     display:grid;
-
     grid-template-columns:1fr 1fr;
-
     gap:60px;
-
     align-items:center;
-
 }
 
 .mission-image,
 .vision-image{
-
     display:flex;
-
     justify-content:center;
-
 }
 
 .mission-image img,
 .vision-image img{
-
     width:100%;
-
     max-width:430px;
-
     border-radius:20px;
-
     box-shadow:var(--shadow);
-
     transition:.35s;
-
 }
 
 .mission-image img:hover,
 .vision-image img:hover{
-
     transform:translateY(-8px);
-
 }
 
 .mission-content h2,
 .vision-content h2{
-
     font-size:36px;
-
     margin-bottom:18px;
-
     color:var(--primary);
-
 }
 
 .mission-content p,
 .vision-content p{
-
     font-size:16px;
-
     color:var(--text);
-
     line-height:1.8;
-
 }
 
-
-/*=====================================================
-            RESPONSIVE
-======================================================*/
+/* ABOUT RESPONSIVE */
 
 @media(max-width:992px){
+    .article-container,
+    .mission-container,
+    .vision-container{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
 
-.article-container,
-.mission-container,
-.vision-container{
+    .article-content,
+    .mission-content,
+    .vision-content{
+        text-align:center;
+    }
 
-    grid-template-columns:1fr;
+    .article-content p,
+    .mission-content p,
+    .vision-content p{
+        text-align:center;
+    }
 
-    gap:40px;
-
-}
-
-.article-content,
-.mission-content,
-.vision-content{
-
-    text-align:center;
-
-}
-
-.article-content p,
-.mission-content p,
-.vision-content p{
-
-    text-align:center;
-
-}
-
-.about-features{
-
-    justify-content:center;
-
-}
-
+    .about-features{
+        justify-content:center;
+    }
 }
 
 @media(max-width:768px){
+    .article-section,
+    .mission-section,
+    .vision-section{
+        padding:60px 20px;
+    }
 
-.article-section,
-.mission-section,
-.vision-section{
+    .article-content h2,
+    .mission-content h2,
+    .vision-content h2{
+        font-size:30px;
+    }
 
-    padding:60px 20px;
-
-}
-
-.article-content h2,
-.mission-content h2,
-.vision-content h2{
-
-    font-size:30px;
-
-}
-
-.article-image img,
-.mission-image img,
-.vision-image img{
-
-    max-width:350px;
-
-}
-
+    .article-image img,
+    .mission-image img,
+    .vision-image img{
+        max-width:350px;
+    }
 }
 
 @media(max-width:480px){
+    .article-section,
+    .mission-section,
+    .vision-section{
+        padding:50px 15px;
+    }
 
-.article-section,
-.mission-section,
-.vision-section{
+    .article-content h2,
+    .mission-content h2,
+    .vision-content h2{
+        font-size:26px;
+    }
 
-    padding:50px 15px;
+    .article-content p,
+    .mission-content p,
+    .vision-content p{
+        font-size:15px;
+    }
 
+    .about-features{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .about-features a{
+        width:220px;
+        text-align:center;
+    }
+
+    .article-image img,
+    .mission-image img,
+    .vision-image img{
+        max-width:280px;
+    }
 }
 
-.article-content h2,
-.mission-content h2,
-.vision-content h2{
-
-    font-size:26px;
-
-}
-
-.article-content p,
-.mission-content p,
-.vision-content p{
-
-    font-size:15px;
-
-}
-
-.about-features{
-
-    flex-direction:column;
-
-    align-items:center;
-
-}
-
-.about-features a{
-
-    width:220px;
-
-    text-align:center;
-
-}
-
-.article-image img,
-.mission-image img,
-.vision-image img{
-
-    max-width:280px;
-
-}
-
-}
 /*=====================================================
               WHY CHOOSE US
 ======================================================*/
@@ -1133,8 +973,6 @@ header{
     line-height:1.7;
 }
 
-
-
 /*=====================================================
                     PRICING SECTION
 ======================================================*/
@@ -1157,10 +995,6 @@ header{
     margin-bottom:45px;
 }
 
-/*===============================
-        PRICING GRID
-================================*/
-
 .pricing-cards{
     max-width:1000px;
     margin:auto;
@@ -1170,630 +1004,329 @@ header{
     align-items:stretch;
 }
 
-
-/*====================================
-              CARD
-=====================================*/
-
 .card{
-
     position:relative;
-
     display:flex;
     flex-direction:column;
-
     height:100%;
-
     background:#fff;
-
     border-radius:16px;
-
     padding:25px 20px;
-
     overflow:hidden;
-
     border:3px solid transparent;
-
     box-shadow:0 10px 25px rgba(0,0,0,.08);
-
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease;
-
+    transition:transform .35s ease,box-shadow .35s ease;
 }
-
-
-/*====================================
-      MOVING BORDER EFFECT
-=====================================*/
 
 .card::before{
-
     content:"";
-
     position:absolute;
-
     inset:0;
-
     border-radius:16px;
-
     padding:3px;
-
-    background:linear-gradient(
-        135deg,
-        #0d6efd,
-        #38bdf8,
-        #2563eb,
-        #0d6efd
-    );
-
+    background:linear-gradient(135deg,#0d6efd,#38bdf8,#2563eb,#0d6efd);
     background-size:300% 300%;
-
     animation:borderMove 5s linear infinite;
-
     opacity:0;
-
     transition:.35s;
-
     pointer-events:none;
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;
-
     mask-composite:exclude;
-
 }
 
-
-/*====================================
-              HOVER
-=====================================*/
-
 .card:hover{
-
     transform:translateY(-8px);
-
     box-shadow:0 18px 35px rgba(13,110,253,.18);
-
 }
 
 .card:hover::before{
-
     opacity:1;
-
 }
-
-
-/*====================================
-             TITLE
-=====================================*/
 
 .card h3{
-
     color:var(--primary);
-
     font-size:22px;
-
     margin-bottom:15px;
-
 }
 
-
-/*====================================
-             PRICE
-=====================================*/
-
 .price{
-
     font-size:28px;
-
     color:var(--secondary);
-
     font-weight:800;
-
     margin-bottom:20px;
-
 }
 
 .price span{
-
     font-size:15px;
-
     color:#666;
-
 }
 
-
-/*====================================
-            FEATURES
-=====================================*/
-
 .card ul{
-
     list-style:none;
-
     padding:0;
-
     margin:15px 0 20px;
-
     flex:1;
-
 }
 
 .card li{
-
     padding:10px 0;
-
     font-size:14px;
-
     color:#555;
-
     border-bottom:1px solid #eee;
-
     line-height:1.6;
-
 }
 
 .card li:last-child{
-
     border-bottom:none;
-
 }
 
-
-/*====================================
-             BUTTON
-=====================================*/
-
 .card button{
-
     margin-top:auto;
-
     width:100%;
-
     height:46px;
-
     border:none;
-
     border-radius:10px;
-
-    background:linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
-
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
     color:#fff;
-
     font-size:14px;
-
     font-weight:700;
-
     cursor:pointer;
-
     transition:.35s;
-
 }
 
 .card button:hover{
-
     transform:translateY(-3px);
-
     box-shadow:0 10px 20px rgba(13,110,253,.25);
-
 }
-
-
-/*====================================
-      BORDER ANIMATION
-=====================================*/
 
 @keyframes borderMove{
-
-    0%{
-        background-position:0% 50%;
-    }
-
-    50%{
-        background-position:100% 50%;
-    }
-
-    100%{
-        background-position:0% 50%;
-    }
-
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
-
-/*====================================
-          RESPONSIVE
-=====================================*/
-
 @media(max-width:992px){
-
     .pricing-cards{
-
         grid-template-columns:repeat(2,1fr);
-
     }
-
 }
 
 @media(max-width:768px){
-
     .pricing-section{
-
         padding:60px 20px;
-
     }
 
     .pricing-section h2{
-
         font-size:30px;
-
     }
 
     .pricing-cards{
-
         grid-template-columns:1fr;
-
         max-width:450px;
-
     }
-
 }
 
 @media(max-width:480px){
-
     .pricing-section{
-
         padding:50px 15px;
-
     }
 
     .pricing-section h2{
-
         font-size:26px;
-
     }
 
     .card{
-
         padding:22px 18px;
-
     }
 
     .price{
-
         font-size:26px;
-
     }
 
     .card button{
-
         height:44px;
-
         font-size:13px;
-
     }
-
-}/*=====================================================
-                RESPONSIVE
-======================================================*/
-
-@media(max-width:992px){
-
-.why-us-grid,
-.tuition-cards,
-.pricing-cards{
-
-    grid-template-columns:repeat(2,1fr);
-
 }
 
+/* RESPONSIVE */
+
+@media(max-width:992px){
+    .why-us-grid,
+    .tuition-cards,
+    .pricing-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
 
 @media(max-width:768px){
+    .why-us-section,
+    .tuition-section,
+    .pricing-section{
+        padding:60px 20px;
+    }
 
-.why-us-section,
-.tuition-section,
-.pricing-section{
+    .why-us-header h2,
+    .tuition-section h2,
+    .pricing-section h2{
+        font-size:30px;
+    }
 
-    padding:60px 20px;
-
-}
-
-.why-us-header h2,
-.tuition-section h2,
-.pricing-section h2{
-
-    font-size:30px;
-
-}
-
-.why-us-grid,
-.tuition-cards,
-.pricing-cards{
-
-    grid-template-columns:1fr;
-
-    max-width:500px;
-
-}
-
+    .why-us-grid,
+    .tuition-cards,
+    .pricing-cards{
+        grid-template-columns:1fr;
+        max-width:500px;
+    }
 }
 
 @media(max-width:480px){
+    .why-us-section,
+    .tuition-section,
+    .pricing-section{
+        padding:50px 15px;
+    }
 
-.why-us-section,
-.tuition-section,
-.pricing-section{
+    .why-us-header h2,
+    .tuition-section h2,
+    .pricing-section h2{
+        font-size:26px;
+    }
 
-    padding:50px 15px;
+    .why-us-card,
+    .card{
+        padding:22px;
+    }
 
+    .tuition-card img{
+        height:190px;
+    }
+
+    .course-btn,
+    .card button{
+        height:45px;
+        font-size:14px;
+    }
 }
 
-.why-us-header h2,
-.tuition-section h2,
-.pricing-section h2{
-
-    font-size:26px;
-
-}
-
-.why-us-card,
-.card{
-
-    padding:22px;
-
-}
-
-.tuition-card img{
-
-    height:190px;
-
-}
-
-.course-btn,
-.card button{
-
-    height:45px;
-
-    font-size:14px;
-
-}
-
-}
 .contact-section{
-
-    background:linear-gradient(
-        135deg,
-        #06184b,
-        #0d47a1
-    );
-
+    background:linear-gradient(135deg,#06184b,#0d47a1);
     color:#fff;
-
-    padding:70px 20px;
-
 }
 
 .contact-section h2,
 .contact-section h3{
-
     color:#fff;
-
 }
 
 .contact-section p,
 .contact-section a{
-
     color:#dfe9ff;
-
 }
 
 .contact-section a:hover{
-
     color:#facc15;
-
 }
 
-
-
-/*=========================================
+/*=====================================================
         FLOATING WHATSAPP BUTTON
-=========================================*/
+======================================================*/
 
 .whatsapp-float{
-
     position:fixed;
-
     right:20px;
-
     bottom:20px;
-
     width:60px;
-
     height:60px;
-
     background:#25D366;
-
     border-radius:50%;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     box-shadow:0 10px 25px rgba(0,0,0,.25);
-
     z-index:9999;
-
     transition:.35s ease;
-
     text-decoration:none;
-
 }
 
 .whatsapp-float:hover{
-
     transform:translateY(-5px) scale(1.08);
-
     box-shadow:0 15px 35px rgba(0,0,0,.3);
-
 }
 
 .whatsapp-float svg{
-
     width:32px;
-
     height:32px;
-
     fill:#fff;
-
 }
 
-/* Pulse Animation */
-
 .whatsapp-float::before{
-
     content:"";
-
     position:absolute;
-
     width:100%;
-
     height:100%;
-
     border-radius:50%;
-
     background:#25D366;
-
     animation:whatsappPulse 2s infinite;
-
     z-index:-1;
-
 }
 
 @keyframes whatsappPulse{
-
-    0%{
-
-        transform:scale(1);
-
-        opacity:.6;
-
-    }
-
-    70%{
-
-        transform:scale(1.6);
-
-        opacity:0;
-
-    }
-
-    100%{
-
-        transform:scale(1.6);
-
-        opacity:0;
-
-    }
-
+    0%{transform:scale(1);opacity:.6;}
+    70%{transform:scale(1.6);opacity:0;}
+    100%{transform:scale(1.6);opacity:0;}
 }
 
-/* Tooltip */
-
 .tooltip{
-
     position:absolute;
-
     right:75px;
-
     background:#222;
-
     color:#fff;
-
     padding:8px 14px;
-
     border-radius:8px;
-
     font-size:13px;
-
     white-space:nowrap;
-
     opacity:0;
-
     visibility:hidden;
-
     transition:.3s;
-
 }
 
 .whatsapp-float:hover .tooltip{
-
     opacity:1;
-
     visibility:visible;
-
 }
-
-/* Mobile */
 
 @media(max-width:768px){
+    .whatsapp-float{
+        width:55px;
+        height:55px;
+        right:15px;
+        bottom:15px;
+    }
 
-.whatsapp-float{
+    .whatsapp-float svg{
+        width:28px;
+        height:28px;
+    }
 
-    width:55px;
-
-    height:55px;
-
-    right:15px;
-
-    bottom:15px;
-
-}
-
-.whatsapp-float svg{
-
-    width:28px;
-
-    height:28px;
-
-}
-
-.tooltip{
-
-    display:none;
-
-}
-
+    .tooltip{
+        display:none;
+    }
 }
 
 @media(max-width:480px){
+    .whatsapp-float{
+        width:50px;
+        height:50px;
+    }
 
-.whatsapp-float{
-
-    width:50px;
-
-    height:50px;
-
+    .whatsapp-float svg{
+        width:24px;
+        height:24px;
+    }
 }
 
-.whatsapp-float svg{
-
-    width:24px;
-
-    height:24px;
-
-}
-
-}
 /*=====================================================
                 SHORT COURSES SECTION
 ======================================================*/
@@ -1824,342 +1357,190 @@ header{
     line-height:1.8;
 }
 
-
-/*=====================================================
-                COURSE GRID
-======================================================*/
-
 .tuition-cards{
-
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:30px;
     align-items:stretch;
-
 }
 
-
-/*=====================================================
-                COURSE CARD
-======================================================*/
-
 .tuition-card{
-
     background:#fff;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 12px 30px rgba(0,0,0,.08);
-
     display:flex;
     flex-direction:column;
-
     transition:.4s ease;
-
     opacity:0;
     transform:translateX(-100px);
-
 }
 
 .tuition-card.show{
-
     opacity:1;
     transform:translateX(0);
-
 }
 
 .tuition-card:hover{
-
     transform:translateY(-10px);
     box-shadow:0 20px 40px rgba(0,0,0,.15);
-
 }
 
-
-/*=====================================================
-                COURSE IMAGE
-======================================================*/
-
 .tuition-card img{
-
     width:100%;
     height:340px;
     object-fit:cover;
-
     transition:.5s ease;
-
 }
 
 .tuition-card:hover img{
-
     transform:scale(1.08);
-
 }
 
-
-/*=====================================================
-                CARD CONTENT
-======================================================*/
-
 .tuition-card .content{
-
     padding:25px;
-
     display:flex;
     flex-direction:column;
-
     flex:1;
-
 }
 
 .tuition-card h3{
-
     font-size:24px;
     color:var(--primary);
-
     margin-bottom:15px;
-
     font-weight:700;
-
 }
 
 .tuition-card p{
-
     color:var(--text);
-
     line-height:1.8;
-
     font-size:15px;
-
     flex:1;
-
     margin-bottom:25px;
-
 }
 
-
-/*=====================================================
-                BUTTON
-======================================================*/
-
 .course-btn{
-
     width:100%;
     height:52px;
-
     border:none;
     border-radius:12px;
-
-    background:linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
-
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
     color:#fff;
-
     font-size:15px;
-
     font-weight:700;
-
     letter-spacing:.5px;
-
     cursor:pointer;
-
     transition:.35s ease;
-
 }
 
 .course-btn:hover{
-
     transform:translateY(-3px);
-
     box-shadow:0 12px 25px rgba(13,110,253,.25);
-
 }
 
 .course-btn:active{
-
     transform:scale(.98);
-
 }
-
-
-/*=====================================================
-                RESPONSIVE
-======================================================*/
-
-/* Large Laptop */
 
 @media(max-width:1200px){
+    .tuition-cards{
+        gap:25px;
+    }
 
-.tuition-cards{
-
-    gap:25px;
-
+    .tuition-card img{
+        height:300px;
+    }
 }
-
-.tuition-card img{
-
-    height:300px;
-
-}
-
-}
-
-
-/* Laptop */
 
 @media(max-width:992px){
+    .tuition-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
 
-.tuition-cards{
-
-    grid-template-columns:repeat(2,1fr);
-
+    .tuition-card img{
+        height:400px;
+    }
 }
-
-.tuition-card img{
-
-    height:400px;
-
-}
-
-}
-
-
-/* Tablet */
 
 @media(max-width:768px){
+    .tuition-section{
+        padding:70px 25px;
+    }
 
-.tuition-section{
+    .tuition-section h2{
+        font-size:34px;
+    }
 
-    padding:70px 25px;
+    .tuition-cards{
+        grid-template-columns:1fr;
+        max-width:500px;
+        margin:auto;
+    }
 
+    .tuition-card img{
+        height:430px;
+    }
 }
-
-.tuition-section h2{
-
-    font-size:34px;
-
-}
-
-.tuition-cards{
-
-    grid-template-columns:1fr;
-
-    max-width:500px;
-
-    margin:auto;
-
-}
-
-.tuition-card img{
-
-    height:430px;
-
-}
-
-}
-
-
-/* Mobile */
 
 @media(max-width:480px){
+    .tuition-section{
+        padding:60px 18px;
+    }
 
-.tuition-section{
+    .tuition-section h2{
+        font-size:28px;
+    }
 
-    padding:60px 18px;
+    .tuition-card img{
+        height:400px;
+    }
 
+    .tuition-card .content{
+        padding:20px;
+    }
+
+    .tuition-card h3{
+        font-size:21px;
+    }
+
+    .tuition-card p{
+        font-size:14px;
+    }
+
+    .course-btn{
+        height:48px;
+        font-size:14px;
+    }
 }
-
-.tuition-section h2{
-
-    font-size:28px;
-
-}
-
-.tuition-card img{
-
-    height:400px;
-
-}
-
-.tuition-card .content{
-
-    padding:20px;
-
-}
-
-.tuition-card h3{
-
-    font-size:21px;
-
-}
-
-.tuition-card p{
-
-    font-size:14px;
-
-}
-
-.course-btn{
-
-    height:48px;
-
-    font-size:14px;
-
-}
-
-}
-
-
-/* Small Mobile */
 
 @media(max-width:375px){
+    .tuition-card img{
+        height:300px;
+    }
 
-.tuition-card img{
+    .tuition-card h3{
+        font-size:19px;
+    }
 
-    height:300px;
-
+    .course-btn{
+        font-size:13px;
+    }
 }
 
-.tuition-card h3{
-
-    font-size:19px;
-
-}
-
-.course-btn{
-
-    font-size:13px;
-
-}
-
-}
 /*=====================================================
                 SCROLL ANIMATIONS
 ======================================================*/
 
-/*==========================
-      WHY CHOOSE US
-      Right → Center
-==========================*/
-
 .why-us-card{
-
     opacity:0;
     transform:translateX(180px);
-
-    transition:
-        opacity 2s ease,
-        transform 2s ease;
-
+    transition:opacity 2s ease,transform 2s ease;
 }
 
-/* WHY CHOOSE US */
 .why-us-card{
     opacity:0;
     transform:translateX(120px);
-    transition:transform .8s ease, opacity .8s ease;
+    transition:transform .8s ease,opacity .8s ease;
 }
 
 .why-us-card.show{
@@ -2167,11 +1548,10 @@ header{
     transform:translateX(0);
 }
 
-/* SHORT COURSES */
 .tuition-card{
     opacity:0;
     transform:translateX(-120px);
-    transition:transform .8s ease, opacity .8s ease;
+    transition:transform .8s ease,opacity .8s ease;
 }
 
 .tuition-card.show{
@@ -2179,270 +1559,298 @@ header{
     transform:translateX(0);
 }
 
-/* PRICING */
 .pricing-cards .card{
     opacity:0;
     transform:translateY(80px);
-    transition:transform .8s ease, opacity .8s ease;
+    transition:transform .8s ease,opacity .8s ease;
 }
 
 .pricing-cards .card.show{
     opacity:1;
     transform:translateY(0);
 }
+
 /*=====================================================
             FINAL RESPONSIVE
 ======================================================*/
 
-/* Large Laptop */
-
-@media (max-width:1200px){
-
-.container{
-
-    max-width:1000px;
-
+@media(max-width:1200px){
+    .container{
+        max-width:1000px;
+    }
 }
 
+@media(max-width:992px){
+    section{
+        padding:65px 20px;
+    }
+
+    .contact-container,
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-column{
+        max-width:500px;
+        margin:auto;
+    }
 }
 
-/* Laptop */
+@media(max-width:768px){
+    h1{
+        font-size:2.4rem;
+    }
 
-@media (max-width:992px){
+    h2{
+        font-size:30px;
+    }
 
-section{
+    p{
+        font-size:15px;
+    }
 
-    padding:65px 20px;
+    .hero-buttons{
+        flex-direction:row;
+        flex-wrap:nowrap;
+    }
 
+    .hero-buttons button{
+        flex:1;
+        min-width:0;
+    }
 }
 
-.contact-container,
-.footer-container{
+@media(max-width:576px){
+    section{
+        padding:55px 18px;
+    }
 
-    grid-template-columns:1fr;
+    .container{
+        padding-inline:15px;
+    }
 
-    text-align:center;
-
+    .contact-form{
+        padding:25px;
+    }
 }
 
-.footer-column{
+@media(max-width:480px){
+    h1{
+        font-size:2rem;
+    }
 
-    max-width:500px;
+    h2{
+        font-size:26px;
+    }
 
-    margin:auto;
+    p{
+        font-size:15px;
+    }
 
+    .hero-buttons{
+        gap:8px;
+    }
+
+    .hero-buttons button{
+        height:46px;
+        font-size:13px;
+    }
+
+    .whatsapp{
+        width:50px;
+        height:50px;
+        font-size:24px;
+    }
 }
 
+@media(max-width:375px){
+    .hero h1{
+        font-size:1.8rem;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .hero-buttons button{
+        font-size:12px;
+    }
 }
 
-/* Tablet */
-
-@media (max-width:768px){
-
-h1{
-
-    font-size:2.4rem;
-
-}
-
-h2{
-
-    font-size:30px;
-
-}
-
-p{
-
-    font-size:15px;
-
-}
-
-.hero-buttons{
-
-    flex-direction:row;
-
-    flex-wrap:nowrap;
-
-}
-
-.hero-buttons button{
-
-    flex:1;
-
-    min-width:0;
-
-}
-
-}
-
-/* Large Mobile */
-
-@media (max-width:576px){
-
-section{
-
-    padding:55px 18px;
-
-}
-
-.container{
-
-    padding-inline:15px;
-
-}
-
-.contact-form{
-
-    padding:25px;
-
-}
-
-}
-
-/* Mobile */
-
-@media (max-width:480px){
-
-h1{
-
-    font-size:2rem;
-
-}
-
-h2{
-
-    font-size:26px;
-
-}
-
-p{
-
-    font-size:15px;
-
-}
-
-.hero-buttons{
-
-    gap:8px;
-
-}
-
-.hero-buttons button{
-
-    height:46px;
-
-    font-size:13px;
-
-}
-
-.whatsapp{
-
-    width:50px;
-
-    height:50px;
-
-    font-size:24px;
-
-}
-
-}
-
-/* Small Mobile */
-
-@media (max-width:375px){
-
-.hero h1{
-
-    font-size:1.8rem;
-
-}
-
-.hero p{
-
-    font-size:14px;
-
-}
-
-.hero-buttons button{
-
-    font-size:12px;
-
-}
-
-}
-
-/* Extra Small */
-
-@media (max-width:320px){
-
-.hero h1{
-
-    font-size:1.6rem;
-
-}
-
-.hero-buttons{
-
-    gap:6px;
-
-}
-
-.hero-buttons button{
-
-    font-size:11px;
-
-    padding:0 6px;
-
-}
-
+@media(max-width:320px){
+    .hero h1{
+        font-size:1.6rem;
+    }
+
+    .hero-buttons{
+        gap:6px;
+    }
+
+    .hero-buttons button{
+        font-size:11px;
+        padding:0 6px;
+    }
 }
 
 </style>
-
 </head>
+
 <body>
-
-
-
 
 <!-- HEADER -->
 <header class="fixed top-0 left-0 w-full bg-white z-50 flex items-center justify-between px-4 h-[70px]">
-  <div class="logo-container">
-  <img src="Image/logo_CLC-removebg-preview.png" class="logo-img">
-  <span class="logo-text">
-    Cognitive<br>Learning
-  </span>
-</div>
 
-  <!-- HAMBURGER -->
-  <button id="menuBtn" class="md:hidden text-2xl text-black">
-    ☰
-  </button>
+    <div class="logo-container">
+        <img src="Image/logo_CLC-removebg-preview.png" class="logo-img" alt="Cognitive Learning Logo">
+        <span class="logo-text">
+            Cognitive<br>Learning
+        </span>
+    </div>
 
-  <!-- NAV LINKS -->
-  <nav id="menu" class="hidden md:flex gap-6 font-semibold text-black">
+    <!-- HAMBURGER -->
+    <button id="menuBtn" class="md:hidden text-2xl text-black" aria-label="Open navigation menu">
+        ☰
+    </button>
+
+    <!-- NAV LINKS -->
+    <nav id="menu" class="hidden md:flex gap-6 font-semibold text-black">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Short Courses</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="Faculty.html">Teaching Methodology</a>
+
+        <!-- TEACHER LOGIN BUTTON -->
+        <button class="teacher-login-btn" onclick="openLogin()">
+            <i class="fas fa-user-lock"></i>
+            Teacher Login
+        </button>
+    </nav>
+
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="hidden fixed top-[70px] left-0 w-full bg-white shadow flex flex-col items-center gap-4 py-5 z-40">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#courses">Short Courses</a>
     <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
-     <a href="Faculty.html">Teaching Methodology</a>
-  </nav>
+    <a href="Faculty.html">Teaching Methodology</a>
 
-</header>
+    <!-- MOBILE TEACHER LOGIN BUTTON -->
+    <button class="teacher-login-btn mobile-login-btn" onclick="openLogin()">
+        <i class="fas fa-user-lock"></i>
+        Teacher Login
+    </button>
+</div>
 
-<div id="mobileMenu" class="hidden fixed top-[70px] left-0 w-full bg-white shadow flex flex-col items-center gap-4 py-5 z-40">
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#courses"> Short Courses</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#contact">Contact</a>
-  <a href="Faculty.html">Teaching Methodology</a>
+<!--=====================================================
+              TEACHER LOGIN POPUP
+======================================================-->
+
+<div class="login-overlay" id="loginOverlay">
+
+    <div class="login-box">
+
+        <button class="login-close" onclick="closeLogin()" aria-label="Close login">
+            &times;
+        </button>
+
+        <img
+            src="Image/logo_CLC-removebg-preview.png"
+            class="login-logo"
+            alt="Cognitive Learning Logo"
+        >
+
+        <h2 class="login-heading">Teacher Login</h2>
+
+        <p class="login-description">
+            Login to access your Teacher Portal
+        </p>
+
+        <form id="teacherLoginForm">
+
+            <!-- EMAIL -->
+            <div class="login-form-group">
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="login-form-group">
+                <label for="loginPassword">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="passwordToggle"
+                        onclick="togglePassword()"
+                        aria-label="Show or hide password"
+                    >
+                        <i class="fas fa-eye"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <button type="submit" class="login-submit">
+                <i class="fas fa-sign-in-alt"></i>
+                Login to Teacher Portal
+            </button>
+
+            <div class="login-message" id="loginMessage"></div>
+
+        </form>
+
+        <!-- RANDOM DEMO CREDENTIALS -->
+        <div class="demo-credentials">
+
+            <h4>
+                <i class="fas fa-key"></i>
+                Generated Demo Login Details
+            </h4>
+
+            <p>
+                Email:
+                <strong id="demoEmail"></strong>
+            </p>
+
+            <p>
+                Password:
+                <strong id="demoPassword"></strong>
+            </p>
+
+        </div>
+
+        <p class="login-note">
+            These are temporary demonstration credentials.
+        </p>
+
+    </div>
+
 </div>
 
 <div class="main-content-area main-content" id="main">
 
-  <!-- HERO -->
+<!-- HERO -->
 <section class="hero" id="home">
 
     <!-- Background Video -->
@@ -2459,6 +1867,7 @@ p{
     </p>
 
     <div class="hero-buttons">
+
         <button onclick="window.location.href='Student Registration form.html'">
             Sign-up as a Learner
         </button>
@@ -2467,98 +1876,119 @@ p{
             onclick="window.location.href='Teacher Registration.html'">
             Sign-up as a Teacher
         </button>
+
     </div>
 
 </section>
 
-  </section>
-       <!-- UPDATED ABOUT SECTION -->
-    <!-- ABOUT SECTION -->
+</section>
+
+<!-- ABOUT SECTION -->
 <section class="article-section" id="about">
-  <div class="article-container">
 
-    <!-- Image -->
-    <div class="article-image">
-     <img src="Image/WhatsApp Image 2026-08-28 at 5.35.11 PM.jpeg" alt="Cognitive Learning Institute">
-    </div>
+    <div class="article-container">
 
-    <!-- Content -->
-    <div class="article-content">
+        <div class="article-image">
+            <img src="Image/WhatsApp Image 2026-08-28 at 5.35.11 PM.jpeg" alt="Cognitive Learning Institute">
+        </div>
 
-     
-      <h2>Cognitive Learning</h2>
+        <div class="article-content">
 
-      <p>
-        At <strong>Cognitive Learning</strong>, we believe that every student has
-        the potential to achieve excellence when guided with the right support,
-        encouragement, and learning environment.
-        Our mission is to provide high-quality, student-centered education that
-        empowers learners to build confidence, develop critical thinking skills,
-        and achieve their academic goals.
-        We are committed to creating a learning experience that goes beyond
-        traditional tutoring by combining expert instruction, personalized
-        attention, and modern teaching techniques.
-        Whether students need academic support, exam preparation, or skill
-        development, our dedicated educators work closely with them to unlock
-        their full potential.
-        Our focus is not only on improving grades but also on nurturing lifelong
-        learners who are prepared for future challenges and opportunities.
-      </p>
+            <h2>Cognitive Learning</h2>
 
-      <div class="about-features">
-  <a href="#mission">✓ Our Mission</a>
-  <a href="#vision">✓ Our Vision</a>
-  <a href="#why-us">✓ Why Choose Us</a>
-</div>
+            <p>
+                At <strong>Cognitive Learning</strong>, we believe that every student has
+                the potential to achieve excellence when guided with the right support,
+                encouragement, and learning environment.
+                Our mission is to provide high-quality, student-centered education that
+                empowers learners to build confidence, develop critical thinking skills,
+                and achieve their academic goals.
+                We are committed to creating a learning experience that goes beyond
+                traditional tutoring by combining expert instruction, personalized
+                attention, and modern teaching techniques.
+                Whether students need academic support, exam preparation, or skill
+                development, our dedicated educators work closely with them to unlock
+                their full potential.
+                Our focus is not only on improving grades but also on nurturing lifelong
+                learners who are prepared for future challenges and opportunities.
+            </p>
 
-    </div>
+            <div class="about-features">
+                <a href="#mission">✓ Our Mission</a>
+                <a href="#vision">✓ Our Vision</a>
+                <a href="#why-us">✓ Why Choose Us</a>
+            </div>
 
-  </div>
-</section><br><br><br>
-<section class="mission-section" id="mission">
-  <div class="mission-container">
-
-    <div class="mission-image">
-      <img src="Image/2.jpg" alt="Our Mission">
-    </div>
-
-    <div class="mission-content">
-      <h2>Our Mission</h2>
-      <p>
-        To inspire and empower students through exceptional education,
-        innovative teaching methods, and personalized learning experiences
-        that foster academic excellence, confidence, and lifelong success.
-      </p>
-    </div>
-
-  </div>
-</section><br><br><br>
-<section class="vision-section" id="vision">
-  <div class="vision-container">
-
-    <div class="vision-image">
-      <img src="Image\3.jpeg" alt="Our Vision">
-    </div>
-
-    <div class="vision-content">
-      <h2>Our Vision</h2>
-      <p>
-       To become a trusted educational institution recognized for transforming learning experiences, developing future leaders, and helping students achieve their highest potential in an ever-changing world.
-      </p>
+        </div>
 
     </div>
 
-  </div>
 </section>
 
+<br><br><br>
+
+<!-- MISSION -->
+<section class="mission-section" id="mission">
+
+    <div class="mission-container">
+
+        <div class="mission-image">
+            <img src="Image/2.jpg" alt="Our Mission">
+        </div>
+
+        <div class="mission-content">
+
+            <h2>Our Mission</h2>
+
+            <p>
+                To inspire and empower students through exceptional education,
+                innovative teaching methods, and personalized learning experiences
+                that foster academic excellence, confidence, and lifelong success.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<br><br><br>
+
+<!-- VISION -->
+<section class="vision-section" id="vision">
+
+    <div class="vision-container">
+
+        <div class="vision-image">
+            <img src="Image\3.jpeg" alt="Our Vision">
+        </div>
+
+        <div class="vision-content">
+
+            <h2>Our Vision</h2>
+
+            <p>
+                To become a trusted educational institution recognized for transforming learning experiences, developing future leaders, and helping students achieve their highest potential in an ever-changing world.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
 <section class="why-us-section" id="why-us">
+
     <div class="why-us-header">
-     
+
         <h2>Why choose Us ?</h2>
+
         <p>
             We combine expert instruction, personalized guidance, and modern
             learning techniques to help every student achieve their full potential.
         </p>
+
     </div>
 
     <div class="why-us-grid">
@@ -2622,65 +2052,89 @@ p{
 
 </section>
 
-   <!-- Tuition Courses Section -->
- <!-- Tuition Courses Section -->
-      <section class="tuition-section" id="courses">
-        <h2>Short Courses</h2>
-        <div class="tuition-cards">
-      <article class="tuition-card fade-up" data-animate="left">
-  <img src="Image/panda.jpg" alt="Chinese Language">
-  <div class="content">
-    <h3>Chinese Language</h3>
-    <p>Learn Mandarin from basics to fluent conversation. Focus on speaking, listening, and real-life communication.</p>
+<!-- SHORT COURSES -->
+<section class="tuition-section" id="courses">
 
-    <!-- BUTTON ADDED -->
-  <button class="course-btn">
-    Free Demo
-</button>
-  </div>
-</article>
+    <h2>Short Courses</h2>
 
+    <div class="tuition-cards">
 
-<article class="tuition-card fade-up" data-animate="right">
-  <img src="Image/arabic 1.png" alt="Arabic Language">
-  <div class="content">
-    <h3>Arabic Language</h3>
-    <p>Step-by-step Arabic reading, writing, and speaking. Perfect for Modern Standard Arabic learners.</p>
+        <article class="tuition-card fade-up" data-animate="left">
 
-    <!-- BUTTON ADDED -->
-   <button class="course-btn">
-    Free Demo
-</button>
-  </div>
-</article>
+            <img src="Image/panda.jpg" alt="Chinese Language">
 
+            <div class="content">
 
-<article class="tuition-card fade-up" data-animate="left">
-  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="English Language">
-  <div class="content">
-    <h3>English Language</h3>
-    <p>Grammar, vocabulary, and conversation practice for study, work, travel, and exams</p>
+                <h3>Chinese Language</h3>
 
-    <!-- BUTTON ADDED -->
-  <button class="course-btn">
-    Free Demo
-</button>
-  </div>
-</article>
-        </div>
-      </section>
+                <p>
+                    Learn Mandarin from basics to fluent conversation. Focus on speaking, listening, and real-life communication.
+                </p>
 
-    
-<!-- Pricing Section -->
+                <button class="course-btn">
+                    Free Demo
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="tuition-card fade-up" data-animate="right">
+
+            <img src="Image/arabic 1.png" alt="Arabic Language">
+
+            <div class="content">
+
+                <h3>Arabic Language</h3>
+
+                <p>
+                    Step-by-step Arabic reading, writing, and speaking. Perfect for Modern Standard Arabic learners.
+                </p>
+
+                <button class="course-btn">
+                    Free Demo
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="tuition-card fade-up" data-animate="left">
+
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="English Language">
+
+            <div class="content">
+
+                <h3>English Language</h3>
+
+                <p>
+                    Grammar, vocabulary, and conversation practice for study, work, travel, and exams
+                </p>
+
+                <button class="course-btn">
+                    Free Demo
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PRICING SECTION -->
 <section class="pricing-section" id="pricing">
 
     <h2>Choose Your Plan</h2>
+
     <p class="subtitle">Flexible plans for every student</p>
 
     <div class="pricing-cards">
 
-        <!-- IGCSE / O Level -->
+        <!-- IGCSE / O LEVEL -->
         <div class="card">
+
             <h3>IGCSE / O Level</h3>
 
             <p class="price">
@@ -2697,14 +2151,16 @@ p{
             <button onclick="subscribe('Basic')">
                 Enroll Now
             </button>
+
         </div>
 
-        <!-- AS Level -->
+        <!-- AS LEVEL -->
         <div class="card best">
+
             <h3>AS Level</h3>
 
             <p class="price">
-              Rs 18000/- <span>/month</span>
+                Rs 18000/- <span>/month</span>
             </p>
 
             <ul>
@@ -2717,14 +2173,16 @@ p{
             <button onclick="subscribe('Standard')">
                 Enroll Now
             </button>
+
         </div>
 
-        <!-- A2 Level -->
+        <!-- A2 LEVEL -->
         <div class="card">
+
             <h3>A2 Level</h3>
 
             <p class="price">
-              Rs 18000/- <span>/month</span>
+                Rs 18000/- <span>/month</span>
             </p>
 
             <ul>
@@ -2737,76 +2195,114 @@ p{
             <button onclick="subscribe('Premium')">
                 Enroll Now
             </button>
+
         </div>
 
     </div>
 
 </section>
 
-      </section> <br><br><br><br>f
-<!-- Floating WhatsApp Button -->
- <a href="https://wa.me/923112080273" target="_blank"class="whatsapp-float" id="whatsappBtn">
+</section>
+
+<br><br><br><br>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/923112080273" target="_blank" class="whatsapp-float" id="whatsappBtn">
+
     <span class="tooltip">Chat with us</span>
 
-    <!-- WhatsApp SVG Icon -->
     <svg viewBox="0 0 32 32">
         <path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.75A12.95 12.95 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm0 23.71c-1.88 0-3.72-.5-5.34-1.45l-.38-.22-3.96 1.04 1.06-3.87-.24-.4A10.69 10.69 0 1 1 16.01 26.71zm5.86-8.01c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.59-1.9-1.77-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.38-.26-.62-.53-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63s1.14 3.05 1.3 3.26c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.67.76.24 1.45.21 1.99.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.14-.29-.22-.61-.38z"/>
     </svg>
+
 </a>
 
-    </div>
-    <section id="contact" class="contact-section">
-  
-  <div class="container">
+</div>
 
-    <div class="grid md:grid-cols-3 gap-8 text-white">
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
 
-      <!-- ABOUT -->
-      <div class="about-box">
-        <h3 class="text-xl font-bold mb-3">Cognitive Learning</h3>
-        <p class="text-sm leading-6">
-          We provide high-quality tuition with expert tutors, interactive lessons,
-          and personalized guidance to help students achieve academic success.
-        </p>
-      </div>
+    <div class="container">
 
-      <!-- QUICK LINKS -->
-      <div>
-        <h3 class="text-xl font-bold mb-3">Quick Links</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#courses">Courses</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-        </ul>
-      </div>
+        <div class="grid md:grid-cols-3 gap-8 text-white">
 
-      <!-- CONTACT INFO -->
-      <div>
-        <h3 class="text-xl font-bold mb-3">Contact Us</h3>
-        <p class="text-sm mb-2">
-          📍 C-63 Level 2nd, DHA Phase V, Karachi
-        </p>
-        <p class="text-sm mb-2">📞 +92 311 2080273</p>
-        <p class="text-sm mb-4">✉️ cognitivelearning.edu@gmail.com</p>
+            <!-- ABOUT -->
+            <div class="about-box">
 
-         <div class="social-icons">
-                <a href="https://wa.me/923112080273" target="_blank" style="color:#25D366;"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://www.facebook.com" target="_blank" style="color:#3b5998;"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com" target="_blank" style="color:#E1306C;"><i class="fab fa-instagram"></i></a>
-              
+                <h3 class="text-xl font-bold mb-3">
+                    Cognitive Learning
+                </h3>
+
+                <p class="text-sm leading-6">
+                    We provide high-quality tuition with expert tutors, interactive lessons,
+                    and personalized guidance to help students achieve academic success.
+                </p>
+
             </div>
-      </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+
+                <h3 class="text-xl font-bold mb-3">
+                    Quick Links
+                </h3>
+
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div>
+
+                <h3 class="text-xl font-bold mb-3">
+                    Contact Us
+                </h3>
+
+                <p class="text-sm mb-2">
+                    📍 C-63 Level 2nd, DHA Phase V, Karachi
+                </p>
+
+                <p class="text-sm mb-2">
+                    📞 +92 311 2080273
+                </p>
+
+                <p class="text-sm mb-4">
+                    ✉️ cognitivelearning.edu@gmail.com
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="https://wa.me/923112080273" target="_blank" style="color:#25D366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com" target="_blank" style="color:#3b5998;">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com" target="_blank" style="color:#E1306C;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
-  </div>
-
-  <div class="text-center text-sm mt-8 border-t border-gray-400 pt-4 text-white">
-    © 2026 Cognitive Learning. All Rights Reserved.
-  </div>
+    <div class="text-center text-sm mt-8 border-t border-gray-400 pt-4 text-white">
+        © 2026 Cognitive Learning. All Rights Reserved.
+    </div>
 
 </section>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -2875,17 +2371,181 @@ document.addEventListener("DOMContentLoaded", () => {
       START ANIMATIONS
     ==============================*/
 
-    // Why Choose Us (Right → Center)
     animateCards(".why-us-card", 350);
-
-    // Short Courses (Left → Center)
     animateCards(".tuition-card", 350);
-
-    // Pricing (Bottom → Up)
     animateCards(".pricing-cards .card", 350);
+
+    /*==============================
+      RANDOM TEACHER CREDENTIALS
+    ==============================*/
+
+    function generateRandomCredentials() {
+
+        const randomNumber = Math.floor(1000 + Math.random() * 9000);
+
+        const randomPasswordPart = Math.random()
+            .toString(36)
+            .substring(2, 8);
+
+        const email = "teacher" + randomNumber + "@cognitivelearning.edu";
+
+        const password = "CLC@" + randomPasswordPart + randomNumber;
+
+        return {
+            email: email,
+            password: password
+        };
+
+    }
+
+    // Generate credentials for this page session
+    window.demoTeacher = generateRandomCredentials();
+
+    // Display generated credentials in the popup
+    document.getElementById("demoEmail").textContent =
+        window.demoTeacher.email;
+
+    document.getElementById("demoPassword").textContent =
+        window.demoTeacher.password;
+
+    /*==============================
+      TEACHER LOGIN FORM
+    ==============================*/
+
+    const loginForm = document.getElementById("teacherLoginForm");
+
+    if (loginForm) {
+
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const enteredEmail = document
+                .getElementById("loginEmail")
+                .value
+                .trim();
+
+            const enteredPassword = document
+                .getElementById("loginPassword")
+                .value;
+
+            const message = document.getElementById("loginMessage");
+
+            // Check generated email and password
+            if (
+                enteredEmail === window.demoTeacher.email &&
+                enteredPassword === window.demoTeacher.password
+            ) {
+
+                message.style.color = "#16a34a";
+                message.textContent = "Login successful! Opening Teacher Portal...";
+
+                localStorage.setItem("teacherLoggedIn", "true");
+                localStorage.setItem("teacherEmail", enteredEmail);
+
+                setTimeout(() => {
+
+                    window.location.href = "Teacher Portal.html";
+
+                }, 1000);
+
+            } else {
+
+                message.style.color = "#dc2626";
+                message.textContent = "Invalid email or password. Please try again.";
+
+            }
+
+        });
+
+    }
 
 });
 
+/*==============================
+  OPEN LOGIN POPUP
+==============================*/
+
+function openLogin() {
+
+    const overlay = document.getElementById("loginOverlay");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    overlay.classList.add("active");
+
+    if (mobileMenu) {
+        mobileMenu.classList.add("hidden");
+    }
+
+    document.getElementById("loginMessage").textContent = "";
+
+}
+
+/*==============================
+  CLOSE LOGIN POPUP
+==============================*/
+
+function closeLogin() {
+
+    document
+        .getElementById("loginOverlay")
+        .classList.remove("active");
+
+}
+
+/*==============================
+  SHOW / HIDE PASSWORD
+==============================*/
+
+function togglePassword() {
+
+    const passwordInput = document.getElementById("loginPassword");
+
+    const toggleButton = document.getElementById("passwordToggle");
+
+    const icon = toggleButton.querySelector("i");
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        passwordInput.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+/*==============================
+  CLOSE POPUP ON OUTSIDE CLICK
+==============================*/
+
+document.getElementById("loginOverlay").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeLogin();
+    }
+
+});
+
+/*==============================
+  CLOSE POPUP WITH ESCAPE KEY
+==============================*/
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeLogin();
+    }
+
+});
 
 /*==============================
   PRICING BUTTON
@@ -2894,27 +2554,30 @@ document.addEventListener("DOMContentLoaded", () => {
 function subscribe(planName) {
 
     localStorage.setItem("selectedPlan", planName);
+
     window.location.href = "Student Registration form.html";
 
 }
 
+/*==============================
+  BACKEND CONNECTION TEST
+==============================*/
 
-// ==========================
-// BACKEND CONNECTION TEST
-// ==========================
 fetch("https://cognitive-learning-backend.vercel.app/api/test")
-    .then(function (response) {
+
+    .then(function(response) {
         return response.json();
     })
-    .then(function (data) {
+
+    .then(function(data) {
         console.log("Backend Connected:", data.message);
     })
-    .catch(function (error) {
+
+    .catch(function(error) {
         console.error("Connection Error:", error);
     });
+
 </script>
-  
 
 </body>
 </html>
-
