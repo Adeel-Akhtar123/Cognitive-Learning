@@ -1725,7 +1725,7 @@ nav a:hover{
         <!-- TEACHER LOGIN BUTTON -->
         <button class="teacher-login-btn" onclick="openLogin()">
             <i class="fas fa-user-lock"></i>
-            Teacher Login
+            Login
         </button>
     </nav>
 
@@ -1743,7 +1743,7 @@ nav a:hover{
     <!-- MOBILE TEACHER LOGIN BUTTON -->
     <button class="teacher-login-btn mobile-login-btn" onclick="openLogin()">
         <i class="fas fa-user-lock"></i>
-        Teacher Login
+         Login
     </button>
 </div>
 
@@ -1759,13 +1759,8 @@ nav a:hover{
             &times;
         </button>
 
-        <img
-            src="Image/logo_CLC-removebg-preview.png"
-            class="login-logo"
-            alt="Cognitive Learning Logo"
-        >
-
-        <h2 class="login-heading">Teacher Login</h2>
+    
+        <h2 class="login-heading"> Login</h2>
 
         <p class="login-description">
             Login to access your Teacher Portal
@@ -2304,49 +2299,96 @@ nav a:hover{
 </section>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
 
-    /*==============================
-      MOBILE MENU
-    ==============================*/
+/*=====================================================
+    COGNITIVE LEARNING - MAIN JAVASCRIPT
+=====================================================*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /*=====================================================
+        1. TEACHER LOGIN CREDENTIALS
+    =====================================================*/
+
+    const TEACHER_EMAIL = "Shariq@cognitive-learning.edu";
+    const TEACHER_PASSWORD = "Shariq@2026";
+
+    // Display fixed credentials in login popup
+    const demoEmail = document.getElementById("demoEmail");
+    const demoPassword = document.getElementById("demoPassword");
+
+    if (demoEmail) {
+        demoEmail.textContent = TEACHER_EMAIL;
+    }
+
+    if (demoPassword) {
+        demoPassword.textContent = TEACHER_PASSWORD;
+    }
+
+
+    /*=====================================================
+        2. MOBILE MENU
+    =====================================================*/
 
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
 
     if (menuBtn && mobileMenu) {
 
-        menuBtn.addEventListener("click", () => {
+        menuBtn.addEventListener("click", function () {
+
             mobileMenu.classList.toggle("hidden");
+
         });
 
-        mobileMenu.querySelectorAll("a").forEach(link => {
+        // Close menu when a navigation link is clicked
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
 
-            link.addEventListener("click", () => {
+            link.addEventListener("click", function () {
+
                 mobileMenu.classList.add("hidden");
+
             });
 
         });
 
     }
 
-    /*==============================
-      COMMON ANIMATION FUNCTION
-    ==============================*/
+
+    /*=====================================================
+        3. COMMON CARD ANIMATION FUNCTION
+    =====================================================*/
 
     function animateCards(selector, delay = 300) {
 
         const cards = document.querySelectorAll(selector);
 
-        const observer = new IntersectionObserver((entries) => {
+        if (!cards.length) {
+            return;
+        }
 
-            entries.forEach(entry => {
+        // Fallback if IntersectionObserver is unavailable
+        if (!("IntersectionObserver" in window)) {
+
+            cards.forEach(function (card) {
+                card.classList.add("show");
+            });
+
+            return;
+        }
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
 
                 if (entry.isIntersecting) {
 
-                    cards.forEach((card, index) => {
+                    cards.forEach(function (card, index) {
 
-                        setTimeout(() => {
+                        setTimeout(function () {
+
                             card.classList.add("show");
+
                         }, index * delay);
 
                     });
@@ -2361,89 +2403,65 @@ document.addEventListener("DOMContentLoaded", () => {
             threshold: 0.2
         });
 
-        if (cards.length > 0) {
-            observer.observe(cards[0]);
-        }
+        observer.observe(cards[0]);
 
     }
 
-    /*==============================
-      START ANIMATIONS
-    ==============================*/
+
+    /*=====================================================
+        4. START PAGE ANIMATIONS
+    =====================================================*/
 
     animateCards(".why-us-card", 350);
+
     animateCards(".tuition-card", 350);
+
     animateCards(".pricing-cards .card", 350);
 
-    /*==============================
-      RANDOM TEACHER CREDENTIALS
-    ==============================*/
 
-    function generateRandomCredentials() {
-
-        const randomNumber = Math.floor(1000 + Math.random() * 9000);
-
-        const randomPasswordPart = Math.random()
-            .toString(36)
-            .substring(2, 8);
-
-        const email = "teacher" + randomNumber + "@cognitivelearning.edu";
-
-        const password = "CLC@" + randomPasswordPart + randomNumber;
-
-        return {
-            email: email,
-            password: password
-        };
-
-    }
-
-    // Generate credentials for this page session
-    window.demoTeacher = generateRandomCredentials();
-
-    // Display generated credentials in the popup
-    document.getElementById("demoEmail").textContent =
-        window.demoTeacher.email;
-
-    document.getElementById("demoPassword").textContent =
-        window.demoTeacher.password;
-
-    /*==============================
-      TEACHER LOGIN FORM
-    ==============================*/
+    /*=====================================================
+        5. TEACHER LOGIN FORM
+    =====================================================*/
 
     const loginForm = document.getElementById("teacherLoginForm");
 
     if (loginForm) {
 
-        loginForm.addEventListener("submit", function(event) {
+        loginForm.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
-            const enteredEmail = document
-                .getElementById("loginEmail")
-                .value
-                .trim();
-
-            const enteredPassword = document
-                .getElementById("loginPassword")
-                .value;
-
+            const emailInput = document.getElementById("loginEmail");
+            const passwordInput = document.getElementById("loginPassword");
             const message = document.getElementById("loginMessage");
 
-            // Check generated email and password
+            if (!emailInput || !passwordInput || !message) {
+                return;
+            }
+
+            const enteredEmail = emailInput.value.trim().toLowerCase();
+
+            const enteredPassword = passwordInput.value;
+
+            // Check teacher credentials
             if (
-                enteredEmail === window.demoTeacher.email &&
-                enteredPassword === window.demoTeacher.password
+                enteredEmail === TEACHER_EMAIL.toLowerCase() &&
+                enteredPassword === TEACHER_PASSWORD
             ) {
 
+                // Successful login message
                 message.style.color = "#16a34a";
-                message.textContent = "Login successful! Opening Teacher Portal...";
 
+                message.textContent =
+                    "Login successful! Opening Teacher Portal...";
+
+                // Save login information
                 localStorage.setItem("teacherLoggedIn", "true");
-                localStorage.setItem("teacherEmail", enteredEmail);
 
-                setTimeout(() => {
+                localStorage.setItem("teacherEmail", TEACHER_EMAIL);
+
+                // Redirect to Teacher Portal
+                setTimeout(function () {
 
                     window.location.href = "Teacher Portal.html";
 
@@ -2451,8 +2469,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
+                // Invalid login message
                 message.style.color = "#dc2626";
-                message.textContent = "Invalid email or password. Please try again.";
+
+                message.textContent =
+                    "Invalid email or password. Please try again.";
 
             }
 
@@ -2460,42 +2481,129 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
+    /*=====================================================
+        6. CLOSE LOGIN POPUP ON OUTSIDE CLICK
+    =====================================================*/
+
+    const loginOverlay = document.getElementById("loginOverlay");
+
+    if (loginOverlay) {
+
+        loginOverlay.addEventListener("click", function (event) {
+
+            if (event.target === loginOverlay) {
+
+                closeLogin();
+
+            }
+
+        });
+
+    }
+
+
+    /*=====================================================
+        7. CLOSE POPUP USING ESCAPE KEY
+    =====================================================*/
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeLogin();
+
+        }
+
+    });
+
+
+    /*=====================================================
+        8. BACKEND CONNECTION TEST
+    =====================================================*/
+
+    fetch("https://cognitive-learning-backend.vercel.app/api/test")
+
+        .then(function (response) {
+
+            if (!response.ok) {
+
+                throw new Error("Backend returned status: " + response.status);
+
+            }
+
+            return response.json();
+
+        })
+
+        .then(function (data) {
+
+            console.log("Backend Connected:", data.message);
+
+        })
+
+        .catch(function (error) {
+
+            console.error("Backend Connection Error:", error);
+
+        });
+
 });
 
-/*==============================
-  OPEN LOGIN POPUP
-==============================*/
+
+/*=====================================================
+    9. OPEN TEACHER LOGIN POPUP
+=====================================================*/
 
 function openLogin() {
 
     const overlay = document.getElementById("loginOverlay");
+
     const mobileMenu = document.getElementById("mobileMenu");
 
-    overlay.classList.add("active");
+    if (overlay) {
 
-    if (mobileMenu) {
-        mobileMenu.classList.add("hidden");
+        overlay.classList.add("active");
+
     }
 
-    document.getElementById("loginMessage").textContent = "";
+    if (mobileMenu) {
+
+        mobileMenu.classList.add("hidden");
+
+    }
+
+    const message = document.getElementById("loginMessage");
+
+    if (message) {
+
+        message.textContent = "";
+
+    }
 
 }
 
-/*==============================
-  CLOSE LOGIN POPUP
-==============================*/
+
+/*=====================================================
+    10. CLOSE TEACHER LOGIN POPUP
+=====================================================*/
 
 function closeLogin() {
 
-    document
-        .getElementById("loginOverlay")
-        .classList.remove("active");
+    const overlay = document.getElementById("loginOverlay");
+
+    if (overlay) {
+
+        overlay.classList.remove("active");
+
+    }
 
 }
 
-/*==============================
-  SHOW / HIDE PASSWORD
-==============================*/
+
+/*=====================================================
+    11. SHOW / HIDE PASSWORD
+=====================================================*/
 
 function togglePassword() {
 
@@ -2503,81 +2611,78 @@ function togglePassword() {
 
     const toggleButton = document.getElementById("passwordToggle");
 
+    if (!passwordInput || !toggleButton) {
+        return;
+    }
+
     const icon = toggleButton.querySelector("i");
 
     if (passwordInput.type === "password") {
 
         passwordInput.type = "text";
 
-        icon.classList.remove("fa-eye");
-        icon.classList.add("fa-eye-slash");
+        if (icon) {
+
+            icon.classList.remove("fa-eye");
+
+            icon.classList.add("fa-eye-slash");
+
+        }
 
     } else {
 
         passwordInput.type = "password";
 
-        icon.classList.remove("fa-eye-slash");
-        icon.classList.add("fa-eye");
+        if (icon) {
+
+            icon.classList.remove("fa-eye-slash");
+
+            icon.classList.add("fa-eye");
+
+        }
 
     }
 
 }
 
-/*==============================
-  CLOSE POPUP ON OUTSIDE CLICK
-==============================*/
 
-document.getElementById("loginOverlay").addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        closeLogin();
-    }
-
-});
-
-/*==============================
-  CLOSE POPUP WITH ESCAPE KEY
-==============================*/
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        closeLogin();
-    }
-
-});
-
-/*==============================
-  PRICING BUTTON
-==============================*/
+/*=====================================================
+    12. PRICING / SUBSCRIBE BUTTON
+=====================================================*/
 
 function subscribe(planName) {
 
+    // Save selected subscription plan
     localStorage.setItem("selectedPlan", planName);
 
+    // Redirect to student registration
     window.location.href = "Student Registration form.html";
 
 }
 
-/*==============================
-  BACKEND CONNECTION TEST
-==============================*/
 
-fetch("https://cognitive-learning-backend.vercel.app/api/test")
+/*=====================================================
+    13. GLOBAL FUNCTION ACCESS
+=====================================================*/
 
-    .then(function(response) {
-        return response.json();
-    })
+// These functions are available to HTML onclick attributes.
 
-    .then(function(data) {
-        console.log("Backend Connected:", data.message);
-    })
+window.openLogin = openLogin;
 
-    .catch(function(error) {
-        console.error("Connection Error:", error);
-    });
+window.closeLogin = closeLogin;
+
+window.togglePassword = togglePassword;
+
+window.subscribe = subscribe;
+
+
+/*=====================================================
+    END OF COGNITIVE LEARNING JAVASCRIPT
+=====================================================*/
+
 
 </script>
 
 </body>
+
 </html>
