@@ -2662,18 +2662,16 @@ Together<br>for a Brighter<br>Future
 
 /* =========================================================
    COGNITIVE LEARNING
-   TEACHER PORTAL
-   CONNECTED DIRECTLY TO HOMEPAGE LOGIN
-   NO SERVER CONNECTION
-   ========================================================= */
-
+   TEACHER PORTAL - HOMEPAGE CONNECTED VERSION
+   NO SERVER / LOCAL STORAGE
+========================================================= */
 
 /* =========================================================
    1. CONFIGURATION
-   ========================================================= */
+========================================================= */
 
 const TEACHER_CONFIG = {
-    homepage: "Home.html",
+    homepage: "index.html",
     adminDashboard: "Admin Dashboard.html",
     studentPortal: "Student Portal.html",
 
@@ -2687,7 +2685,7 @@ const TEACHER_CONFIG = {
     sessionKey: "CLC_USER_SESSION",
     storageKey: "CLC_TEACHER_PORTAL_DATA_V1",
 
-    supportEmail: "admin@cognitivelearning.com"
+    supportEmail: "cognitivelearning.edu@gmail.com"
 };
 
 const PAGE_NAMES = {
@@ -2714,19 +2712,39 @@ const SCHEDULE_GRADES = [
 
 
 /* =========================================================
-   2. REGISTERED TEACHERS
-   ========================================================= */
+   2. TEACHER ACCOUNTS
+   MATCHES YOUR INDEX.HTML LOGIN
+========================================================= */
 
 const TEACHERS = {
 
+    "shariq@cognitive-learning.edu": {
+        name: "Sir Shariq Rafiq",
+        email: "shariq@cognitive-learning.edu",
+        subjects: [
+            "Physics",
+            "Chemistry",
+            "Computer Science"
+        ]
+    },
+
     "shariq@cognitivelearning.com": {
         name: "Sir Shariq Rafiq",
-        email: "shariq@cognitivelearning.com"
+        email: "shariq@cognitivelearning.com",
+        subjects: [
+            "Physics",
+            "Chemistry",
+            "Computer Science"
+        ]
     },
 
     "ahemad@cognitivelearning.com": {
         name: "Sir Ahemad Javed",
-        email: "ahemad@cognitivelearning.com"
+        email: "ahemad@cognitivelearning.com",
+        subjects: [
+            "Mathematics",
+            "Physics"
+        ]
     }
 
 };
@@ -2734,9 +2752,34 @@ const TEACHERS = {
 
 /* =========================================================
    3. TEACHER TIMETABLES
-   ========================================================= */
+========================================================= */
 
 const TEACHER_SCHEDULES = {
+
+    "shariq@cognitive-learning.edu": [
+
+        {
+            subject: "Physics",
+            days: ["Wednesday", "Friday"],
+            time: "06:00 – 07:00 PM",
+            tag: "tag-purple"
+        },
+
+        {
+            subject: "Chemistry",
+            days: ["Wednesday", "Friday"],
+            time: "07:00 – 08:00 PM",
+            tag: "tag-green"
+        },
+
+        {
+            subject: "Computer Science",
+            days: ["Monday", "Tuesday", "Thursday"],
+            time: "07:00 – 08:00 PM",
+            tag: "tag-blue"
+        }
+
+    ],
 
     "shariq@cognitivelearning.com": [
 
@@ -2786,7 +2829,7 @@ const TEACHER_SCHEDULES = {
 
 /* =========================================================
    4. GENERAL HELPERS
-   ========================================================= */
+========================================================= */
 
 function getElement(id) {
     return document.getElementById(id);
@@ -2798,13 +2841,13 @@ function val(id) {
 
 function escapeHTML(value) {
 
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
-    }[character]));
+    }[char]));
 
 }
 
@@ -2821,9 +2864,9 @@ function formatDate(date = new Date()) {
 
 function getTodayName() {
 
-    return new Date().toLocaleDateString("en-US", {
+    return new Intl.DateTimeFormat("en-US", {
         weekday: "long"
-    });
+    }).format(new Date());
 
 }
 
@@ -2847,49 +2890,77 @@ function showToast(message) {
 
 }
 
+function safeArray(value) {
+    return Array.isArray(value) ? value : [];
+}
+
 
 /* =========================================================
-   5. HOMEPAGE SESSION CONNECTION
-   ========================================================= */
+   5. HOMEPAGE LOGIN CONNECTION
+========================================================= */
 
 /*
-   Homepage saves:
+   Your index.html currently saves:
 
-   sessionStorage.setItem(
-       "CLC_USER_SESSION",
-       JSON.stringify({
-           name: user.name,
-           email: user.email,
-           role: user.role,
-           loginTime: new Date().toISOString()
-       })
-   );
+   localStorage.setItem("teacherLoggedIn", "true");
+   localStorage.setItem("teacherEmail", TEACHER_EMAIL);
 
-   This portal reads exactly the same session.
+   This portal supports those exact keys.
+
+   It also supports the shared CLC_USER_SESSION format.
 */
-
 
 function getLoggedInUser() {
 
-    let session = null;
-
     try {
 
-        session =
-            sessionStorage.getItem(TEACHER_CONFIG.sessionKey);
+        // First check the shared CLC session.
+        let session =
+            localStorage.getItem(TEACHER_CONFIG.sessionKey);
 
         if (!session) {
-            session =
-                localStorage.getItem(TEACHER_CONFIG.sessionKey);
+            session = sessionStorage.getItem(
+                TEACHER_CONFIG.sessionKey
+            );
         }
 
-        if (!session) return null;
+        if (session) {
 
-        return JSON.parse(session);
+            const user = JSON.parse(session);
+
+            if (user && user.email) {
+                return user;
+            }
+
+        }
+
+        // Read the exact login keys from index.html.
+        const isLoggedIn =
+            localStorage.getItem("teacherLoggedIn");
+
+        const email =
+            localStorage.getItem("teacherEmail");
+
+        if (isLoggedIn === "true" && email) {
+
+            return {
+                name: TEACHERS[email.trim().toLowerCase()]?.name
+                    || "Teacher",
+
+                email: email.trim().toLowerCase(),
+
+                role: "teacher",
+
+                loginTime: new Date().toISOString()
+            };
+
+        }
+
+        return null;
 
     } catch (error) {
 
-        console.error("CLC session error:", error);
+        console.error("CLC login session error:", error);
         return null;
 
     }
@@ -2899,25 +2970,26 @@ function getLoggedInUser() {
 
 /* =========================================================
    6. CURRENT TEACHER
-   ========================================================= */
+========================================================= */
 
 function getCurrentTeacher() {
 
     const user = getLoggedInUser();
 
-    if (!user || !user.email) return null;
+    if (!user?.email) return null;
 
     const email = user.email.trim().toLowerCase();
 
-    const registered = TEACHERS[email];
+    const registeredTeacher = TEACHERS[email];
 
-    if (!registered) return null;
+    if (!registeredTeacher) return null;
 
     return {
-        ...registered,
+        ...registeredTeacher,
         ...user,
-        name: registered.name,
-        email
+        name: registeredTeacher.name,
+        email,
+        subjects: registeredTeacher.subjects
     };
 
 }
@@ -2925,7 +2997,7 @@ function getCurrentTeacher() {
 
 /* =========================================================
    7. PROTECT TEACHER PORTAL
-   ========================================================= */
+========================================================= */
 
 function protectTeacherPortal() {
 
@@ -2941,7 +3013,7 @@ function protectTeacherPortal() {
 
     }
 
-    const role = String(user.role || "").toLowerCase();
+    const role = String(user.role || "teacher").toLowerCase();
 
     if (role === "admin") {
 
@@ -2973,15 +3045,13 @@ function protectTeacherPortal() {
 
     }
 
-    const teacher = getCurrentTeacher();
+    if (!getCurrentTeacher()) {
 
-    if (!teacher) {
-
-        alert("Your teacher account is not registered in the CLC Teacher Portal.");
-
-        window.location.replace(
-            TEACHER_CONFIG.homepage
+        alert(
+            "Your teacher account is not registered in Cognitive Learning."
         );
+
+        logoutTeacher(false);
 
         return false;
 
@@ -2994,7 +3064,7 @@ function protectTeacherPortal() {
 
 /* =========================================================
    8. DISPLAY TEACHER INFORMATION
-   ========================================================= */
+========================================================= */
 
 function displayTeacherInformation() {
 
@@ -3002,23 +3072,21 @@ function displayTeacherInformation() {
 
     if (!teacher) return;
 
-    document.querySelectorAll("[data-teacher-name]").forEach(element => {
+    document.querySelectorAll(
+        "[data-teacher-name], [data-user-name]"
+    ).forEach(element => {
         element.textContent = teacher.name;
     });
 
-    document.querySelectorAll("[data-teacher-email]").forEach(element => {
+    document.querySelectorAll(
+        "[data-teacher-email], [data-user-email]"
+    ).forEach(element => {
         element.textContent = teacher.email;
     });
 
-    document.querySelectorAll("[data-user-name]").forEach(element => {
-        element.textContent = teacher.name;
-    });
-
-    document.querySelectorAll("[data-user-email]").forEach(element => {
-        element.textContent = teacher.email;
-    });
-
-    document.querySelectorAll("[data-user-role]").forEach(element => {
+    document.querySelectorAll(
+        "[data-user-role]"
+    ).forEach(element => {
         element.textContent = "TEACHER";
     });
 
@@ -3030,7 +3098,7 @@ function displayTeacherInformation() {
 
 /* =========================================================
    9. DATE AND CLOCK
-   ========================================================= */
+========================================================= */
 
 function updateDate() {
 
@@ -3048,10 +3116,13 @@ function updateClock() {
 
     if (!element) return;
 
-    element.textContent = new Date().toLocaleTimeString("en-PK", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+    element.textContent = new Date().toLocaleTimeString(
+        "en-PK",
+        {
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
 
 }
 
@@ -3064,17 +3135,21 @@ function updateScheduleDate() {
     const month = getElement("scheduleMonth");
 
     if (day) {
-        day.textContent = today.toLocaleDateString("en-PK", {
-            weekday: "short"
-        });
+        day.textContent = today.toLocaleDateString(
+            "en-PK",
+            { weekday: "short" }
+        );
     }
 
-    if (date) date.textContent = today.getDate();
+    if (date) {
+        date.textContent = today.getDate();
+    }
 
     if (month) {
-        month.textContent = today.toLocaleDateString("en-PK", {
-            month: "short"
-        });
+        month.textContent = today.toLocaleDateString(
+            "en-PK",
+            { month: "short" }
+        );
     }
 
 }
@@ -3082,7 +3157,7 @@ function updateScheduleDate() {
 
 /* =========================================================
    10. MOBILE SIDEBAR
-   ========================================================= */
+========================================================= */
 
 function openSidebar() {
 
@@ -3114,14 +3189,14 @@ function toggleSidebar() {
 
 
 /* =========================================================
-   11. NAVIGATION
-   ========================================================= */
+   11. PAGE NAVIGATION
+========================================================= */
 
 function currentPage() {
 
     const page =
-        new URLSearchParams(window.location.search).get("page") ||
-        "dashboard";
+        new URLSearchParams(location.search).get("page")
+        || "dashboard";
 
     return PAGE_NAMES[page] ? page : "dashboard";
 
@@ -3131,23 +3206,39 @@ function goPage(page) {
 
     if (!PAGE_NAMES[page]) return;
 
-    const url = new URL(window.location.href);
+    const url = new URL(location.href);
 
     url.searchParams.set("page", page);
 
-    window.location.href = url.href;
+    history.pushState({}, "", url);
+
+    closeSidebar();
+
+    renderPage();
 
 }
 
 function initializeNavigation() {
 
-    document.querySelectorAll(".side-nav .nav-link").forEach(link => {
+    document.querySelectorAll(
+        ".side-nav .nav-link"
+    ).forEach(link => {
 
-        link.addEventListener("click", () => {
+        link.addEventListener("click", function(event) {
 
-            if (window.innerWidth <= 850) {
-                closeSidebar();
-            }
+            const href = this.getAttribute("href") || "";
+
+            if (!href.includes("?page=")) return;
+
+            const url = new URL(href, location.href);
+
+            const page = url.searchParams.get("page");
+
+            if (!PAGE_NAMES[page]) return;
+
+            event.preventDefault();
+
+            goPage(page);
 
         });
 
@@ -3173,16 +3264,10 @@ function initializeQuickCards() {
 
                 event.preventDefault();
 
-                const label =
-                    this.querySelector("strong")?.textContent ||
-                    this.textContent.trim();
+                showToast(
+                    "This section is not available on the current dashboard."
+                );
 
-                showToast(`${label} section is not connected yet.`);
-
-            }
-
-            if (window.innerWidth <= 850) {
-                closeSidebar();
             }
 
         });
@@ -3194,7 +3279,7 @@ function initializeQuickCards() {
 
 /* =========================================================
    12. LOGOUT
-   ========================================================= */
+========================================================= */
 
 function logoutTeacher(askConfirmation = true) {
 
@@ -3205,19 +3290,17 @@ function logoutTeacher(askConfirmation = true) {
         return;
     }
 
-    /*
-       Remove the common homepage session.
-       This also logs the user out of other
-       CLC pages using this shared session.
-    */
+    localStorage.removeItem(
+        TEACHER_CONFIG.sessionKey
+    );
 
     sessionStorage.removeItem(
         TEACHER_CONFIG.sessionKey
     );
 
-    localStorage.removeItem(
-        TEACHER_CONFIG.sessionKey
-    );
+    // Clear homepage login session.
+    localStorage.removeItem("teacherLoggedIn");
+    localStorage.removeItem("teacherEmail");
 
     window.location.replace(
         TEACHER_CONFIG.homepage
@@ -3228,7 +3311,7 @@ function logoutTeacher(askConfirmation = true) {
 
 /* =========================================================
    13. TEACHER-SPECIFIC CONTENT
-   ========================================================= */
+========================================================= */
 
 function filterTeacherSections() {
 
@@ -3240,12 +3323,13 @@ function filterTeacherSections() {
         "[data-assigned-teacher-email]"
     ).forEach(element => {
 
-        const assignedEmail = (
-            element.getAttribute("data-assigned-teacher-email") || ""
+        const email = (
+            element.getAttribute(
+                "data-assigned-teacher-email"
+            ) || ""
         ).trim().toLowerCase();
 
-        element.hidden =
-            assignedEmail !== teacher.email;
+        element.hidden = email !== teacher.email;
 
     });
 
@@ -3253,20 +3337,26 @@ function filterTeacherSections() {
 
 
 /* =========================================================
-   14. LOCAL STORAGE
-   ========================================================= */
+   14. LOCAL STORAGE DATABASE
+========================================================= */
 
 function readPortalData() {
 
     try {
 
-        return JSON.parse(
-            localStorage.getItem(TEACHER_CONFIG.storageKey)
-        ) || {};
+        const stored = JSON.parse(
+            localStorage.getItem(
+                TEACHER_CONFIG.storageKey
+            )
+        );
+
+        return stored && typeof stored === "object"
+            ? stored
+            : {};
 
     } catch (error) {
 
-        console.error("Portal storage error:", error);
+        console.error("Portal data error:", error);
         return {};
 
     }
@@ -3284,33 +3374,60 @@ function writePortalData(data) {
 
 function teacherKey() {
 
-    const teacher = getCurrentTeacher();
+    return getCurrentTeacher()?.email || "teacher";
 
-    return teacher?.email || "teacher";
+}
+
+function createDefaultData() {
+
+    return {
+        attendance: [],
+        materials: [],
+        leave: [],
+        schedule: [],
+        earnings: [],
+        notifications: [],
+        profile: {}
+    };
 
 }
 
 function scopedData() {
 
     const all = readPortalData();
-
     const key = teacherKey();
 
     if (!all[key]) {
-
-        all[key] = {
-
-            attendance: [],
-            materials: [],
-            leave: [],
-            schedule: [],
-            earnings: [],
-            notifications: [],
-            profile: {}
-
-        };
-
+        all[key] = createDefaultData();
     }
+
+    // Keep older stored records compatible.
+    const defaults = createDefaultData();
+
+    all[key] = {
+        ...defaults,
+        ...all[key]
+    };
+
+    Object.keys(defaults).forEach(key => {
+
+        if (
+            Array.isArray(defaults[key]) &&
+            !Array.isArray(all[teacherKey()][key])
+        ) {
+            all[teacherKey()][key] = [];
+        }
+
+    });
+
+    if (
+        !all[teacherKey()].profile ||
+        typeof all[teacherKey()].profile !== "object"
+    ) {
+        all[teacherKey()].profile = {};
+    }
+
+    writePortalData(all);
 
     return {
         all,
@@ -3332,15 +3449,17 @@ function saveScoped(data) {
 
 /* =========================================================
    15. TABLE HELPER
-   ========================================================= */
+========================================================= */
 
 function tableOrEmpty(headers, rows, emptyMessage) {
 
     if (!rows.length) {
 
-        return `<div class="empty">${escapeHTML(
-            emptyMessage || "No records yet."
-        )}</div>`;
+        return `
+            <div class="empty">
+                ${escapeHTML(emptyMessage || "No records yet.")}
+            </div>
+        `;
 
     }
 
@@ -3367,14 +3486,11 @@ function tableOrEmpty(headers, rows, emptyMessage) {
 
 /* =========================================================
    16. IFRAME PAGES
-   ========================================================= */
+========================================================= */
 
 function renderPortalIframe(src, title) {
 
-    const iframeURL = new URL(
-        src,
-        window.location.href
-    );
+    const iframeURL = new URL(src, location.href);
 
     return `
         <div class="teacher-portfolio-container"
@@ -3407,7 +3523,7 @@ function renderPortalIframe(src, title) {
 
 /* =========================================================
    17. PAGE HEADERS
-   ========================================================= */
+========================================================= */
 
 function pageHeader(page, description) {
 
@@ -3526,36 +3642,38 @@ function pageHeader(page, description) {
 
 /* =========================================================
    18. TODAY'S CLASSES
-   ========================================================= */
+========================================================= */
 
 function getTodaysSchedule() {
 
-    const saved = scopedData().data.schedule || [];
+    const saved = safeArray(
+        scopedData().data.schedule
+    );
 
     const today = getTodayName();
 
-    if (saved.length) {
+    // Use the assigned teacher timetable as the default.
+    const assigned =
+        TEACHER_SCHEDULES[teacherKey()] || [];
 
-        return saved.filter(item =>
-            item.day === today ||
-            (Array.isArray(item.days) && item.days.includes(today))
-        );
-
-    }
-
-    const teacher = getCurrentTeacher();
-
-    const schedule =
-        TEACHER_SCHEDULES[teacher?.email] || [];
+    const schedule = saved.length
+        ? saved
+        : assigned.map(item => ({
+            subject: item.subject,
+            days: item.days,
+            time: item.time,
+            tag: item.tag,
+            grade: "All assigned grades"
+        }));
 
     return schedule
-        .filter(item => item.days.includes(today))
+        .filter(item =>
+            item.day === today ||
+            safeArray(item.days).includes(today)
+        )
         .map(item => ({
-            subject: item.subject,
-            day: today,
-            time: item.time,
-            grade: "All assigned grades",
-            tag: item.tag
+            ...item,
+            day: today
         }));
 
 }
@@ -3605,49 +3723,15 @@ function displayTodaysClasses() {
 
 /* =========================================================
    19. DASHBOARD
-   ========================================================= */
+========================================================= */
 
 function updateDashboardFromStorage() {
 
     const data = scopedData().data;
 
-    const timeline = getElement("todaySchedule");
+    displayTodaysClasses();
 
-    const entries = getTodaysSchedule();
-
-    if (timeline) {
-
-        timeline.innerHTML = entries.length
-
-            ? entries.map(item => `
-
-                <div class="timeline-item">
-
-                    <i></i>
-
-                    <div>
-                        <strong>${escapeHTML(item.time || "Time not set")}</strong>
-                        <b>${escapeHTML(item.subject || "Class")}</b>
-                        <small>${escapeHTML(item.grade || "")}</small>
-                    </div>
-
-                    <span class="class-tag tag-blue">
-                        ${escapeHTML(item.subject || "Class")}
-                    </span>
-
-                </div>
-
-            `).join("")
-
-            : `
-                <p style="font-size:13px;color:#64748b;">
-                    No classes scheduled for today.
-                </p>
-            `;
-
-    }
-
-    const records = data.attendance || [];
+    const records = safeArray(data.attendance);
 
     const count = status =>
         records.filter(item => item.status === status).length;
@@ -3658,9 +3742,13 @@ function updateDashboardFromStorage() {
 
     const donut = document.querySelector(".donut strong");
 
-    if (donut) donut.textContent = `${rate}%`;
+    if (donut) {
+        donut.textContent = rate + "%";
+    }
 
-    const legend = document.querySelector(".attendance-legend");
+    const legend = document.querySelector(
+        ".attendance-legend"
+    );
 
     if (legend) {
 
@@ -3681,12 +3769,27 @@ function updateDashboardFromStorage() {
 
     }
 
+    const metricValues = {
+        "[data-total-classes]": getTodaysSchedule().length,
+        "[data-total-attendance]": records.length,
+        "[data-total-materials]": data.materials.length,
+        "[data-total-leaves]": data.leave.length
+    };
+
+    Object.entries(metricValues).forEach(([selector, value]) => {
+
+        document.querySelectorAll(selector).forEach(element => {
+            element.textContent = value;
+        });
+
+    });
+
 }
 
 
 /* =========================================================
    20. RENDER PAGE
-   ========================================================= */
+========================================================= */
 
 function renderPage() {
 
@@ -3719,13 +3822,19 @@ function renderPage() {
     workspace.style.display =
         page === "dashboard" ? "none" : "block";
 
-    document.querySelectorAll(".side-nav .nav-link").forEach(link => {
+    document.querySelectorAll(
+        ".side-nav .nav-link"
+    ).forEach(link => {
 
         const href = link.getAttribute("href") || "";
 
+        const linkPage =
+            new URL(href, location.href)
+                .searchParams.get("page");
+
         link.classList.toggle(
             "active",
-            href.includes("page=" + page)
+            linkPage === page
         );
 
     });
@@ -3738,272 +3847,476 @@ function renderPage() {
 
     }
 
-    const teacher = getCurrentTeacher() || {};
-
+    const teacher = getCurrentTeacher();
     const data = scopedData().data;
-
-    const teacherName = teacher.name || "Teacher";
 
     let html = "";
 
-    if (page === "profile") {
+    switch (page) {
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.profilePage,
-            "CLC Teacher Portfolio"
-        );
+        case "profile":
 
-    } else if (page === "classes") {
+            html = renderPortalIframe(
+                TEACHER_CONFIG.profilePage,
+                "CLC Teacher Portfolio"
+            );
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.classesPage,
-            "CLC Teacher Classes"
-        );
+            break;
 
-    } else if (page === "schedule") {
+        case "classes":
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.schedulePage,
-            "CLC Teacher Schedule"
-        );
+            html = renderPortalIframe(
+                TEACHER_CONFIG.classesPage,
+                "CLC Teacher Classes"
+            );
 
-    } else if (page === "attendance") {
+            break;
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.attendancePage,
-            "CLC Teacher Attendance"
-        );
+        case "schedule":
 
-    } else if (page === "materials") {
+            html = pageHeader(page) + `
+                <div class="page-card">
+                    <h3>Add Class to My Schedule</h3>
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.materialsPage,
-            "CLC Teacher Study Materials"
-        );
+                    <div class="form-row">
 
-    } else if (page === "earnings") {
+                        <div>
+                            <label>Day</label>
+                            <select id="scDay">
+                                <option value="">Select Day</option>
+                                ${[
+                                    "Monday",
+                                    "Tuesday",
+                                    "Wednesday",
+                                    "Thursday",
+                                    "Friday",
+                                    "Saturday",
+                                    "Sunday"
+                                ].map(day => `
+                                    <option value="${day}">${day}</option>
+                                `).join("")}
+                            </select>
+                        </div>
 
-        html = renderPortalIframe(
-            TEACHER_CONFIG.earningsPage,
-            "CLC Teacher Earnings"
-        );
+                        <div>
+                            <label>Subject</label>
+                            <select id="scSubject">
+                                <option value="">Select Subject</option>
+                                ${teacher.subjects.map(subject => `
+                                    <option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>
+                                `).join("")}
+                            </select>
+                        </div>
 
-    } else if (page === "leave") {
+                        <div>
+                            <label>Grade</label>
+                            <select id="scGrade">
+                                ${SCHEDULE_GRADES.map(grade => `
+                                    <option value="${escapeHTML(grade)}">${escapeHTML(grade)}</option>
+                                `).join("")}
+                            </select>
+                        </div>
 
-        html = pageHeader(page) + `
+                        <div>
+                            <label>Class Time</label>
+                            <input id="scTime" type="text"
+                                placeholder="06:00 – 07:00 PM">
+                        </div>
 
-            <div class="page-card">
-
-                <h3>Apply for Leave</h3>
-
-                <div class="form-row">
-
-                    <div>
-                        <label>From</label>
-                        <input id="lvFrom" type="date">
                     </div>
 
-                    <div>
-                        <label>To</label>
-                        <input id="lvTo" type="date">
+                    <button id="addScheduleButton" type="button">
+                        Add Schedule
+                    </button>
+                </div>
+
+                <div class="page-card" style="margin-top:15px">
+                    <h3>My Timetable</h3>
+                    <div id="scheduleList"></div>
+                </div>
+            `;
+
+            break;
+
+        case "attendance":
+
+            html = pageHeader(page) + `
+                <div class="page-card">
+
+                    <h3>Record Student Attendance</h3>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label>Class</label>
+                            <input id="atClass" placeholder="Enter class">
+                        </div>
+
+                        <div>
+                            <label>Date</label>
+                            <input id="atDate" type="date">
+                        </div>
+
+                        <div>
+                            <label>Student Name</label>
+                            <input id="atStudent" placeholder="Student name">
+                        </div>
+
+                        <div>
+                            <label>Status</label>
+                            <select id="atStatus">
+                                <option value="">Select status</option>
+                                <option>Present</option>
+                                <option>Absent</option>
+                                <option>Late</option>
+                                <option>Leave</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button id="addAttendanceButton" type="button">
+                        Save Attendance
+                    </button>
+
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric">
+                        <b id="attTotal">0</b>
+                        <span>Total Records</span>
+                    </div>
+                    <div class="metric">
+                        <b id="attPresent">0</b>
+                        <span>Present</span>
+                    </div>
+                    <div class="metric">
+                        <b id="attAbsent">0</b>
+                        <span>Absent</span>
+                    </div>
+                    <div class="metric">
+                        <b id="attRate">0%</b>
+                        <span>Attendance Rate</span>
+                    </div>
+                </div>
+
+                <div class="page-card">
+                    <h3>Attendance History</h3>
+                    <div id="attendanceList"></div>
+                </div>
+            `;
+
+            break;
+
+        case "materials":
+
+            html = pageHeader(page) + `
+                <div class="page-card">
+
+                    <h3>Add Study Material Record</h3>
+
+                    <p class="field-help">
+                        This section saves resource information and links
+                        in your current browser. It does not upload files
+                        to a server.
+                    </p>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label>Title</label>
+                            <input id="mtTitle" placeholder="Material title">
+                        </div>
+
+                        <div>
+                            <label>Grade</label>
+                            <select id="mtGrade">
+                                ${SCHEDULE_GRADES.map(grade => `
+                                    <option value="${escapeHTML(grade)}">${escapeHTML(grade)}</option>
+                                `).join("")}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Subject</label>
+                            <select id="mtSubject">
+                                ${teacher.subjects.map(subject => `
+                                    <option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>
+                                `).join("")}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Type</label>
+                            <select id="mtType">
+                                <option>PDF</option>
+                                <option>Document</option>
+                                <option>Video</option>
+                                <option>Notes</option>
+                                <option>Link</option>
+                                <option>Assignment</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <label>Resource URL</label>
+                    <input id="mtUrl" type="url"
+                        placeholder="https://example.com/resource">
+
+                    <button id="addMaterialButton" type="button">
+                        Save Material Record
+                    </button>
+
+                </div>
+
+                <div class="page-card">
+                    <h3>My Study Materials</h3>
+                    <div id="materialList"></div>
+                </div>
+            `;
+
+            break;
+
+        case "earnings":
+
+            html = pageHeader(page) + `
+                <div class="page-card">
+
+                    <h3>Add Payment Record</h3>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label>Description</label>
+                            <input id="erDesc"
+                                placeholder="Monthly salary">
+                        </div>
+
+                        <div>
+                            <label>Date</label>
+                            <input id="erDate" type="date">
+                        </div>
+
+                        <div>
+                            <label>Amount (PKR)</label>
+                            <input id="erAmount" type="number"
+                                min="0" placeholder="Amount">
+                        </div>
+
+                    </div>
+
+                    <button id="addEarningButton" type="button">
+                        Save Payment
+                    </button>
+
+                </div>
+
+                <div class="page-card">
+                    <h3>Payment History</h3>
+                    <div id="earningList"></div>
+                </div>
+            `;
+
+            break;
+
+        case "leave":
+
+            html = pageHeader(page) + `
+                <div class="page-card">
+
+                    <h3>Apply for Leave</h3>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label>From</label>
+                            <input id="lvFrom" type="date">
+                        </div>
+
+                        <div>
+                            <label>To</label>
+                            <input id="lvTo" type="date">
+                        </div>
+
+                    </div>
+
+                    <label>Reason</label>
+                    <textarea id="lvReason"
+                        placeholder="Write your reason"></textarea>
+
+                    <button id="submitLeaveButton" type="button">
+                        Submit Request
+                    </button>
+
+                </div>
+
+                <div class="page-card">
+                    <h3>My Leave Requests</h3>
+                    <div id="leaveList"></div>
+                </div>
+            `;
+
+            break;
+
+        case "notifications":
+
+            html = pageHeader(page) + `
+                <div class="page-card">
+
+                    <h3>Notifications</h3>
+
+                    <div id="notificationList"></div>
+
+                    <div class="action-row">
+
+                        <button class="secondary" id="addReminderButton">
+                            Add Reminder
+                        </button>
+
+                        <button class="secondary" id="markReadButton">
+                            Mark All Read
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+            break;
+
+        case "settings":
+
+            html = pageHeader(page) + `
+                <div class="page-grid">
+
+                    <div class="page-card">
+
+                        <h3>Portal Preferences</h3>
+
+                        <label>Display Name</label>
+
+                        <input id="stName"
+                            value="${escapeHTML(data.profile.displayName || teacher.name)}">
+
+                        <label>Default Grade</label>
+
+                        <select id="stGrade">
+
+                            ${SCHEDULE_GRADES.map(grade => `
+                                <option value="${escapeHTML(grade)}"
+                                    ${data.profile.defaultGrade === grade ? "selected" : ""}>
+                                    ${escapeHTML(grade)}
+                                </option>
+                            `).join("")}
+
+                        </select>
+
+                        <button id="saveSettingsButton" type="button">
+                            Save Settings
+                        </button>
+
+                    </div>
+
+                    <div class="page-card">
+
+                        <h3>Data Management</h3>
+
+                        <p class="field-help">
+                            Records are stored locally in this browser.
+                        </p>
+
+                        <button class="secondary" id="exportDataButton">
+                            Export My Data
+                        </button>
+
+                        <button class="danger" id="clearDataButton">
+                            Clear My Portal Data
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+            break;
+
+        case "support":
+
+            html = pageHeader(page) + `
+                <div class="page-grid">
+
+                    <div class="page-card">
+
+                        <h3>Contact Administration</h3>
+
+                        <label>Subject</label>
+                        <input id="spSubject"
+                            placeholder="How can we help?">
+
+                        <label>Message</label>
+                        <textarea id="spMessage"
+                            placeholder="Describe your issue"></textarea>
+
+                        <button id="supportButton" type="button">
+                            Prepare Email
+                        </button>
+
+                    </div>
+
+                    <div class="page-card">
+
+                        <h3>Quick Help</h3>
+
+                        <p>• Manage assigned subjects through My Courses.</p>
+                        <p>• Record attendance through Attendance.</p>
+                        <p>• Submit leave requests through Leave Requests.</p>
+                        <p>• Access resources through Study Materials.</p>
+
+                    </div>
+
+                </div>
+            `;
+
+            break;
+
+        case "reports":
+
+            html = pageHeader(page) + `
+                <div class="metric-grid">
+
+                    <div class="metric">
+                        <b>${data.attendance.length}</b>
+                        <span>Attendance Records</span>
+                    </div>
+
+                    <div class="metric">
+                        <b>${data.materials.length}</b>
+                        <span>Material Records</span>
+                    </div>
+
+                    <div class="metric">
+                        <b>${data.schedule.length}</b>
+                        <span>Schedule Entries</span>
+                    </div>
+
+                    <div class="metric">
+                        <b>${data.leave.length}</b>
+                        <span>Leave Requests</span>
                     </div>
 
                 </div>
 
-                <label>Reason</label>
-
-                <textarea id="lvReason"
-                    placeholder="Write your reason"></textarea>
-
-                <button id="submitLeaveButton" type="button">
-                    Submit Request
-                </button>
-
-            </div>
-
-            <div class="page-card" style="margin-top:14px">
-
-                <h3>My Leave Requests</h3>
-
-                <div id="leaveList"></div>
-
-            </div>
-
-        `;
-
-    } else if (page === "notifications") {
-
-        html = pageHeader(page) + `
-
-            <div class="page-card">
-
-                <h3>Notifications</h3>
-
-                <div id="notificationList"></div>
-
-                <div class="action-row">
-
-                    <button class="secondary" id="addReminderButton">
-                        Add Reminder
-                    </button>
-
-                    <button class="secondary" id="markReadButton">
-                        Mark All Read
-                    </button>
-
-                </div>
-
-            </div>
-
-        `;
-
-    } else if (page === "settings") {
-
-        html = pageHeader(page) + `
-
-            <div class="page-grid">
-
                 <div class="page-card">
+                    <h3>Export My Report</h3>
 
-                    <h3>Portal Preferences</h3>
-
-                    <label>Display name</label>
-
-                    <input id="stName"
-                        value="${escapeHTML(data.profile.displayName || teacherName)}">
-
-                    <label>Default grade</label>
-
-                    <select id="stGrade">
-
-                        ${SCHEDULE_GRADES.map(grade => `
-
-                            <option
-                                ${data.profile.defaultGrade === grade ? "selected" : ""}>
-                                ${escapeHTML(grade)}
-                            </option>
-
-                        `).join("")}
-
-                    </select>
-
-                    <button id="saveSettingsButton" type="button">
-                        Save Settings
+                    <button id="downloadReportButton" type="button">
+                        Download Report
                     </button>
-
                 </div>
+            `;
 
-                <div class="page-card">
-
-                    <h3>Data Management</h3>
-
-                    <p class="field-help">
-                        Your portal records are stored in this browser,
-                        separately for each teacher.
-                    </p>
-
-                    <button class="secondary" id="exportDataButton">
-                        Export My Data (JSON)
-                    </button>
-
-                    <button class="danger" id="clearDataButton">
-                        Clear My Portal Data
-                    </button>
-
-                </div>
-
-            </div>
-
-        `;
-
-    } else if (page === "support") {
-
-        html = pageHeader(page) + `
-
-            <div class="page-grid">
-
-                <div class="page-card">
-
-                    <h3>Contact Administration</h3>
-
-                    <label>Subject</label>
-
-                    <input id="spSubject"
-                        placeholder="How can we help?">
-
-                    <label>Message</label>
-
-                    <textarea id="spMessage"
-                        placeholder="Describe your issue"></textarea>
-
-                    <button id="supportButton" type="button">
-                        Prepare Email
-                    </button>
-
-                    <p class="field-help">
-                        Your email application will open.
-                    </p>
-
-                </div>
-
-                <div class="page-card">
-
-                    <h3>Quick Help</h3>
-
-                    <p>• Manage assigned subjects through My Courses.</p>
-                    <p>• Record attendance through Attendance.</p>
-                    <p>• Submit leave requests through Leave Requests.</p>
-                    <p>• Access resources through Study Materials.</p>
-
-                </div>
-
-            </div>
-
-        `;
-
-    } else if (page === "reports") {
-
-        html = pageHeader(page) + `
-
-            <div class="metric-grid">
-
-                <div class="metric">
-                    <b>${data.attendance.length}</b>
-                    <span>Attendance records</span>
-                </div>
-
-                <div class="metric">
-                    <b>${data.materials.length}</b>
-                    <span>Material records</span>
-                </div>
-
-                <div class="metric">
-                    <b>${data.schedule.length}</b>
-                    <span>Schedule entries</span>
-                </div>
-
-                <div class="metric">
-                    <b>${data.leave.length}</b>
-                    <span>Leave requests</span>
-                </div>
-
-            </div>
-
-            <div class="page-card">
-
-                <h3>Exportable Report</h3>
-
-                <p class="field-help">
-                    Download your saved teacher portal data.
-                </p>
-
-                <button id="downloadReportButton" type="button">
-                    Download Report
-                </button>
-
-            </div>
-
-        `;
+            break;
 
     }
 
@@ -4011,8 +4324,11 @@ function renderPage() {
 
     initializeWorkspaceButtons();
 
+    if (page === "schedule") renderSchedule();
+    if (page === "attendance") renderAttendance();
+    if (page === "materials") renderMaterials();
+    if (page === "earnings") renderEarnings();
     if (page === "leave") renderLeave();
-
     if (page === "notifications") renderNotifications();
 
 }
@@ -4020,89 +4336,73 @@ function renderPage() {
 
 /* =========================================================
    21. WORKSPACE BUTTONS
-   ========================================================= */
+========================================================= */
 
 function initializeWorkspaceButtons() {
 
-    getElement("submitLeaveButton")?.addEventListener(
-        "click",
-        addLeave
-    );
+    const buttons = {
 
-    getElement("addReminderButton")?.addEventListener(
-        "click",
-        () => addPortalNotice(
+        addScheduleButton: addSchedule,
+        addAttendanceButton: addAttendance,
+        addMaterialButton: addMaterial,
+        addEarningButton: addEarning,
+        submitLeaveButton: addLeave,
+
+        addReminderButton: () => addPortalNotice(
             "Reminder",
             "Please review your class schedule."
-        )
-    );
+        ),
 
-    getElement("markReadButton")?.addEventListener(
-        "click",
-        markNoticesRead
-    );
+        markReadButton: markNoticesRead,
+        saveSettingsButton: saveSettings,
+        exportDataButton: exportTeacherData,
+        downloadReportButton: exportTeacherData,
+        clearDataButton: clearTeacherData,
+        supportButton: sendSupport
 
-    getElement("saveSettingsButton")?.addEventListener(
-        "click",
-        saveSettings
-    );
+    };
 
-    getElement("exportDataButton")?.addEventListener(
-        "click",
-        exportTeacherData
-    );
+    Object.entries(buttons).forEach(([id, callback]) => {
 
-    getElement("downloadReportButton")?.addEventListener(
-        "click",
-        exportTeacherData
-    );
+        getElement(id)?.addEventListener(
+            "click",
+            callback
+        );
 
-    getElement("clearDataButton")?.addEventListener(
-        "click",
-        clearTeacherData
-    );
-
-    getElement("supportButton")?.addEventListener(
-        "click",
-        sendSupport
-    );
+    });
 
 }
 
 
 /* =========================================================
    22. SCHEDULE FUNCTIONS
-   ========================================================= */
+========================================================= */
 
 function addSchedule() {
 
     const data = scopedData().data;
 
-    const day = val("scDay");
-    const subject = val("scSubject");
-    const grade = val("scGrade");
-    const time = val("scTime");
+    const record = {
+        day: val("scDay"),
+        subject: val("scSubject"),
+        grade: val("scGrade"),
+        time: val("scTime")
+    };
 
-    if (!day || !subject || !time) {
+    if (!record.day || !record.subject || !record.time) {
 
-        showToast("Please complete the schedule details.");
-
+        showToast("Please complete all schedule details.");
         return;
 
     }
 
-    data.schedule.push({
-        day,
-        subject,
-        grade,
-        time
-    });
+    data.schedule.push(record);
 
     saveScoped(data);
 
     renderSchedule();
-
     displayTodaysClasses();
+    updateDashboardFromStorage();
 
     showToast("Schedule entry saved.");
 
@@ -4111,23 +4411,35 @@ function addSchedule() {
 function renderSchedule() {
 
     const data = scopedData().data;
-
     const element = getElement("scheduleList");
 
     if (!element) return;
 
-    element.innerHTML = tableOrEmpty(
-        ["Day", "Time", "Subject", "Grade"],
-        data.schedule.map(item => `
+    const assigned = TEACHER_SCHEDULES[teacherKey()] || [];
 
+    const rows = [
+        ...assigned.map(item => `
+            <tr>
+                <td>${escapeHTML(item.days.join(", "))}</td>
+                <td>${escapeHTML(item.time)}</td>
+                <td>${escapeHTML(item.subject)}</td>
+                <td>Assigned timetable</td>
+            </tr>
+        `),
+
+        ...data.schedule.map(item => `
             <tr>
                 <td>${escapeHTML(item.day)}</td>
                 <td>${escapeHTML(item.time)}</td>
                 <td>${escapeHTML(item.subject)}</td>
                 <td>${escapeHTML(item.grade)}</td>
             </tr>
+        `)
+    ];
 
-        `),
+    element.innerHTML = tableOrEmpty(
+        ["Day", "Time", "Subject", "Grade"],
+        rows,
         "No schedule entries yet."
     );
 
@@ -4135,20 +4447,18 @@ function renderSchedule() {
 
 
 /* =========================================================
-   23. ATTENDANCE FUNCTIONS
-   ========================================================= */
+   23. ATTENDANCE
+========================================================= */
 
 function addAttendance() {
 
     const data = scopedData().data;
 
     const record = {
-
         className: val("atClass"),
         date: val("atDate"),
         student: val("atStudent"),
         status: val("atStatus")
-
     };
 
     if (
@@ -4159,7 +4469,6 @@ function addAttendance() {
     ) {
 
         showToast("Please complete all attendance fields.");
-
         return;
 
     }
@@ -4169,7 +4478,6 @@ function addAttendance() {
     saveScoped(data);
 
     renderAttendance();
-
     updateDashboardFromStorage();
 
     showToast("Attendance saved.");
@@ -4179,13 +4487,14 @@ function addAttendance() {
 function renderAttendance() {
 
     const data = scopedData().data;
-
     const element = getElement("attendanceList");
 
     if (!element) return;
 
     const count = status =>
-        data.attendance.filter(item => item.status === status).length;
+        data.attendance.filter(item =>
+            item.status === status
+        ).length;
 
     if (getElement("attTotal")) {
         getElement("attTotal").textContent =
@@ -4216,20 +4525,16 @@ function renderAttendance() {
 
     element.innerHTML = tableOrEmpty(
         ["Date", "Class", "Student", "Status"],
-        data.attendance.map(item => `
 
+        data.attendance.map(item => `
             <tr>
                 <td>${escapeHTML(item.date)}</td>
                 <td>${escapeHTML(item.className)}</td>
                 <td>${escapeHTML(item.student)}</td>
-                <td>
-                    <span class="pill">
-                        ${escapeHTML(item.status)}
-                    </span>
-                </td>
+                <td><span class="pill">${escapeHTML(item.status)}</span></td>
             </tr>
-
         `),
+
         "No attendance recorded yet."
     );
 
@@ -4237,12 +4542,30 @@ function renderAttendance() {
 
 
 /* =========================================================
-   24. MATERIAL RECORDS
-   ========================================================= */
+   24. STUDY MATERIAL RECORDS
+========================================================= */
 
 function addMaterial() {
 
     const data = scopedData().data;
+
+    const url = val("mtUrl");
+
+    if (url) {
+
+        try {
+            const parsed = new URL(url);
+
+            if (!["http:", "https:"].includes(parsed.protocol)) {
+                throw new Error("Invalid protocol");
+            }
+
+        } catch {
+            showToast("Please enter a valid HTTP or HTTPS URL.");
+            return;
+        }
+
+    }
 
     const material = {
 
@@ -4250,7 +4573,7 @@ function addMaterial() {
         subject: val("mtSubject"),
         type: val("mtType"),
         title: val("mtTitle"),
-        url: val("mtUrl"),
+        url,
         date: new Date().toISOString().slice(0, 10)
 
     };
@@ -4258,7 +4581,6 @@ function addMaterial() {
     if (!material.title) {
 
         showToast("Enter a material title.");
-
         return;
 
     }
@@ -4268,6 +4590,7 @@ function addMaterial() {
     saveScoped(data);
 
     renderMaterials();
+    updateDashboardFromStorage();
 
     showToast("Material record saved.");
 
@@ -4276,7 +4599,6 @@ function addMaterial() {
 function renderMaterials() {
 
     const data = scopedData().data;
-
     const element = getElement("materialList");
 
     if (!element) return;
@@ -4287,23 +4609,18 @@ function renderMaterials() {
         data.materials.map(item => `
 
             <tr>
-
                 <td>${escapeHTML(item.title)}</td>
                 <td>${escapeHTML(item.grade)}</td>
                 <td>${escapeHTML(item.subject)}</td>
                 <td>${escapeHTML(item.type)}</td>
-
                 <td>
                     ${item.url
                         ? `<a target="_blank"
                              rel="noopener noreferrer"
-                             href="${escapeHTML(item.url)}">
-                                Open
-                            </a>`
+                             href="${escapeHTML(item.url)}">Open</a>`
                         : "—"
                     }
                 </td>
-
             </tr>
 
         `),
@@ -4316,7 +4633,7 @@ function renderMaterials() {
 
 /* =========================================================
    25. LEAVE REQUESTS
-   ========================================================= */
+========================================================= */
 
 function addLeave() {
 
@@ -4329,7 +4646,6 @@ function addLeave() {
     if (!from || !to || !reason) {
 
         showToast("Complete the leave form first.");
-
         return;
 
     }
@@ -4337,7 +4653,6 @@ function addLeave() {
     if (to < from) {
 
         showToast("The end date cannot be before the start date.");
-
         return;
 
     }
@@ -4355,6 +4670,7 @@ function addLeave() {
     saveScoped(data);
 
     renderLeave();
+    updateDashboardFromStorage();
 
     showToast("Leave request saved as Pending.");
 
@@ -4363,7 +4679,6 @@ function addLeave() {
 function renderLeave() {
 
     const data = scopedData().data;
-
     const element = getElement("leaveList");
 
     if (!element) return;
@@ -4372,18 +4687,12 @@ function renderLeave() {
         ["From", "To", "Reason", "Status"],
 
         data.leave.map(item => `
-
             <tr>
                 <td>${escapeHTML(item.from)}</td>
                 <td>${escapeHTML(item.to)}</td>
                 <td>${escapeHTML(item.reason)}</td>
-                <td>
-                    <span class="pill">
-                        ${escapeHTML(item.status)}
-                    </span>
-                </td>
+                <td><span class="pill">${escapeHTML(item.status)}</span></td>
             </tr>
-
         `),
 
         "No leave requests submitted."
@@ -4394,7 +4703,7 @@ function renderLeave() {
 
 /* =========================================================
    26. EARNINGS
-   ========================================================= */
+========================================================= */
 
 function addEarning() {
 
@@ -4406,11 +4715,10 @@ function addEarning() {
         !val("erDesc") ||
         !val("erDate") ||
         !Number.isFinite(amount) ||
-        amount < 0
+        amount <= 0
     ) {
 
         showToast("Enter a valid date, description and amount.");
-
         return;
 
     }
@@ -4425,16 +4733,15 @@ function addEarning() {
 
     saveScoped(data);
 
-    showToast("Payment record saved.");
-
     renderEarnings();
+
+    showToast("Payment record saved.");
 
 }
 
 function renderEarnings() {
 
     const data = scopedData().data;
-
     const element = getElement("earningList");
 
     if (!element) return;
@@ -4443,13 +4750,11 @@ function renderEarnings() {
         ["Date", "Description", "Amount (PKR)"],
 
         data.earnings.map(item => `
-
             <tr>
                 <td>${escapeHTML(item.date)}</td>
                 <td>${escapeHTML(item.description)}</td>
                 <td>${Number(item.amount).toLocaleString("en-PK")}</td>
             </tr>
-
         `),
 
         "No payment entries recorded."
@@ -4460,7 +4765,7 @@ function renderEarnings() {
 
 /* =========================================================
    27. NOTIFICATIONS
-   ========================================================= */
+========================================================= */
 
 function addPortalNotice(title, message) {
 
@@ -4486,7 +4791,6 @@ function addPortalNotice(title, message) {
 function renderNotifications() {
 
     const data = scopedData().data;
-
     const element = getElement("notificationList");
 
     if (!element) return;
@@ -4539,7 +4843,7 @@ function markNoticesRead() {
 
 /* =========================================================
    28. PROFILE
-   ========================================================= */
+========================================================= */
 
 function saveProfile() {
 
@@ -4547,7 +4851,7 @@ function saveProfile() {
 
     data.profile = {
 
-        ...(data.profile || {}),
+        ...data.profile,
 
         displayName: val("pfName"),
         phone: val("pfPhone"),
@@ -4566,7 +4870,7 @@ function saveProfile() {
 
 /* =========================================================
    29. SETTINGS
-   ========================================================= */
+========================================================= */
 
 function saveSettings() {
 
@@ -4575,10 +4879,11 @@ function saveSettings() {
     data.profile = data.profile || {};
 
     data.profile.displayName = val("stName");
-
     data.profile.defaultGrade = val("stGrade");
 
     saveScoped(data);
+
+    displayTeacherInformation();
 
     showToast("Settings saved.");
 
@@ -4587,7 +4892,7 @@ function saveSettings() {
 
 /* =========================================================
    30. EXPORT DATA
-   ========================================================= */
+========================================================= */
 
 function exportTeacherData() {
 
@@ -4604,11 +4909,8 @@ function exportTeacherData() {
     };
 
     const blob = new Blob(
-
         [JSON.stringify(exportObject, null, 2)],
-
         { type: "application/json" }
-
     );
 
     const url = URL.createObjectURL(blob);
@@ -4616,13 +4918,11 @@ function exportTeacherData() {
     const anchor = document.createElement("a");
 
     anchor.href = url;
-
     anchor.download = "clc-teacher-portal-data.json";
 
     document.body.appendChild(anchor);
 
     anchor.click();
-
     anchor.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -4632,7 +4932,7 @@ function exportTeacherData() {
 
 /* =========================================================
    31. CLEAR TEACHER DATA
-   ========================================================= */
+========================================================= */
 
 function clearTeacherData() {
 
@@ -4649,7 +4949,6 @@ function clearTeacherData() {
     writePortalData(all);
 
     renderPage();
-
     updateDashboardFromStorage();
 
     showToast("Your portal records were cleared.");
@@ -4659,7 +4958,7 @@ function clearTeacherData() {
 
 /* =========================================================
    32. SUPPORT EMAIL
-   ========================================================= */
+========================================================= */
 
 function sendSupport() {
 
@@ -4672,51 +4971,22 @@ function sendSupport() {
         val("spMessage") +
 
         "\n\nTeacher: " +
-
         (getCurrentTeacher()?.email || "")
 
     );
 
     window.location.href =
-
         "mailto:" +
         TEACHER_CONFIG.supportEmail +
-        "?subject=" +
-        subject +
-        "&body=" +
-        body;
+        "?subject=" + subject +
+        "&body=" + body;
 
 }
 
 
 /* =========================================================
-   33. PAGE NAVIGATION LINKS
-   ========================================================= */
-
-document.addEventListener("click", event => {
-
-    const link = event.target.closest('a[href*="?page="]');
-
-    if (!link) return;
-
-    const url = new URL(link.href, window.location.href);
-
-    if (url.origin !== window.location.origin) return;
-
-    const page = url.searchParams.get("page");
-
-    if (!PAGE_NAMES[page]) return;
-
-    event.preventDefault();
-
-    goPage(page);
-
-});
-
-
-/* =========================================================
-   34. BROWSER BACK / FORWARD
-   ========================================================= */
+   33. BROWSER BACK / FORWARD
+========================================================= */
 
 window.addEventListener("popstate", () => {
 
@@ -4728,8 +4998,8 @@ window.addEventListener("popstate", () => {
 
 
 /* =========================================================
-   35. SESSION PROTECTION
-   ========================================================= */
+   34. SESSION PROTECTION
+========================================================= */
 
 window.addEventListener("pageshow", () => {
 
@@ -4755,8 +5025,8 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================================
-   36. INITIALIZE TEACHER PORTAL
-   ========================================================= */
+   35. INITIALIZE TEACHER PORTAL
+========================================================= */
 
 function initializeTeacherPortal() {
 
@@ -4765,22 +5035,14 @@ function initializeTeacherPortal() {
     displayTeacherInformation();
 
     updateDate();
-
     updateClock();
-
     updateScheduleDate();
 
-    displayTodaysClasses();
-
     initializeNavigation();
-
     initializeQuickCards();
-
     filterTeacherSections();
 
-
-    /* MOBILE SIDEBAR */
-
+    // Mobile sidebar.
     getElement("menuToggle")?.addEventListener(
         "click",
         toggleSidebar
@@ -4791,54 +5053,39 @@ function initializeTeacherPortal() {
         closeSidebar
     );
 
-
-    /* LOGOUT */
-
+    // Logout.
     getElement("logoutButton")?.addEventListener(
         "click",
         event => {
-
             event.preventDefault();
-
             logoutTeacher();
-
         }
     );
 
-
-    /* NOTIFICATIONS */
-
+    // Notifications.
     getElement("notificationButton")?.addEventListener(
         "click",
         () => goPage("notifications")
     );
 
-
-    /* PROFILE */
-
+    // Profile.
     getElement("profileMenu")?.addEventListener(
         "click",
         () => goPage("profile")
     );
 
-
-    /* ATTENDANCE */
-
+    // Attendance shortcut.
     getElement("monthSelect")?.addEventListener(
         "click",
         () => goPage("attendance")
     );
 
-
     updateDashboardFromStorage();
 
     renderPage();
 
-
-    /* CLOCK */
-
+    // Clock refresh.
     setInterval(updateClock, 60000);
-
 
     console.log("CLC Teacher Portal Ready.");
 
@@ -4848,19 +5095,40 @@ function initializeTeacherPortal() {
     );
 
     console.log(
-        "Login Email:",
+        "Teacher Email:",
         getCurrentTeacher()?.email
     );
+
+    console.log("Authentication: Homepage localStorage");
 
     console.log("Server Connection: DISABLED");
 
 }
 
-
 document.addEventListener(
     "DOMContentLoaded",
     initializeTeacherPortal
 );
+
+
+/* =========================================================
+   36. GLOBAL FUNCTIONS
+========================================================= */
+
+window.goPage = goPage;
+window.openSidebar = openSidebar;
+window.closeSidebar = closeSidebar;
+window.toggleSidebar = toggleSidebar;
+window.logoutTeacher = logoutTeacher;
+window.addSchedule = addSchedule;
+window.addAttendance = addAttendance;
+window.addMaterial = addMaterial;
+window.addLeave = addLeave;
+window.addEarning = addEarning;
+window.saveProfile = saveProfile;
+window.saveSettings = saveSettings;
+window.exportTeacherData = exportTeacherData;
+
 
 
 
