@@ -13,12 +13,16 @@
 
 <style>
 
+/* =========================================================
+   COGNITIVE LEARNING
+   TEACHER WEEKLY SCHEDULE
+   FULL HEIGHT | BIGGER LAYOUT | NO SCROLLING
+   DESKTOP | LAPTOP | TABLET | MOBILE
+========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-/* ================================
-   GLOBAL SETTINGS
-================================ */
+/* =========================================================
+   1. ROOT SETTINGS
+========================================================= */
 
 :root {
     --navy: #071b45;
@@ -26,6 +30,8 @@
     --cyan: #22c1d6;
     --text: #172b4d;
     --border: #e5ebf3;
+    --white: #ffffff;
+    --light: #f8fafd;
 }
 
 * {
@@ -34,132 +40,159 @@
     box-sizing: border-box;
 }
 
-html,
-body {
+html {
     width: 100%;
     height: 100%;
+    min-height: 0;
     overflow: hidden;
 }
 
 body {
-    padding: 6px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 10px;
+
     font-family: 'Inter', Arial, sans-serif;
     background: #edf3fa;
     color: var(--text);
+
+    overflow: hidden;
 }
 
-/* ================================
-   MAIN CONTAINER
-================================ */
+/* =========================================================
+   2. MAIN SCHEDULE CONTAINER
+========================================================= */
 
 .schedule-container {
     width: 100%;
     height: 100%;
+    min-width: 0;
     min-height: 0;
-    max-width: none;
+    max-width: 1400px;
 
-    margin: 0;
-    padding: 10px;
+    margin: 0 auto;
+    padding: 15px;
 
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 10px;
 
-    background: #ffffff;
+    background: var(--white);
+
     border: 1px solid #e4eaf2;
-    border-radius: 13px;
+    border-radius: 15px;
 
-    box-shadow: 0 5px 20px rgba(7, 27, 69, 0.06);
+    box-shadow: 0 6px 24px rgba(7, 27, 69, 0.07);
 
     overflow: hidden;
 }
 
-/* ================================
-   INFORMATION BAR
-================================ */
+/* =========================================================
+   3. INFORMATION HEADER
+========================================================= */
 
 .info-bar {
-    flex: 0 0 57px;
-    min-height: 57px;
+    flex: 0 0 65px;
+    min-height: 65px;
 
     width: 100%;
-    padding: 8px 15px;
+    padding: 11px 18px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 
-    gap: 10px;
+    background: linear-gradient(
+        110deg,
+        #071b45,
+        #14518c
+    );
 
-    background: linear-gradient(110deg, #071b45, #14518c);
-    border-radius: 9px;
-
+    border-radius: 10px;
     overflow: hidden;
 }
 
 .info-title {
     color: #ffffff;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.5px;
 }
 
 .info-subtitle {
-    margin-top: 3px;
+    margin-top: 4px;
+
     color: #c5d8ee;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 500;
 }
 
 .live-indicator {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 
-    padding: 6px 10px;
+    padding: 8px 12px;
 
     color: #ffffff;
+
     background: rgba(255,255,255,0.12);
+
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 20px;
 
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 800;
+
     white-space: nowrap;
 }
 
 .live-indicator span {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
     border-radius: 50%;
+
     background: #42e69b;
     box-shadow: 0 0 7px #42e69b;
 }
 
-/* ================================
-   TABLE AREA
-================================ */
+/* =========================================================
+   4. TABLE WRAPPER
+========================================================= */
 
 .table-wrapper {
     flex: 1 1 0;
-    min-height: 0;
-    width: 100%;
 
-    margin: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
 
     overflow: hidden;
 
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 10px;
+
     background: #ffffff;
 }
+
+/* =========================================================
+   5. SCHEDULE TABLE
+========================================================= */
 
 #scheduleTable {
     width: 100%;
     height: 100%;
+
     min-width: 0;
+    max-width: 100%;
 
     table-layout: fixed;
+
     border-collapse: collapse;
     border-spacing: 0;
 }
@@ -174,34 +207,47 @@ body {
     width: 15%;
 }
 
-/* TABLE HEADER */
+/* =========================================================
+   6. TABLE HEADER
+========================================================= */
 
 #scheduleTable thead {
     height: 12%;
 }
 
 #scheduleTable thead th {
-    height: 38px;
-    padding: 5px 3px;
+    padding: 12px 4px;
 
-    background: linear-gradient(135deg, #102c60, #174b86);
+    background: linear-gradient(
+        135deg,
+        #102c60,
+        #174b86
+    );
+
     color: #ffffff;
 
-    font-size: 9px;
+    font-size: clamp(8px, 0.9vw, 11px);
     font-weight: 800;
+
     letter-spacing: 0.3px;
     text-align: center;
+    vertical-align: middle;
+
+    line-height: 1.3;
 
     border-right: 1px solid rgba(255,255,255,0.12);
-    border-bottom: 2px solid var(--cyan);
+    border-bottom: 3px solid var(--cyan);
 
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-/* TABLE ROWS */
+/* =========================================================
+   7. TABLE BODY
+========================================================= */
 
 #scheduleTable tbody tr {
-    height: 14.66%;
+    height: auto;
 }
 
 #scheduleTable tbody tr:nth-child(even) {
@@ -216,18 +262,20 @@ body {
     background: #f1f7ff;
 }
 
-/* TABLE CELLS */
+/* =========================================================
+   8. TABLE CELLS
+========================================================= */
 
 #scheduleTable tbody td {
-    height: auto;
-    padding: 5px 4px;
+    padding: 11px 5px;
 
     text-align: center;
     vertical-align: middle;
 
-    font-size: 10px;
+    font-size: clamp(9px, 0.9vw, 11px);
     font-weight: 700;
-    line-height: 1.3;
+
+    line-height: 1.4;
 
     color: var(--text);
 
@@ -243,17 +291,19 @@ body {
 
 #scheduleTable tbody td.day {
     background: #edf4fc;
+
     color: #123b70;
 
-    font-size: 10px;
+    font-size: clamp(9px, 0.9vw, 11px);
     font-weight: 900;
+
     text-transform: uppercase;
     letter-spacing: 0.2px;
 }
 
-/* ================================
-   EDITABLE CELLS
-================================ */
+/* =========================================================
+   9. EDITABLE CELLS
+========================================================= */
 
 #scheduleTable [contenteditable="true"] {
     outline: none;
@@ -262,79 +312,96 @@ body {
 
 #scheduleTable tbody td[contenteditable="true"]:focus {
     background: #ffffff !important;
+
     box-shadow: inset 0 0 0 2px var(--cyan);
+
     border-radius: 3px;
 }
 
 #scheduleTable thead th[contenteditable="true"]:focus {
     background: #1b5a91;
+
     box-shadow: inset 0 0 0 2px #52e5f3;
 }
 
 #scheduleTable td:empty::after {
     content: "";
+
     display: inline-block;
-    width: 13px;
+
+    width: 15px;
     height: 2px;
+
     border-radius: 5px;
+
     background: #e6edf5;
 }
 
-/* ================================
-   SUBJECT COLORS
-================================ */
+/* =========================================================
+   10. SUBJECT COLORS
+========================================================= */
 
 #scheduleTable td.subject-physics {
     background: #e8f2ff;
     color: #1762b1;
+
     border-left: 3px solid #3d91e8;
 }
 
 #scheduleTable td.subject-maths {
     background: #e5f8ef;
     color: #168451;
+
     border-left: 3px solid #35b77a;
 }
 
 #scheduleTable td.subject-online {
     background: #fff2e5;
     color: #d97706;
+
     border-left: 3px solid #f5a33b;
 }
 
 #scheduleTable td.subject-other {
     background: #f1ebff;
     color: #7550bd;
+
     border-left: 3px solid #9874e6;
 }
 
-/* ================================
-   LEGEND
-================================ */
+/* =========================================================
+   11. LEGEND SECTION
+========================================================= */
 
 .legend-section {
-    flex: 0 0 36px;
-    min-height: 36px;
+    flex: 0 0 43px;
+    min-height: 43px;
 
     width: 100%;
-    margin: 0;
-    padding: 5px 10px;
+
+    padding: 7px 12px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 9px;
 
     background: #f8fafd;
+
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
+
+    overflow: hidden;
 }
 
 .legend-title {
     color: #526782;
-    font-size: 8px;
+
+    font-size: 10px;
     font-weight: 900;
+
     letter-spacing: 0.6px;
     white-space: nowrap;
 }
@@ -343,25 +410,31 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
 
     color: #52627a;
-    font-size: 9px;
+
+    font-size: 10px;
     font-weight: 700;
+
     white-space: nowrap;
 }
 
 .legend-color {
-    width: 7px;
-    height: 7px;
-    border-radius: 2px;
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 3px;
 }
 
 .physics-color {
@@ -380,29 +453,33 @@ body {
     background: #9874e6;
 }
 
-/* ================================
-   FOOTER
-================================ */
+/* =========================================================
+   12. FOOTER
+========================================================= */
 
 .schedule-footer {
-    flex: 0 0 20px;
-    min-height: 20px;
+    flex: 0 0 25px;
+    min-height: 25px;
 
     width: 100%;
-    margin: 0;
-    padding: 2px 4px;
+
+    padding: 4px 5px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    gap: 8px;
 
     border-top: 1px solid var(--border);
 }
 
 .footer-brand {
     color: var(--navy);
-    font-size: 8px;
+
+    font-size: 9px;
     font-weight: 900;
+
     letter-spacing: 0.8px;
 }
 
@@ -412,38 +489,41 @@ body {
 
 .footer-message {
     color: #8290a4;
-    font-size: 8px;
+
+    font-size: 9px;
     text-align: right;
 }
 
-/* ================================
-   BUTTONS
-================================ */
+/* =========================================================
+   13. BUTTON CONTROLS
+========================================================= */
 
 .controls {
-    flex: 0 0 31px;
-    min-height: 31px;
+    flex: 0 0 38px;
+    min-height: 38px;
 
     width: 100%;
-    margin: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .controls button {
-    min-width: 105px;
-    height: 29px;
+    min-width: 120px;
+    min-height: 35px;
 
-    padding: 5px 12px;
+    padding: 8px 15px;
 
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
 
     font-family: 'Inter', sans-serif;
-    font-size: 9px;
+
+    font-size: 10px;
     font-weight: 800;
 
     cursor: pointer;
@@ -455,50 +535,134 @@ body {
     transform: translateY(-2px);
 }
 
-/* SAVE */
+/* SAVE BUTTON */
 
 .save-btn {
     color: #ffffff;
-    background: linear-gradient(135deg, #087bba, #16b5c9);
+
+    background: linear-gradient(
+        135deg,
+        #087bba,
+        #16b5c9
+    );
+
     box-shadow: 0 3px 8px rgba(22,181,201,0.18);
 }
 
-/* PRINT */
+/* PRINT BUTTON */
 
 .print-btn {
     color: #ffffff;
-    background: linear-gradient(135deg, #153b70, #245b9b);
+
+    background: linear-gradient(
+        135deg,
+        #153b70,
+        #245b9b
+    );
 }
 
-/* RESET */
+/* RESET BUTTON */
 
 .reset-btn {
     color: #d34a4a;
+
     background: #fff0f0;
+
     border: 1px solid #ffdada !important;
 }
 
-/* ================================
-   SAVE STATUS
-================================ */
+/* =========================================================
+   14. SAVE STATUS
+========================================================= */
 
 .save-status {
-    flex: 0 0 13px;
-    min-height: 13px;
+    flex: 0 0 16px;
+    min-height: 16px;
 
     margin: 0;
 
     color: #19956a;
-    font-size: 8px;
+
+    font-size: 9px;
     font-weight: 700;
+
     text-align: center;
 }
 
-/* ================================
-   RESPONSIVE TABLET
-================================ */
+/* =========================================================
+   15. TABLET RESPONSIVENESS
+========================================================= */
 
 @media (max-width: 850px) {
+
+    body {
+        padding: 7px;
+    }
+
+    .schedule-container {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .info-bar {
+        flex-basis: 56px;
+        min-height: 56px;
+
+        padding: 9px 12px;
+    }
+
+    .info-title {
+        font-size: 17px;
+    }
+
+    .info-subtitle {
+        font-size: 9px;
+    }
+
+    #scheduleTable thead th {
+        padding: 9px 2px;
+        font-size: 9px;
+    }
+
+    #scheduleTable tbody td {
+        padding: 8px 2px;
+        font-size: 9px;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 8px;
+    }
+
+    .legend-section {
+        flex-basis: 39px;
+        min-height: 39px;
+    }
+
+    .legend-items {
+        gap: 9px;
+    }
+
+    .schedule-footer {
+        flex-basis: 22px;
+        min-height: 22px;
+    }
+
+    .controls {
+        flex-basis: 34px;
+        min-height: 34px;
+    }
+
+    .save-status {
+        flex-basis: 14px;
+        min-height: 14px;
+    }
+}
+
+/* =========================================================
+   16. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 550px) {
 
     body {
         padding: 5px;
@@ -507,58 +671,101 @@ body {
     .schedule-container {
         padding: 7px;
         gap: 6px;
+
+        border-radius: 10px;
     }
 
-    .table-wrapper {
-        overflow: auto;
-    }
+    /* HEADER */
 
-    #scheduleTable {
-        min-width: 650px;
-    }
+    .info-bar {
+        flex: 0 0 47px;
+        min-height: 47px;
 
-    .legend-items {
-        gap: 8px;
-    }
-}
-
-/* ================================
-   RESPONSIVE MOBILE
-================================ */
-
-@media (max-width: 550px) {
-
-    html,
-    body {
-        overflow: hidden;
+        padding: 7px 8px;
+        gap: 5px;
     }
 
     .info-title {
-        font-size: 14px;
+        font-size: 13px;
+        letter-spacing: -0.3px;
     }
 
     .info-subtitle {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .live-indicator {
-        font-size: 7px;
-        padding: 5px 7px;
+        padding: 5px 6px;
+
+        font-size: 6px;
+        gap: 4px;
     }
 
+    .live-indicator span {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* TABLE */
+
     .table-wrapper {
-        overflow-x: auto;
-        overflow-y: hidden;
+        flex: 1 1 0;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        overflow: hidden;
     }
 
     #scheduleTable {
-        min-width: 650px;
+        width: 100%;
+        height: 100%;
+
+        min-width: 0;
+        table-layout: fixed;
     }
 
+    #scheduleTable .day-column {
+        width: 12%;
+    }
+
+    #scheduleTable .misc-column {
+        width: 15%;
+    }
+
+    #scheduleTable thead {
+        height: 12%;
+    }
+
+    #scheduleTable thead th {
+        padding: 7px 1px;
+
+        font-size: 7px;
+        line-height: 1.2;
+    }
+
+    #scheduleTable tbody td {
+        padding: 5px 1px;
+
+        font-size: 7px;
+        line-height: 1.3;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 6.5px;
+        letter-spacing: 0;
+    }
+
+    /* LEGEND */
+
     .legend-section {
-        min-height: 42px;
-        flex-basis: 42px;
-        padding: 5px;
+        flex: 0 0 36px;
+        min-height: 36px;
+
+        padding: 5px 3px;
+
+        justify-content: center;
     }
 
     .legend-title {
@@ -567,33 +774,207 @@ body {
 
     .legend-items {
         width: 100%;
+
         justify-content: center;
-        gap: 7px 12px;
+
+        gap: 7px 10px;
     }
 
     .legend-item {
-        font-size: 8px;
+        font-size: 7px;
+        gap: 4px;
     }
 
-    .footer-message {
+    .legend-color {
+        width: 7px;
+        height: 7px;
+    }
+
+    /* FOOTER */
+
+    .schedule-footer {
+        flex: 0 0 19px;
+        min-height: 19px;
+
+        gap: 4px;
+    }
+
+    .footer-brand {
         font-size: 7px;
     }
 
+    .footer-message {
+        font-size: 6px;
+    }
+
+    /* BUTTONS */
+
     .controls {
+        flex: 0 0 30px;
+        min-height: 30px;
+
         gap: 5px;
     }
 
     .controls button {
         min-width: 0;
+        min-height: 27px;
+
         flex: 1;
-        padding: 5px 4px;
-        font-size: 8px;
+
+        padding: 5px 3px;
+
+        font-size: 7px;
+    }
+
+    /* SAVE MESSAGE */
+
+    .save-status {
+        flex: 0 0 12px;
+        min-height: 12px;
+
+        font-size: 7px;
     }
 }
 
-/* ================================
-   PRINT
-================================ */
+/* =========================================================
+   17. EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 3px;
+    }
+
+    .schedule-container {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .info-bar {
+        flex-basis: 41px;
+        min-height: 41px;
+    }
+
+    .info-title {
+        font-size: 11px;
+    }
+
+    .info-subtitle {
+        font-size: 6px;
+    }
+
+    .live-indicator {
+        padding: 4px 5px;
+        font-size: 5px;
+    }
+
+    #scheduleTable thead th {
+        padding: 5px 0;
+        font-size: 6px;
+    }
+
+    #scheduleTable tbody td {
+        padding: 4px 0;
+        font-size: 6px;
+        line-height: 1.2;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 5.5px;
+    }
+
+    .legend-section {
+        flex-basis: 32px;
+        min-height: 32px;
+    }
+
+    .legend-items {
+        gap: 5px 7px;
+    }
+
+    .legend-item {
+        font-size: 6px;
+    }
+
+    .controls {
+        flex-basis: 27px;
+        min-height: 27px;
+    }
+
+    .controls button {
+        min-height: 24px;
+        font-size: 6px;
+    }
+
+    .footer-brand,
+    .footer-message {
+        font-size: 6px;
+    }
+}
+
+/* =========================================================
+   18. SHORT SCREEN / LAPTOP RESPONSIVENESS
+========================================================= */
+
+@media (max-height: 650px) and (min-width: 551px) {
+
+    .schedule-container {
+        padding: 9px;
+        gap: 6px;
+    }
+
+    .info-bar {
+        flex-basis: 48px;
+        min-height: 48px;
+        padding: 7px 12px;
+    }
+
+    .info-title {
+        font-size: 16px;
+    }
+
+    .info-subtitle {
+        font-size: 8px;
+    }
+
+    #scheduleTable thead th {
+        padding: 6px 3px;
+    }
+
+    #scheduleTable tbody td {
+        padding: 5px 3px;
+    }
+
+    .legend-section {
+        flex-basis: 33px;
+        min-height: 33px;
+    }
+
+    .controls {
+        flex-basis: 30px;
+        min-height: 30px;
+    }
+
+    .controls button {
+        min-height: 27px;
+    }
+
+    .schedule-footer {
+        flex-basis: 19px;
+        min-height: 19px;
+    }
+
+    .save-status {
+        flex-basis: 12px;
+        min-height: 12px;
+    }
+}
+
+/* =========================================================
+   19. PRINT SETTINGS
+========================================================= */
 
 @media print {
 
@@ -606,32 +987,44 @@ body {
     body {
         width: 100%;
         height: auto;
-        overflow: visible;
+        min-height: 0;
+
         padding: 0;
+
+        overflow: visible !important;
+
         background: #ffffff;
     }
 
     .schedule-container {
         width: 100%;
         height: auto;
+
         min-height: 0;
+        max-width: none;
+
         padding: 0;
+        gap: 8px;
+
         overflow: visible;
+
         box-shadow: none;
         border: none;
     }
 
     .table-wrapper {
         flex: none;
+
         height: auto;
         overflow: visible;
     }
 
     #scheduleTable {
         width: 100%;
-        min-width: 0;
         height: auto;
+        min-width: 0;
     }
+
     #scheduleTable tbody tr {
         height: 65px;
     }
@@ -647,10 +1040,12 @@ body {
     #scheduleTable td.subject-maths,
     #scheduleTable td.subject-online,
     #scheduleTable td.subject-other {
+
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 }
+
 
 </style>
 </head>
