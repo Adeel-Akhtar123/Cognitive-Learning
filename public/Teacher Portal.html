@@ -17,9 +17,10 @@
 
 
 /* =========================================================
-   COGNITIVE LEARNING — FULL SCREEN TEACHER PORTAL
-   100% WIDTH | 100% HEIGHT | NO SCROLLBARS
-   ========================================================= */
+   COGNITIVE LEARNING — FULLY RESPONSIVE TEACHER PORTAL
+   DESKTOP | LAPTOP | TABLET | MOBILE
+   NO FORCED WIDTH OR HEIGHT | NO CONTENT CLIPPING
+========================================================= */
 
 * {
     box-sizing: border-box;
@@ -43,96 +44,141 @@
 }
 
 /* =========================================================
-   GLOBAL FULL SCREEN SETTINGS
-   ========================================================= */
+   GLOBAL RESET
+========================================================= */
 
-html,
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
 body {
     width: 100%;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden !important;
-    scroll-behavior: auto;
-}
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: auto;
 
-body {
-    background: radial-gradient(circle at 85% 4%, #dcecff 0, transparent 28%), #edf3ff;
+    background:
+        radial-gradient(circle at 85% 4%, #dcecff 0, transparent 28%),
+        #edf3ff;
+
     color: var(--ink);
     font-family: Inter, Arial, sans-serif;
+    line-height: 1.5;
 }
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   MAIN APPLICATION
+========================================================= */
 
 .app-shell {
     display: flex;
     width: 100%;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    align-items: stretch;
+    overflow: visible;
 }
 
 /* =========================================================
    SIDEBAR
-   ========================================================= */
+========================================================= */
 
 .sidebar {
-    width: 205px;
-    flex: 0 0 205px;
-    height: 100%;
-    min-height: 0;
-    position: relative;
-    top: auto;
-    background: linear-gradient(180deg, #082e70 0%, #061e50 58%, #031536 100%);
+    width: 235px;
+    flex: 0 0 235px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+
+    background: linear-gradient(
+        180deg,
+        #082e70 0%,
+        #061e50 58%,
+        #031536 100%
+    );
+
     color: #fff;
+
     display: flex;
     flex-direction: column;
-    padding: 12px 9px 14px;
-    z-index: 20;
+
+    padding: 15px 11px;
+
+    z-index: 30;
+
     box-shadow: 8px 0 25px #061d4a20;
-    overflow: hidden;
+
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .brand {
     display: grid;
-    grid-template-columns: 42px auto;
-    grid-template-rows: auto auto;
+    grid-template-columns: 55px minmax(0,1fr);
     align-items: center;
-    column-gap: 6px;
-    row-gap: 0;
+    gap: 8px;
     flex: 0 0 auto;
 }
 
 .brand-logo {
     grid-column: 1;
     grid-row: 1;
-    width: 80px;
-    height: 80px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
     animation: clcSoftPulse 5s ease-in-out infinite;
 }
 
 .brand-text {
     grid-column: 2;
-    grid-row: 1;
 }
 
 .brand-name {
     font-size: 15px;
     font-weight: 800;
     color: #fff;
-    white-space: nowrap;
-    line-height: 1.1;
-    position: relative;
-    left: 30px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .brand-tagline {
-    grid-column: 1 / 3;
-    grid-row: 2;
+    grid-column: 1 / -1;
     text-align: center;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.3px;
     color: #b8cce8;
-    white-space: nowrap;
+    white-space: normal;
+    margin-top: 5px;
 }
 
 .brand-tagline span {
@@ -140,26 +186,32 @@ body {
     margin: 0 2px;
 }
 
+/* Sidebar navigation */
+
 .side-nav {
     display: grid;
-    gap: 4px;
-    padding-top: 15px;
+    gap: 5px;
+    padding-top: 22px;
     flex: 1;
     min-height: 0;
-    overflow: hidden;
 }
 
 .nav-link {
     color: #eaf2ff;
     text-decoration: none;
+
     display: flex;
     align-items: center;
     gap: 11px;
-    padding: 9px 10px;
+
+    padding: 11px;
     border-radius: 10px;
+
     font-size: 12px;
     font-weight: 500;
-    min-height: 39px;
+
+    min-height: 42px;
+
     transition: .2s;
     position: relative;
     overflow: hidden;
@@ -167,7 +219,7 @@ body {
 
 .nav-link:hover,
 .nav-link.active {
-    background: linear-gradient(100deg, #0879f3, #0755bf);
+    background: linear-gradient(100deg,#0879f3,#0755bf);
     color: white;
     box-shadow: 0 6px 15px #00194d50;
 }
@@ -190,11 +242,11 @@ body {
 }
 
 .nav-icon {
-    width: 19px;
+    width: 20px;
+    flex: 0 0 20px;
     text-align: center;
     font-size: 19px;
     font-weight: 700;
-    line-height: 1;
 }
 
 .nav-count {
@@ -206,6 +258,7 @@ body {
     display: grid;
     place-items: center;
     font-size: 10px;
+    flex-shrink: 0;
 }
 
 .sidebar-bottom {
@@ -222,16 +275,16 @@ body {
 
 .sidebar-quote {
     margin: 0 4px;
-    background: linear-gradient(145deg, #064b9b, #04285f);
+    background: linear-gradient(145deg,#064b9b,#04285f);
     border: 1px solid #2676d8;
     border-radius: 14px;
     text-align: center;
     padding: 12px 8px;
     color: white;
-    font-family: Georgia, serif;
+    font-family: Georgia,serif;
     font-style: italic;
     font-size: 15px;
-    line-height: 1.28;
+    line-height: 1.4;
     box-shadow: inset 0 0 25px #1b6fce35;
 }
 
@@ -243,32 +296,37 @@ body {
 
 /* =========================================================
    MAIN AREA
-   ========================================================= */
+========================================================= */
 
 .main-area {
+    flex: 1 1 0;
     min-width: 0;
-    width: calc(100% - 205px);
-    flex: 1;
-    height: 100%;
-    min-height: 0;
-    padding: 0 13px;
+    width: auto;
+    min-height: 100vh;
+
+    padding: 0 16px;
+
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+
+    overflow: visible;
 }
 
 /* =========================================================
    TOPBAR
-   ========================================================= */
+========================================================= */
 
 .topbar {
-    height: 62px;
-    min-height: 62px;
+    min-height: 68px;
+    height: auto;
+
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+
     gap: 14px;
-    padding: 0 5px;
-    flex: 0 0 62px;
+    padding: 10px 5px;
+    flex: 0 0 auto;
 }
 
 .icon-button {
@@ -300,7 +358,7 @@ body {
 
 .welcome strong {
     grid-column: 1;
-    font: 700 16px Poppins, sans-serif;
+    font: 700 16px Poppins,sans-serif;
 }
 
 .online {
@@ -388,21 +446,37 @@ body {
 
 /* =========================================================
    HERO
-   ========================================================= */
+========================================================= */
 
 .hero {
-    height: clamp(145px, 20vh, 195px);
-    min-height: 145px;
-    max-height: 195px;
+    width: 100%;
+    min-width: 0;
+
+    min-height: 175px;
+    height: auto;
+
     border-radius: 14px;
     overflow: hidden;
+
     position: relative;
-    background: linear-gradient(100deg, #061d59 0%, #063c8d 49%, #0d6bb5 74%, #f5f8ff 100%);
+
+    background: linear-gradient(
+        100deg,
+        #061d59 0%,
+        #063c8d 49%,
+        #0d6bb5 74%,
+        #f5f8ff 100%
+    );
+
     color: #fff;
+
     display: flex;
     align-items: center;
-    padding: 22px 28px;
+
+    padding: 24px 28px;
+
     box-shadow: var(--shadow);
+
     flex: 0 0 auto;
     isolation: isolate;
 }
@@ -411,7 +485,16 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(3,24,72,.98) 0%, rgba(5,43,108,.90) 46%, rgba(4,54,123,.36) 100%), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85') center 45%/cover;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,24,72,.98) 0%,
+            rgba(5,43,108,.90) 46%,
+            rgba(4,54,123,.36) 100%
+        ),
+        url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85')
+        center 45%/cover;
 }
 
 .hero:after {
@@ -421,14 +504,24 @@ body {
     left: -2%;
     width: 104%;
     height: 55px;
-    background: linear-gradient(170deg, #ffbf19 0 24%, #fff 25% 37%, #087be9 38% 61%, #062b76 62%);
+
+    background: linear-gradient(
+        170deg,
+        #ffbf19 0 24%,
+        #fff 25% 37%,
+        #087be9 38% 61%,
+        #062b76 62%
+    );
+
     transform: skewY(-2deg);
-    filter: drop-shadow(0 -4px 8px #061b4b20);
 }
 
 .hero-copy {
     position: relative;
-    z-index: 2;
+    z-index: 3;
+    width: min(68%,690px);
+    max-width: 690px;
+    min-width: 0;
     animation: clcFadeUp .7s ease both;
 }
 
@@ -437,14 +530,15 @@ body {
     letter-spacing: 3px;
     font-weight: 700;
     color: #b9d8ff;
-    margin: 0 0 7px;
+    margin-bottom: 7px;
 }
 
 .hero h1 {
-    font: 800 clamp(26px, 2.5vw, 36px)/1.04 Poppins, sans-serif;
-    letter-spacing: -1.3px;
+    font: 800 clamp(23px,2.5vw,36px)/1.12 Poppins,sans-serif;
+    letter-spacing: -.8px;
     margin: 0;
     text-shadow: 0 2px 12px #001b4d60;
+    overflow-wrap: anywhere;
 }
 
 .hero h1 em {
@@ -453,14 +547,15 @@ body {
 }
 
 .hero-subtitle {
-    font-size: clamp(14px, 1.5vw, 19px);
+    font-size: clamp(12px,1.5vw,17px);
     font-style: italic;
     margin: 8px 0 12px;
+    line-height: 1.5;
 }
 
 .hero-features {
     display: flex;
-    gap: 12px;
+    gap: 10px 14px;
     flex-wrap: wrap;
     font-size: 11px;
     font-weight: 500;
@@ -482,6 +577,7 @@ body {
     display: grid;
     place-items: center;
     font-weight: 900;
+    flex-shrink: 0;
 }
 
 .hero-art {
@@ -499,7 +595,7 @@ body {
 .campus-glow {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, #fff2);
+    background: linear-gradient(90deg,transparent,#fff2);
     filter: blur(12px);
 }
 
@@ -518,7 +614,7 @@ body {
     right: 0;
     height: 20px;
     border-radius: 4px;
-    background: linear-gradient(white, #d7e5f7);
+    background: linear-gradient(white,#d7e5f7);
     border: 2px solid #173c70;
     box-shadow: 0 5px 8px #001b4770;
 }
@@ -539,7 +635,7 @@ body {
     bottom: 4px;
     width: 92px;
     height: 107px;
-    background: linear-gradient(90deg, #fff, #d9e8f8);
+    background: linear-gradient(90deg,#fff,#d9e8f8);
     border-radius: 7px 7px 17px 17px;
     box-shadow: 0 8px 18px #001b4770;
     color: #07418c;
@@ -558,7 +654,7 @@ body {
     background: #0864c9;
     border-radius: 5px;
     transform: rotate(-13deg);
-    box-shadow: 18px 6px #182b50, 35px -2px #e43e27, 52px 7px #1476a9;
+    box-shadow: 18px 6px #182b50,35px -2px #e43e27,52px 7px #1476a9;
 }
 
 .pen-cup b {
@@ -571,26 +667,33 @@ body {
 
 /* =========================================================
    QUICK CARDS
-   ========================================================= */
+========================================================= */
 
 .quick-cards {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
-    margin: 12px 0;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 12px;
+    margin: 14px 0;
     flex: 0 0 auto;
 }
 
 .quick-card {
-    min-height: 95px;
+    min-height: 105px;
+    min-width: 0;
+
     border: 1px solid;
     border-radius: 12px;
-    padding: 10px;
+
+    padding: 12px;
+
     text-decoration: none;
     color: var(--ink);
+
     display: flex;
     flex-direction: column;
+
     position: relative;
+
     box-shadow: 0 4px 10px #1a4b8c12;
     transition: .28s;
     overflow: hidden;
@@ -605,7 +708,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(110deg, transparent 30%, #ffffff90 48%, transparent 65%);
+    background: linear-gradient(110deg,transparent 30%,#ffffff90 48%,transparent 65%);
     transform: translateX(-120%);
     transition: transform .65s;
 }
@@ -617,12 +720,12 @@ body {
 .quick-icon {
     font-size: 29px;
     line-height: 1.1;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-weight: 800;
 }
 
 .quick-card strong {
-    font: 700 12px Poppins, sans-serif;
+    font: 700 12px Poppins,sans-serif;
 }
 
 .quick-card small {
@@ -652,7 +755,7 @@ body {
 }
 
 .blue {
-    background: linear-gradient(135deg, #eff6ff, #dceaff);
+    background: linear-gradient(135deg,#eff6ff,#dceaff);
     border-color: #a9ceff;
 }
 
@@ -660,7 +763,7 @@ body {
 .blue > i { color: #075dd3; }
 
 .green {
-    background: linear-gradient(135deg, #effff7, #d5f8e9);
+    background: linear-gradient(135deg,#effff7,#d5f8e9);
     border-color: #b2ecd4;
 }
 
@@ -668,7 +771,7 @@ body {
 .green > i { color: #07894d; }
 
 .amber {
-    background: linear-gradient(135deg, #fffaf0, #ffefc5);
+    background: linear-gradient(135deg,#fffaf0,#ffefc5);
     border-color: #ffdc83;
 }
 
@@ -676,7 +779,7 @@ body {
 .amber > i { color: #db7900; }
 
 .purple {
-    background: linear-gradient(135deg, #f8f5ff, #e8e0ff);
+    background: linear-gradient(135deg,#f8f5ff,#e8e0ff);
     border-color: #d0c1ff;
 }
 
@@ -684,7 +787,7 @@ body {
 .purple > i { color: #5220c7; }
 
 .cyan {
-    background: linear-gradient(135deg, #effdff, #d3f6fa);
+    background: linear-gradient(135deg,#effdff,#d3f6fa);
     border-color: #a4e8f2;
 }
 
@@ -692,7 +795,7 @@ body {
 .cyan > i { color: #008bb1; }
 
 .pink {
-    background: linear-gradient(135deg, #fff5fa, #ffe0ef);
+    background: linear-gradient(135deg,#fff5fa,#ffe0ef);
     border-color: #f6b7d5;
 }
 
@@ -701,15 +804,18 @@ body {
 
 /* =========================================================
    DASHBOARD GRID AND PANELS
-   ========================================================= */
+========================================================= */
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    flex: 1 1 auto;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
     min-height: 0;
-    overflow: hidden;
+
+    overflow: visible;
 }
 
 .panel {
@@ -719,25 +825,23 @@ body {
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(10,48,105,.065);
     min-width: 0;
-    min-height: 0;
     backdrop-filter: blur(8px);
 }
 
 .panel-heading {
-    min-height: 42px;
-    background: linear-gradient(105deg, #061f57, #0755ac);
+    min-height: 45px;
+    background: linear-gradient(105deg,#061f57,#0755ac);
     color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 13px;
-    position: relative;
-    overflow: hidden;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 13px;
 }
 
 .panel-heading h2 {
-    font: 700 14px Poppins, sans-serif;
-    margin: 0;
+    font: 700 14px Poppins,sans-serif;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -757,21 +861,22 @@ body {
 
 /* =========================================================
    SCHEDULE
-   ========================================================= */
+========================================================= */
 
 .schedule-content {
     display: flex;
+    flex-wrap: wrap;
     gap: 18px;
-    padding: 12px 13px;
-    min-height: 130px;
-    height: calc(100% - 42px);
+    padding: 14px;
+    min-height: 150px;
 }
 
 .date-tile {
     width: 85px;
     flex: 0 0 85px;
+    min-height: 115px;
     border-radius: 12px;
-    background: linear-gradient(145deg, #e1f0ff, #c6e2ff);
+    background: linear-gradient(145deg,#e1f0ff,#c6e2ff);
     box-shadow: 0 4px 12px #2478d52b;
     display: flex;
     flex-direction: column;
@@ -784,7 +889,7 @@ body {
 .date-tile small { font-size: 14px; font-weight: 600; }
 
 .timeline {
-    flex: 1;
+    flex: 1 1 180px;
     min-width: 0;
     position: relative;
     display: grid;
@@ -805,8 +910,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
-    padding: 7px 0 7px 23px;
+    padding: 9px 0 9px 23px;
     min-width: 0;
     border-bottom: 1px solid #dce6f5;
 }
@@ -834,9 +940,7 @@ body {
 
 .timeline-item div b {
     font: 600 12px Poppins;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .timeline-item div small { font-size: 10px; color: #64748b; }
@@ -855,15 +959,15 @@ body {
 
 /* =========================================================
    ATTENDANCE
-   ========================================================= */
+========================================================= */
 
 .attendance-content {
     display: grid;
     grid-template-columns: 1.05fr 1fr 1.05fr;
     align-items: center;
-    padding: 12px;
-    min-height: 130px;
-    height: calc(100% - 42px);
+    gap: 12px;
+    padding: 14px;
+    min-height: 150px;
 }
 
 .donut-wrap {
@@ -876,8 +980,9 @@ body {
 .donut {
     width: 95px;
     height: 95px;
+    max-width: 100%;
     border-radius: 50%;
-    background: conic-gradient(#10b981 0 95%, #d9f3e9 95% 100%);
+    background: conic-gradient(#10b981 0 95%,#d9f3e9 95% 100%);
     display: grid;
     place-items: center;
     position: relative;
@@ -911,12 +1016,11 @@ body {
     gap: 7px;
     font-size: 11px;
     margin: 9px 0;
-    white-space: nowrap;
 }
 
 .attendance-legend p b { margin-left: auto; }
 
-.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
 .present { background: #0bad68; }
 .absent { background: #ff641c; }
 .late { background: #1682fa; }
@@ -945,7 +1049,7 @@ body {
 
 .bars i {
     flex: 1;
-    background: linear-gradient(#0788f4, #60b5ff);
+    background: linear-gradient(#0788f4,#60b5ff);
     border-radius: 2px 2px 0 0;
 }
 
@@ -959,15 +1063,15 @@ body {
 
 /* =========================================================
    NOTIFICATIONS AND QUICK LINKS
-   ========================================================= */
+========================================================= */
 
-.notice-list { padding: 2px 13px; }
+.notice-list { padding: 5px 13px; }
 
 .notice {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 3px;
+    padding: 10px 3px;
     border-bottom: 1px solid #dce6f5;
     min-width: 0;
 }
@@ -994,10 +1098,8 @@ body {
 
 .notice p {
     font-size: 10px;
-    margin: 2px 0 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
 }
 
 .notice time {
@@ -1009,16 +1111,17 @@ body {
 
 .quick-links {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5,minmax(0,1fr));
     gap: 8px;
-    padding: 9px 11px;
+    padding: 10px;
 }
 
 .quick-links a {
     min-height: 85px;
+    min-width: 0;
     border: 1px solid #b9d2f7;
     border-radius: 12px;
-    background: linear-gradient(145deg, #f1f6ff, #e6efff);
+    background: linear-gradient(145deg,#f1f6ff,#e6efff);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1028,6 +1131,7 @@ body {
     color: #071e52;
     text-align: center;
     transition: .28s;
+    padding: 8px 4px;
 }
 
 .quick-links a:hover {
@@ -1055,34 +1159,50 @@ body {
 
 /* =========================================================
    FOOTER
-   ========================================================= */
+========================================================= */
 
 .footer {
-    margin: 12px -13px 0;
-    background: linear-gradient(90deg, #031b4a, #062b70);
+    margin: 14px -16px 0;
+    background: linear-gradient(90deg,#031b4a,#062b70);
     color: white;
-    min-height: 45px;
+
+    min-height: 48px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    padding: 8px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 10px 18px;
     flex: 0 0 auto;
 }
 
-.footer > span { height: 1px; width: 9%; background: #ffb800; }
+.footer > span {
+    height: 1px;
+    width: 9%;
+    background: #ffb800;
+}
+
 .footer > b { font-size: 22px; }
-.footer em { font: italic 16px Georgia, serif; }
-.footer strong { margin-left: auto; color: #ffc21b; font: 700 15px Poppins; white-space: nowrap; }
+.footer em { font: italic 16px Georgia,serif; }
+
+.footer strong {
+    margin-left: auto;
+    color: #ffc21b;
+    font: 700 15px Poppins;
+    white-space: nowrap;
+}
 
 /* =========================================================
    TOAST AND OVERLAY
-   ========================================================= */
+========================================================= */
 
 .toast {
     position: fixed;
     bottom: 22px;
     right: 22px;
+    max-width: calc(100% - 32px);
     background: #062b70;
     color: #fff;
     padding: 12px 18px;
@@ -1092,71 +1212,45 @@ body {
     transform: translateY(10px);
     transition: .25s;
     pointer-events: none;
-    z-index: 50;
+    z-index: 1000;
 }
 
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .sidebar-overlay { display: none; }
 
 /* =========================================================
-   WORKSPACE — NO SCROLLING
-   ========================================================= */
+   WORKSPACE
+========================================================= */
 
 #pageWorkspace {
     display: block;
     width: 100%;
     max-width: 100%;
-    height: 100%;
+    min-width: 0;
+
+    height: auto;
     min-height: 0;
+
     flex: 1 1 auto;
-    overflow: hidden !important;
-    padding: 0 !important;
+
+    overflow: visible;
+
+    padding: 12px 0 20px !important;
+
     border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    scrollbar-width: none;
+
+    scrollbar-width: auto;
 }
 
 #pageWorkspace::-webkit-scrollbar {
-    display: none;
+    display: initial;
 }
-
-#pageWorkspace .page-title {
-    display: none;
-}
-
-/* =========================================================
-   MY PROFILE — FULL WIDTH AND HEIGHT PORTFOLIO
-   ========================================================= */
-
-#pageWorkspace .teacher-portfolio-container {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: 100%;
-    overflow: hidden !important;
-    border-radius: 12px;
-    background: #050719;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
-    position: relative;
-}
-
-#pageWorkspace .teacher-portfolio-frame {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: 100%;
-    border: none;
-    border-radius: 12px;
-    background: #050719;
-    overflow: hidden;
-}
-
-/* =========================================================
-   OTHER PORTAL PAGES
-   ========================================================= */
 
 #pageWorkspace .page-title {
     display: flex;
@@ -1168,7 +1262,7 @@ body {
 }
 
 #pageWorkspace h1 {
-    font: 800 23px Poppins, sans-serif;
+    font: 800 23px Poppins,sans-serif;
     margin: 0;
     color: #06245d;
 }
@@ -1179,21 +1273,59 @@ body {
     margin-top: 4px;
 }
 
+/* =========================================================
+   MY PROFILE
+========================================================= */
+
+#pageWorkspace .teacher-portfolio-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    min-height: 650px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+    background: #050719;
+
+    box-shadow: 0 8px 28px rgba(15,23,42,.12);
+
+    position: relative;
+}
+
+#pageWorkspace .teacher-portfolio-frame {
+    display: block;
+    width: 100%;
+
+    height: 850px;
+    min-height: 650px;
+
+    border: none;
+    border-radius: 12px;
+    background: #050719;
+}
+
+/* =========================================================
+   OTHER PORTAL PAGES
+========================================================= */
+
 #pageWorkspace .page-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 15px;
 }
 
 #pageWorkspace .page-card {
     position: relative;
-    background: linear-gradient(145deg, #fff, #f6f9ff);
+    background: linear-gradient(145deg,#fff,#f6f9ff);
     border: 1px solid #d9e6f8;
     border-radius: 16px;
     padding: 17px;
     min-width: 0;
     box-shadow: 0 7px 20px #0b3a7910;
-    transition: transform .25s, box-shadow .25s;
+    transition: transform .25s,box-shadow .25s;
     animation: clcFadeUp .4s ease both;
 }
 
@@ -1206,7 +1338,7 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
-    font: 700 14px Poppins, sans-serif;
+    font: 700 14px Poppins,sans-serif;
     margin: 0 0 13px;
     color: #06245d;
 }
@@ -1224,7 +1356,7 @@ body {
 
 #pageWorkspace .metric-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 10px;
     margin-bottom: 14px;
 }
@@ -1232,15 +1364,26 @@ body {
 #pageWorkspace .metric {
     padding: 13px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #eff6ff, #dceaff);
+    background: linear-gradient(135deg,#eff6ff,#dceaff);
     border: 1px solid #c7ddff;
     box-shadow: 0 5px 14px #1251a00d;
     transition: transform .25s;
+    min-width: 0;
 }
 
 #pageWorkspace .metric:hover { transform: translateY(-3px); }
-#pageWorkspace .metric b { display: block; font: 800 25px Poppins; color: #0864dc; }
-#pageWorkspace .metric span { font-size: 11px; color: #53657e; }
+
+#pageWorkspace .metric b {
+    display: block;
+    font: 800 25px Poppins;
+    color: #0864dc;
+    overflow-wrap: anywhere;
+}
+
+#pageWorkspace .metric span {
+    font-size: 11px;
+    color: #53657e;
+}
 
 #pageWorkspace label {
     display: block;
@@ -1254,15 +1397,20 @@ body {
 #pageWorkspace select,
 #pageWorkspace textarea {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 10px;
     border: 1px solid #cbd8ed;
     border-radius: 8px;
     background: #fff;
-    font: 13px Inter, Arial;
+    font: 13px Inter,Arial;
     color: #102a52;
 }
 
-#pageWorkspace textarea { min-height: 75px; resize: none; }
+#pageWorkspace textarea {
+    min-height: 75px;
+    resize: vertical;
+}
 
 #pageWorkspace input:focus,
 #pageWorkspace select:focus,
@@ -1277,7 +1425,7 @@ body {
     border: 0;
     border-radius: 8px;
     padding: 10px 14px;
-    background: linear-gradient(110deg, #0877e8, #0754b5);
+    background: linear-gradient(110deg,#0877e8,#0754b5);
     color: white;
     font-weight: 700;
     font-size: 12px;
@@ -1285,7 +1433,7 @@ body {
     text-decoration: none;
     display: inline-block;
     box-shadow: 0 5px 12px #0864dc25;
-    transition: transform .2s, filter .2s;
+    transition: transform .2s,filter .2s;
 }
 
 #pageWorkspace button:hover {
@@ -1293,12 +1441,19 @@ body {
     filter: brightness(1.06);
 }
 
-#pageWorkspace button.secondary { background: #e8f2ff; color: #0754b5; box-shadow: none; }
-#pageWorkspace button.danger { background: linear-gradient(110deg, #dc4358, #b91f3c); }
+#pageWorkspace button.secondary {
+    background: #e8f2ff;
+    color: #0754b5;
+    box-shadow: none;
+}
+
+#pageWorkspace button.danger {
+    background: linear-gradient(110deg,#dc4358,#b91f3c);
+}
 
 #pageWorkspace .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
 }
 
@@ -1329,9 +1484,12 @@ body {
 #pageWorkspace td { font-size: 11px; }
 
 #pageWorkspace .table-wrap {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
     border-radius: 11px;
     border: 1px solid #e1eafa;
+    -webkit-overflow-scrolling: touch;
 }
 
 #pageWorkspace .empty {
@@ -1369,7 +1527,11 @@ body {
     margin-top: 12px;
 }
 
-#pageWorkspace .field-help { font-size: 11px; color: #64748b; margin-top: 5px; }
+#pageWorkspace .field-help {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 5px;
+}
 
 #pageWorkspace .notice-row {
     background: #fff;
@@ -1384,12 +1546,12 @@ body {
 
 /* =========================================================
    LMS BANNERS AND COURSE COMPONENTS
-   ========================================================= */
+========================================================= */
 
 #pageWorkspace .lms-banner {
     position: relative;
     min-height: 150px;
-    max-height: 190px;
+    height: auto;
     border-radius: 18px;
     overflow: hidden;
     margin-bottom: 14px;
@@ -1406,13 +1568,16 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(3,24,72,.97), rgba(5,48,115,.83) 54%, rgba(5,48,115,.15)), var(--banner-image) center/cover;
+    background:
+        linear-gradient(90deg,rgba(3,24,72,.97),rgba(5,48,115,.83) 54%,rgba(5,48,115,.15)),
+        var(--banner-image) center/cover;
     z-index: -1;
     animation: clcZoom 18s ease-in-out infinite alternate;
 }
 
 #pageWorkspace .lms-banner .banner-copy {
     max-width: 620px;
+    position: relative;
     animation: clcFadeUp .55s ease both;
 }
 
@@ -1422,21 +1587,19 @@ body {
     letter-spacing: 2.5px;
     font-weight: 800;
     text-transform: uppercase;
-    margin: 0 0 8px;
+    margin-bottom: 8px;
 }
 
 #pageWorkspace .lms-banner h1 {
-    font: 800 clamp(23px, 3vw, 34px)/1.15 Poppins, sans-serif;
+    font: 800 clamp(23px,3vw,34px)/1.15 Poppins,sans-serif;
     color: #fff;
-    margin: 0 0 8px;
-    letter-spacing: -.7px;
+    margin-bottom: 8px;
 }
 
 #pageWorkspace .lms-banner p {
     font-size: 13px;
     line-height: 1.6;
     color: #e5f1ff;
-    margin: 0;
     max-width: 560px;
 }
 
@@ -1464,14 +1627,14 @@ body {
     border-radius: 18px 18px 0 0;
     opacity: .82;
     filter: drop-shadow(0 10px 18px #00163880);
-    mask-image: linear-gradient(90deg, transparent, #000 25%);
+    mask-image: linear-gradient(90deg,transparent,#000 25%);
 }
 
 #pageWorkspace .visual-card-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 13px;
-    margin: 0 0 15px;
+    margin-bottom: 15px;
 }
 
 #pageWorkspace .visual-card {
@@ -1493,7 +1656,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, #031b4bef 0%, #062b6a25 100%), var(--tile-image) center/cover;
+    background: linear-gradient(0deg,#031b4bef 0%,#062b6a25 100%),var(--tile-image) center/cover;
     z-index: -1;
     transition: transform .5s;
 }
@@ -1518,7 +1681,7 @@ body {
 
 #pageWorkspace .subject-card-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 11px;
     margin-bottom: 15px;
 }
@@ -1544,15 +1707,15 @@ body {
 
 /* =========================================================
    MY COURSES
-   ========================================================= */
+========================================================= */
 
 #pageWorkspace .page-banner {
-    background: linear-gradient(115deg, #041d55, #064b9e 65%, #0877d4);
+    background: linear-gradient(115deg,#041d55,#064b9e 65%,#0877d4);
     color: #fff;
     border-radius: 17px;
     padding: 25px 30px;
     min-height: 150px;
-    max-height: 185px;
+    height: auto;
     position: relative;
     overflow: hidden;
     box-shadow: var(--shadow);
@@ -1573,30 +1736,57 @@ body {
     color: #ffffff17;
 }
 
-#pageWorkspace .banner-content { position: relative; z-index: 2; }
-#pageWorkspace .banner-eyebrow { color: #b9d8ff; font-size: 10px; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px; }
+#pageWorkspace .banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+#pageWorkspace .banner-eyebrow {
+    color: #b9d8ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
 
 #pageWorkspace .page-banner h1 {
-    font: 800 clamp(27px, 3vw, 38px)/1.2 Poppins, sans-serif;
+    font: 800 clamp(27px,3vw,38px)/1.2 Poppins,sans-serif;
     letter-spacing: -1px;
     color: #fff;
-    margin: 0;
 }
 
 #pageWorkspace .page-banner h1 span { color: #ffc21b; }
-#pageWorkspace .page-banner p { font-size: 13px; color: #e1efff; margin-top: 8px; line-height: 1.6; }
-#pageWorkspace .content-area { padding: 0 0 10px; }
+
+#pageWorkspace .page-banner p {
+    font-size: 13px;
+    color: #e1efff;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+#pageWorkspace .content-area {
+    padding: 0 0 15px;
+}
 
 #pageWorkspace .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 15px;
 }
 
-#pageWorkspace .section-heading h2 { font: 700 19px Poppins, sans-serif; color: #06245d; margin: 0; }
-#pageWorkspace .section-heading p { color: #64748b; font-size: 11px; margin-top: 4px; }
+#pageWorkspace .section-heading h2 {
+    font: 700 19px Poppins,sans-serif;
+    color: #06245d;
+}
+
+#pageWorkspace .section-heading p {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 4px;
+}
 
 #pageWorkspace .course-count {
     background: #dceaff;
@@ -1617,6 +1807,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 17px;
     box-shadow: 0 4px 12px #123f800a;
@@ -1624,8 +1815,9 @@ body {
 
 #pageWorkspace .search-box {
     height: 42px;
-    flex: 1;
+    flex: 1 1 200px;
     max-width: 380px;
+    min-width: 0;
     border: 1px solid #d8e4f5;
     border-radius: 10px;
     display: flex;
@@ -1636,12 +1828,29 @@ body {
 }
 
 #pageWorkspace .search-box i { font-size: 13px; }
-#pageWorkspace .search-box input { width: 100%; min-width: 0; border: none; outline: none; font-size: 12px; color: #102b5c; background: transparent; padding: 0; }
+
+#pageWorkspace .search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    color: #102b5c;
+    background: transparent;
+    padding: 0;
+}
+
 #pageWorkspace .search-box input::placeholder { color: #8b9bb3; }
-#pageWorkspace .filter-controls { display: flex; gap: 9px; }
+
+#pageWorkspace .filter-controls {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
 
 #pageWorkspace .filter-select {
     min-width: 120px;
+    max-width: 100%;
     height: 40px;
     padding: 0 11px;
     border: 1px solid #d8e4f5;
@@ -1658,7 +1867,7 @@ body {
 
 #pageWorkspace .courses-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5,minmax(0,1fr));
     gap: 12px;
     align-items: stretch;
 }
@@ -1691,7 +1900,7 @@ body {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, #0864dc, #18a5e8);
+    background: linear-gradient(90deg,#0864dc,#18a5e8);
 }
 
 #pageWorkspace .course-icon {
@@ -1704,6 +1913,7 @@ body {
     place-items: center;
     font-size: 19px;
     margin-bottom: 13px;
+    flex-shrink: 0;
 }
 
 #pageWorkspace .course-card:nth-child(2) .course-icon { background: #dcf8ed; color: #07995a; }
@@ -1712,15 +1922,29 @@ body {
 #pageWorkspace .course-card:nth-child(5) .course-icon { background: #dcf6fb; color: #079ab5; }
 
 #pageWorkspace .course-title {
-    font: 700 14px/1.5 Poppins, sans-serif;
+    font: 700 14px/1.5 Poppins,sans-serif;
     color: #08265f;
     min-height: 42px;
-    margin: 0;
 }
 
-#pageWorkspace .course-grade { font-size: 10px; color: #71819b; margin-top: 4px; line-height: 1.6; }
-#pageWorkspace .course-year { color: #0870d9; font-weight: 600; }
-#pageWorkspace .course-divider { border: 0; border-top: 1px solid #e5edf8; margin: 12px 0; }
+#pageWorkspace .course-grade {
+    font-size: 10px;
+    color: #71819b;
+    margin-top: 4px;
+    line-height: 1.6;
+}
+
+#pageWorkspace .course-year {
+    color: #0870d9;
+    font-weight: 600;
+}
+
+#pageWorkspace .course-divider {
+    border: 0;
+    border-top: 1px solid #e5edf8;
+    margin: 12px 0;
+}
+
 #pageWorkspace .course-links { display: grid; gap: 7px; }
 
 #pageWorkspace .course-link {
@@ -1740,14 +1964,23 @@ body {
     transition: .2s;
 }
 
-#pageWorkspace .course-link:hover { background: #e5f0ff; border-color: #9fc5f7; }
-#pageWorkspace .course-link.grading { color: #d93636; background: #fff5f5; border-color: #f6d8d8; }
+#pageWorkspace .course-link:hover {
+    background: #e5f0ff;
+    border-color: #9fc5f7;
+}
+
+#pageWorkspace .course-link.grading {
+    color: #d93636;
+    background: #fff5f5;
+    border-color: #f6d8d8;
+}
+
 #pageWorkspace .course-link.grading:hover { background: #ffe9e9; }
 #pageWorkspace .course-link i { font-size: 10px; }
 
 #pageWorkspace .course-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 7px;
     margin-top: auto;
     padding-top: 12px;
@@ -1775,7 +2008,10 @@ body {
     margin-bottom: 4px;
 }
 
-#pageWorkspace .action-btn:hover { background: #edf5ff; border-color: #9dc4f3; }
+#pageWorkspace .action-btn:hover {
+    background: #edf5ff;
+    border-color: #9dc4f3;
+}
 
 #pageWorkspace .empty-state {
     display: none;
@@ -1788,13 +2024,23 @@ body {
     color: #71819b;
 }
 
-#pageWorkspace .empty-state i { font-size: 34px; color: #9db2d0; margin-bottom: 13px; }
-#pageWorkspace .empty-state h3 { font: 700 17px Poppins; color: #123365; margin-bottom: 6px; }
+#pageWorkspace .empty-state i {
+    font-size: 34px;
+    color: #9db2d0;
+    margin-bottom: 13px;
+}
+
+#pageWorkspace .empty-state h3 {
+    font: 700 17px Poppins;
+    color: #123365;
+    margin-bottom: 6px;
+}
+
 #pageWorkspace .empty-state p { font-size: 12px; }
 
 /* =========================================================
    ACTION MODAL
-   ========================================================= */
+========================================================= */
 
 #actionModal {
     position: fixed;
@@ -1811,10 +2057,10 @@ body {
 
 #actionModal .modal {
     background: white;
-    width: 100%;
-    max-width: 460px;
+    width: min(100%,460px);
     max-height: 90vh;
-    overflow: auto;
+    max-height: 90dvh;
+    overflow-y: auto;
     border-radius: 16px;
     padding: 23px;
     box-shadow: 0 15px 50px #00102d40;
@@ -1825,16 +2071,21 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     padding-bottom: 15px;
     border-bottom: 1px solid #e3ebf7;
     margin-bottom: 16px;
 }
 
-#actionModal .modal-header h2 { font: 700 18px Poppins; color: #06245d; margin: 0; }
+#actionModal .modal-header h2 {
+    font: 700 18px Poppins;
+    color: #06245d;
+}
 
 #actionModal .close-modal {
     width: 33px;
     height: 33px;
+    flex-shrink: 0;
     border: none;
     border-radius: 50%;
     background: #edf3ff;
@@ -1842,7 +2093,12 @@ body {
     font-size: 15px;
 }
 
-#actionModal .modal-body p { font-size: 12px; line-height: 1.7; color: #64748b; margin-bottom: 13px; }
+#actionModal .modal-body p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 13px;
+}
 
 #actionModal .modal-body label {
     display: block;
@@ -1856,6 +2112,7 @@ body {
 #actionModal .modal-body textarea,
 #actionModal .modal-body select {
     width: 100%;
+    min-width: 0;
     padding: 11px;
     border: 1px solid #d8e5f7;
     border-radius: 8px;
@@ -1865,7 +2122,10 @@ body {
     background: white;
 }
 
-#actionModal .modal-body textarea { min-height: 90px; resize: none; }
+#actionModal .modal-body textarea {
+    min-height: 90px;
+    resize: vertical;
+}
 
 #actionModal .modal-submit {
     width: 100%;
@@ -1873,7 +2133,7 @@ body {
     margin-top: 17px;
     border: none;
     border-radius: 9px;
-    background: linear-gradient(100deg, #0879f3, #0755bf);
+    background: linear-gradient(100deg,#0879f3,#0755bf);
     color: white;
     font-weight: 700;
     font-size: 12px;
@@ -1881,21 +2141,31 @@ body {
 
 /* =========================================================
    ANIMATIONS
-   ========================================================= */
+========================================================= */
 
 @keyframes clcFadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes clcFloat {
-    0%, 100% { transform: translateY(0); }
+    0%,100% { transform: translateY(0); }
     50% { transform: translateY(-9px); }
 }
 
 @keyframes clcSoftPulse {
-    0%, 100% { filter: drop-shadow(0 4px 5px #00133a66); }
-    50% { filter: drop-shadow(0 5px 12px #42a5ff88); }
+    0%,100% {
+        filter: drop-shadow(0 4px 5px #00133a66);
+    }
+    50% {
+        filter: drop-shadow(0 5px 12px #42a5ff88);
+    }
 }
 
 @keyframes clcZoom {
@@ -1904,70 +2174,137 @@ body {
 }
 
 @keyframes clcCourseModalIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================================================
-   RESPONSIVE TABLET
-   ========================================================= */
+   LARGE LAPTOPS
+========================================================= */
 
-@media (max-width: 1200px) {
-    .sidebar { width: 190px; flex-basis: 190px; }
-    .main-area { width: calc(100% - 190px); }
-
-    .quick-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hero-art { width: 31%; }
-    .attendance-content { grid-template-columns: 1fr 1fr; }
-    .growth { display: none; }
-    .top-meta { padding: 0 9px; }
-    .hero { height: 170px; min-height: 145px; }
-
-    #pageWorkspace .courses-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #pageWorkspace .filters-panel { flex-wrap: wrap; }
-    #pageWorkspace .search-box { max-width: none; }
-}
-
-/* =========================================================
-   MOBILE AND TABLET NAVIGATION
-   ========================================================= */
-
-@media (max-width: 850px) {
-    .sidebar {
-        position: fixed;
-        left: -250px;
-        top: 0;
-        bottom: 0;
-        width: 235px;
-        height: 100dvh;
-        min-height: 0;
-        transition: left .25s;
-        overflow: hidden;
-        z-index: 30;
+@media (max-width: 1400px) {
+    .quick-cards {
+        grid-template-columns: repeat(3,minmax(0,1fr));
     }
 
-    .sidebar.open { left: 0; }
+    #pageWorkspace .courses-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    #pageWorkspace .metric-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+/* =========================================================
+   TABLETS AND SMALL LAPTOPS
+========================================================= */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 210px;
+        flex-basis: 210px;
+    }
+
+    .main-area {
+        padding: 0 12px;
+    }
+
+    .quick-cards {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .hero-art {
+        width: 30%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .attendance-content {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .growth {
+        display: none;
+    }
+
+    #pageWorkspace .courses-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    #pageWorkspace .subject-card-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION AND TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+
+        width: min(280px,85vw);
+        height: 100vh;
+        height: 100dvh;
+
+        min-height: 0;
+
+        transform: translateX(-105%);
+        transition: transform .28s ease;
+
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
 
     .sidebar-overlay.show {
         display: block;
         position: fixed;
         inset: 0;
         background: #00102d80;
-        z-index: 15;
+        z-index: 90;
     }
 
     .main-area {
         width: 100%;
-        height: 100%;
-        min-height: 0;
-        padding: 0 10px;
+        min-width: 0;
+        min-height: 100vh;
+        padding: 0 12px;
     }
 
-    .topbar { height: 60px; min-height: 60px; flex-basis: 60px; gap: 10px; padding: 0; }
+    .topbar {
+        min-height: 60px;
+        gap: 10px;
+    }
 
-    .welcome { padding-left: 10px; }
-    .welcome > span:first-child { font-size: 11px; }
-    .welcome strong { font-size: 14px; }
+    .welcome {
+        padding-left: 10px;
+    }
+
+    .welcome > span:first-child {
+        font-size: 11px;
+    }
+
+    .welcome strong {
+        font-size: 14px;
+    }
 
     .top-meta {
         font-size: 0;
@@ -1975,37 +2312,108 @@ body {
         padding: 0 4px;
     }
 
-    .top-meta .meta-icon { font-size: 21px; }
-    .clock { font-size: 12px; }
+    .top-meta .meta-icon {
+        font-size: 21px;
+    }
 
-    .hero { height: 170px; min-height: 145px; padding: 20px; }
-    .hero-art { opacity: .6; width: 37%; right: 0; }
-    .hero-features { max-width: 75%; gap: 10px; }
+    .clock {
+        font-size: 12px;
+    }
 
-    .dashboard-grid { grid-template-columns: 1fr 1fr; }
-    .attendance-content { grid-template-columns: 1fr 1fr; }
-    .growth { display: flex; }
+    .hero {
+        min-height: 165px;
+        padding: 20px;
+    }
 
-    .footer { margin-left: -10px; margin-right: -10px; }
+    .hero-copy {
+        width: 72%;
+    }
 
-    #pageWorkspace .page-grid { grid-template-columns: 1fr; }
-    #pageWorkspace .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pageWorkspace .courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pageWorkspace .visual-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pageWorkspace .subject-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pageWorkspace .banner-art { right: 0; width: 135px; opacity: .45; }
+    .hero-art {
+        opacity: .6;
+        width: 35%;
+        right: 0;
+    }
+
+    .hero-features {
+        max-width: 100%;
+    }
+
+    .quick-cards {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .attendance-content {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .growth {
+        display: flex;
+    }
+
+    .footer {
+        margin-left: -12px;
+        margin-right: -12px;
+    }
+
+    #pageWorkspace .page-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #pageWorkspace .metric-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .courses-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .visual-card-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .subject-card-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .banner-art {
+        right: 0;
+        width: 135px;
+        opacity: .45;
+    }
 }
 
 /* =========================================================
-   SMALL MOBILE
-   ========================================================= */
+   MOBILE PHONES
+========================================================= */
 
 @media (max-width: 560px) {
-    .topbar { height: 55px; min-height: 55px; flex-basis: 55px; }
 
-    .welcome { grid-template-columns: 1fr; }
-    .welcome > span:first-child { display: none; }
-    .welcome strong { font-size: 13px; }
+    .main-area {
+        padding: 0 10px;
+    }
+
+    .topbar {
+        min-height: 57px;
+        gap: 8px;
+        padding: 8px 0;
+    }
+
+    .welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome > span:first-child {
+        display: none;
+    }
+
+    .welcome strong {
+        font-size: 13px;
+    }
 
     .online {
         grid-column: 1;
@@ -2015,270 +2423,47 @@ body {
         width: max-content;
     }
 
-    .topbar-spacer { flex: 1; }
-    .top-meta:not(.clock) { display: none; }
-    .clock { font-size: 11px; padding: 0; }
-    .notification-button { font-size: 21px; }
-    .profile-menu img { width: 34px; height: 34px; }
-    .profile-menu span { display: none; }
+    .topbar-spacer {
+        flex: 1;
+    }
+
+    .top-meta:not(.clock) {
+        display: none;
+    }
+
+    .clock {
+        font-size: 11px;
+        padding: 0;
+    }
+
+    .notification-button {
+        font-size: 21px;
+    }
+
+    .profile-menu img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .profile-menu span {
+        display: none;
+    }
+
+    /* Hero */
 
     .hero {
-        height: 175px;
-        min-height: 145px;
-        padding: 20px 15px;
+        min-height: 190px;
+        height: auto;
+        max-height: none;
+        padding: 20px 14px;
         border-radius: 13px;
     }
 
     .hero:before {
-        background: linear-gradient(90deg, #041c58 0%, #052b72ed 58%, #052b7280 100%), url("https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80") center/cover;
-    }
-
-    .hero-art { opacity: .24; width: 55%; right: -5%; }
-    .hero h1 { font-size: 27px; }
-    .hero-subtitle { font-size: 14px; max-width: 260px; }
-
-    .hero-features {
-        max-width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        font-size: 10px;
-        gap: 8px;
-    }
-
-    .hero-features i { width: 16px; height: 16px; }
-
-    .quick-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-        margin: 12px 0;
-    }
-
-    .quick-card { min-height: 85px; padding: 10px; }
-    .quick-icon { font-size: 28px; }
-    .quick-card strong { font-size: 12px; }
-    .quick-card small { font-size: 10px; }
-
-    .panel-heading { min-height: 42px; padding: 0 11px; }
-    .panel-heading h2 { font-size: 12px; gap: 7px; }
-    .panel-heading h2 span { font-size: 17px; }
-    .panel-heading a, .select-month { font-size: 10px; }
-
-    .schedule-content { padding: 11px; gap: 12px; min-height: 120px; }
-    .date-tile { width: 68px; flex-basis: 68px; }
-    .date-tile strong { font-size: 29px; }
-    .date-tile span, .date-tile small { font-size: 12px; }
-
-    .timeline-item { padding-left: 17px; gap: 4px; }
-    .timeline-item div strong { font-size: 10px; }
-    .timeline-item div b { font-size: 11px; }
-    .timeline-item > i { width: 11px; height: 11px; left: -5px; }
-    .class-tag { font-size: 8px; padding: 5px 6px; }
-
-    .attendance-content {
-        padding: 12px 7px;
-        grid-template-columns: 1fr 1fr;
-        min-height: 120px;
-    }
-
-    .donut { width: 85px; height: 85px; }
-    .donut:before { inset: 9px; }
-    .donut strong { font-size: 22px; }
-    .donut-wrap > b { font-size: 9px; }
-    .attendance-legend { padding: 0 9px; }
-    .attendance-legend p { font-size: 10px; gap: 5px; margin: 8px 0; }
-    .dot { width: 9px; height: 9px; }
-    .growth { display: none; }
-
-    .notice-list { padding: 2px 10px; }
-    .notice { gap: 8px; padding: 9px 0; }
-    .notice-icon { width: 29px; height: 29px; flex-basis: 29px; font-size: 17px; }
-    .notice b { font-size: 11px; }
-    .notice p { font-size: 10px; max-width: 210px; }
-    .notice time { font-size: 9px; }
-
-    .quick-links { gap: 6px; padding: 9px 8px; }
-    .quick-links a { min-height: 75px; gap: 5px; }
-    .quick-links a span { width: 34px; height: 34px; font-size: 21px; }
-    .quick-links a b { font-size: 9px; }
-
-    .footer { min-height: 40px; gap: 9px; padding: 7px 9px; }
-    .footer > span { width: 5%; }
-    .footer > b { font-size: 18px; }
-    .footer em { font-size: 11px; }
-    .footer strong { display: none; }
-
-    #pageWorkspace { padding: 0 !important; }
-    #pageWorkspace h1 { font-size: 19px; }
-    #pageWorkspace .form-row { grid-template-columns: 1fr; }
-    #pageWorkspace th, #pageWorkspace td { padding: 8px 6px; }
-    #pageWorkspace .lms-banner { min-height: 140px; padding: 20px 17px; }
-    #pageWorkspace .lms-banner p { font-size: 11px; max-width: 80%; }
-    #pageWorkspace .banner-art { width: 100px; height: 115px; opacity: .28; }
-    #pageWorkspace .visual-card-grid { gap: 8px; }
-    #pageWorkspace .visual-card { min-height: 100px; padding: 10px; }
-    #pageWorkspace .visual-card b { font-size: 11px; }
-    #pageWorkspace .subject-card-grid { gap: 8px; }
-    #pageWorkspace .subject-card img { height: 65px; }
-
-    #pageWorkspace .page-banner { min-height: 135px; padding: 18px; border-radius: 13px; }
-    #pageWorkspace .page-banner:after { right: 12px; font-size: 85px; }
-    #pageWorkspace .page-banner h1 { font-size: 27px; }
-    #pageWorkspace .page-banner p { max-width: 260px; font-size: 11px; }
-    #pageWorkspace .content-area { padding-top: 12px; }
-    #pageWorkspace .section-heading h2 { font-size: 16px; }
-    #pageWorkspace .section-heading p { font-size: 10px; }
-    #pageWorkspace .course-count { font-size: 9px; padding: 7px 9px; }
-
-    #pageWorkspace .filters-panel {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 11px;
-        gap: 10px;
-    }
-
-    #pageWorkspace .search-box { max-width: none; flex: auto; width: 100%; height: 40px; }
-
-    #pageWorkspace .filter-controls {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-    }
-
-    #pageWorkspace .filter-select {
-        min-width: 0;
-        width: 100%;
-        padding: 0 5px;
-        font-size: 9px;
-        height: 36px;
-    }
-
-    #pageWorkspace .courses-grid { grid-template-columns: 1fr; gap: 12px; }
-    #pageWorkspace .course-card { min-height: 200px; padding: 16px; }
-    #pageWorkspace .course-title { font-size: 16px; min-height: auto; }
-    #pageWorkspace .course-grade { font-size: 11px; }
-    #pageWorkspace .course-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pageWorkspace .course-link { min-height: 38px; font-size: 9px; }
-    #pageWorkspace .action-btn { min-height: 43px; font-size: 10px; }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *:before,
-    *:after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-
-
-/* =========================================================
-   SMALLER DISPLAY + HERO TEXT FIX
-   All portal content and JavaScript remain unchanged.
-   ========================================================= */
-
-/* Smaller complete portal on desktop */
-@media (min-width: 851px) {
-    .app-shell {
-        width: 113.637%;
-        height: 113.637dvh;
-        transform: scale(.88);
-        transform-origin: top left;
-    }
-}
-
-/* Compact but readable tablet layout */
-@media (max-width: 850px) and (min-width: 561px) {
-    .app-shell {
-        width: 107.527%;
-        height: 107.527dvh;
-        transform: scale(.93);
-        transform-origin: top left;
-    }
-}
-
-/* Keep the hero heading and supporting text fully visible */
-.hero {
-    min-width: 0;
-    padding: 18px 24px;
-}
-
-.hero-copy {
-    width: min(68%, 690px);
-    max-width: 690px;
-    min-width: 0;
-    position: relative;
-    z-index: 3;
-}
-
-.hero h1 {
-    font-size: clamp(23px, 2.25vw, 33px);
-    line-height: 1.12;
-    letter-spacing: -.8px;
-    overflow-wrap: anywhere;
-}
-
-.hero-subtitle {
-    font-size: clamp(12px, 1.25vw, 16px);
-    line-height: 1.35;
-    margin: 7px 0 10px;
-    max-width: 100%;
-    overflow-wrap: break-word;
-}
-
-.hero-features {
-    max-width: 100%;
-    gap: 7px 12px;
-    font-size: 10px;
-    line-height: 1.3;
-}
-
-.hero-features span {
-    white-space: normal;
-}
-
-/* Tablet hero text area */
-@media (max-width: 850px) and (min-width: 561px) {
-    .hero {
-        min-height: 150px;
-        height: 160px;
-        padding: 16px 18px;
-    }
-
-    .hero-copy {
-        width: 72%;
-    }
-
-    .hero h1 {
-        font-size: clamp(22px, 3.2vw, 29px);
-    }
-
-    .hero-subtitle {
-        font-size: 13px;
-        max-width: 95%;
-    }
-
-    .hero-features {
-        max-width: 100%;
-        gap: 6px 9px;
-        font-size: 9px;
-    }
-}
-
-/* Mobile: stack and wrap the hero text without clipping */
-@media (max-width: 560px) {
-    .hero {
-        height: auto;
-        min-height: 190px;
-        max-height: none;
-        padding: 18px 14px 22px;
-        align-items: center;
+        background:
+            linear-gradient(90deg,#041c58 0%,#052b72ed 58%,#052b7280 100%),
+            url("https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80")
+            center/cover;
     }
 
     .hero-copy {
@@ -2288,24 +2473,19 @@ body {
     }
 
     .hero h1 {
-        font-size: clamp(22px, 7vw, 27px);
-        line-height: 1.12;
-        letter-spacing: -.5px;
+        font-size: clamp(22px,7vw,28px);
+        line-height: 1.15;
     }
 
     .hero-subtitle {
         font-size: 12px;
-        line-height: 1.4;
-        max-width: 100%;
-        margin: 7px 0 10px;
+        line-height: 1.5;
     }
 
     .hero-features {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-        max-width: 100%;
-        gap: 8px 7px;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 8px;
         font-size: 9px;
     }
 
@@ -2316,9 +2496,9 @@ body {
     }
 
     .hero-features i {
-        flex: 0 0 16px;
         width: 16px;
         height: 16px;
+        flex: 0 0 16px;
     }
 
     .hero-art {
@@ -2326,7 +2506,481 @@ body {
         width: 48%;
         right: -4%;
     }
+
+    /* Quick cards */
+
+    .quick-cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+        margin: 12px 0;
+    }
+
+    .quick-card {
+        min-height: 90px;
+        padding: 10px;
+    }
+
+    .quick-icon { font-size: 28px; }
+    .quick-card strong { font-size: 12px; }
+    .quick-card small { font-size: 10px; }
+
+    /* Dashboard */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .panel-heading {
+        min-height: 42px;
+        padding: 9px 11px;
+    }
+
+    .panel-heading h2 {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .panel-heading h2 span { font-size: 17px; }
+
+    .panel-heading a,
+    .select-month {
+        font-size: 10px;
+    }
+
+    .schedule-content {
+        padding: 11px;
+        gap: 12px;
+    }
+
+    .date-tile {
+        width: 68px;
+        flex-basis: 68px;
+    }
+
+    .date-tile strong { font-size: 29px; }
+
+    .date-tile span,
+    .date-tile small {
+        font-size: 12px;
+    }
+
+    .timeline-item {
+        padding-left: 17px;
+        gap: 5px;
+    }
+
+    .timeline-item div strong { font-size: 10px; }
+    .timeline-item div b { font-size: 11px; }
+
+    .timeline-item > i {
+        width: 11px;
+        height: 11px;
+        left: -5px;
+    }
+
+    .class-tag {
+        font-size: 8px;
+        padding: 5px 6px;
+    }
+
+    .attendance-content {
+        padding: 12px 7px;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .donut {
+        width: 85px;
+        height: 85px;
+    }
+
+    .donut:before { inset: 9px; }
+    .donut strong { font-size: 22px; }
+    .donut-wrap > b { font-size: 9px; }
+
+    .attendance-legend {
+        padding: 0 9px;
+    }
+
+    .attendance-legend p {
+        font-size: 10px;
+        gap: 5px;
+        margin: 8px 0;
+    }
+
+    .dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .growth {
+        display: none;
+    }
+
+    /* Notifications */
+
+    .notice-list {
+        padding: 2px 10px;
+    }
+
+    .notice {
+        gap: 8px;
+        padding: 9px 0;
+    }
+
+    .notice-icon {
+        width: 29px;
+        height: 29px;
+        flex-basis: 29px;
+        font-size: 17px;
+    }
+
+    .notice b { font-size: 11px; }
+    .notice p { font-size: 10px; }
+    .notice time { font-size: 9px; }
+
+    /* Quick links */
+
+    .quick-links {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 6px;
+        padding: 9px 8px;
+    }
+
+    .quick-links a {
+        min-height: 75px;
+        gap: 5px;
+    }
+
+    .quick-links a span {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+    }
+
+    .quick-links a b { font-size: 9px; }
+
+    /* Footer */
+
+    .footer {
+        min-height: 40px;
+        margin-left: -10px;
+        margin-right: -10px;
+        gap: 9px;
+        padding: 8px 9px;
+    }
+
+    .footer > span { width: 5%; }
+    .footer > b { font-size: 18px; }
+    .footer em { font-size: 11px; }
+    .footer strong { display: none; }
+
+    /* Workspace */
+
+    #pageWorkspace {
+        padding: 10px 0 18px !important;
+    }
+
+    #pageWorkspace h1 {
+        font-size: 19px;
+    }
+
+    #pageWorkspace .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    #pageWorkspace th,
+    #pageWorkspace td {
+        padding: 8px 6px;
+    }
+
+    #pageWorkspace .lms-banner {
+        min-height: 140px;
+        padding: 20px 17px;
+    }
+
+    #pageWorkspace .lms-banner p {
+        font-size: 11px;
+        max-width: 85%;
+    }
+
+    #pageWorkspace .banner-art {
+        width: 100px;
+        height: 115px;
+        opacity: .28;
+    }
+
+    #pageWorkspace .visual-card-grid {
+        gap: 8px;
+    }
+
+    #pageWorkspace .visual-card {
+        min-height: 100px;
+        padding: 10px;
+    }
+
+    #pageWorkspace .visual-card b {
+        font-size: 11px;
+    }
+
+    #pageWorkspace .subject-card-grid {
+        gap: 8px;
+    }
+
+    #pageWorkspace .subject-card img {
+        height: 65px;
+    }
+
+    #pageWorkspace .page-banner {
+        min-height: 135px;
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    #pageWorkspace .page-banner:after {
+        right: 12px;
+        font-size: 85px;
+    }
+
+    #pageWorkspace .page-banner h1 {
+        font-size: 27px;
+    }
+
+    #pageWorkspace .page-banner p {
+        max-width: 260px;
+        font-size: 11px;
+    }
+
+    #pageWorkspace .content-area {
+        padding-top: 12px;
+    }
+
+    #pageWorkspace .section-heading h2 {
+        font-size: 16px;
+    }
+
+    #pageWorkspace .section-heading p {
+        font-size: 10px;
+    }
+
+    #pageWorkspace .course-count {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+
+    #pageWorkspace .filters-panel {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 11px;
+        gap: 10px;
+    }
+
+    #pageWorkspace .search-box {
+        max-width: none;
+        flex: auto;
+        width: 100%;
+        height: 40px;
+    }
+
+    #pageWorkspace .filter-controls {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 6px;
+    }
+
+    #pageWorkspace .filter-select {
+        min-width: 0;
+        width: 100%;
+        padding: 0 5px;
+        font-size: 10px;
+        height: 38px;
+    }
+
+    #pageWorkspace .courses-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #pageWorkspace .course-card {
+        min-height: 200px;
+        padding: 16px;
+    }
+
+    #pageWorkspace .course-title {
+        font-size: 16px;
+        min-height: auto;
+    }
+
+    #pageWorkspace .course-grade {
+        font-size: 11px;
+    }
+
+    #pageWorkspace .course-links {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .course-link {
+        min-height: 38px;
+        font-size: 9px;
+    }
+
+    #pageWorkspace .action-btn {
+        min-height: 43px;
+        font-size: 10px;
+    }
+
+    #pageWorkspace .teacher-portfolio-container {
+        min-height: 600px;
+    }
+
+    #pageWorkspace .teacher-portfolio-frame {
+        min-height: 600px;
+        height: 750px;
+    }
 }
+
+/* =========================================================
+   EXTRA SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .main-area {
+        padding: 0 8px;
+    }
+
+    .hero {
+        padding: 17px 11px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero-features {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-cards {
+        gap: 7px;
+    }
+
+    .quick-card {
+        padding: 9px;
+    }
+
+    .quick-card strong {
+        font-size: 11px;
+    }
+
+    .attendance-content {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px 5px;
+    }
+
+    .attendance-legend {
+        padding: 0 6px;
+    }
+
+    .attendance-legend p {
+        font-size: 9px;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #pageWorkspace .metric-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    #pageWorkspace .metric {
+        padding: 9px;
+    }
+
+    #pageWorkspace .metric b {
+        font-size: 20px;
+    }
+
+    #actionModal .modal {
+        padding: 16px;
+    }
+}
+
+/* =========================================================
+   LANDSCAPE PHONES
+========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .sidebar {
+        overflow-y: auto;
+    }
+
+    .hero {
+        min-height: 145px;
+    }
+
+    .hero-art {
+        opacity: .35;
+    }
+
+    .topbar {
+        min-height: 55px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   IMPORTANT RESPONSIVE OVERRIDES
+   Prevent fixed-height and clipping from old styles
+========================================================= */
+
+.app-shell,
+.main-area,
+#pageWorkspace,
+.dashboard-grid,
+.panel,
+.hero,
+.quick-cards {
+    max-width: 100%;
+}
+
+.app-shell,
+.main-area,
+#pageWorkspace {
+    overflow-y: visible;
+}
+
+.dashboard-grid,
+.panel,
+.quick-cards {
+    min-height: auto;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        max-height: 100dvh;
+    }
+}
+
 
 </style>
 </head>
@@ -2662,21 +3316,35 @@ Together<br>for a Brighter<br>Future
 
 /* =========================================================
    COGNITIVE LEARNING
-   TEACHER PORTAL - HOMEPAGE CONNECTED VERSION
-   NO SERVER / LOCAL STORAGE
+   TEACHER PORTAL - COMPLETE HOMEPAGE CONNECTED VERSION
+
+   LOGIN: HOMEPAGE LOCALSTORAGE
+   DATA: LOCALSTORAGE
+   SERVER: DISABLED
+
+   IFRAME PAGES:
+   1. PROFILE
+   2. COURSES
+   3. SCHEDULE
+   4. ATTENDANCE
+   5. STUDY MATERIALS
+   6. EARNINGS
 ========================================================= */
+
 
 /* =========================================================
    1. CONFIGURATION
 ========================================================= */
 
 const TEACHER_CONFIG = {
+
     homepage: "index.html",
     adminDashboard: "Admin Dashboard.html",
     studentPortal: "Student Portal.html",
 
     profilePage: "teacher-portfolio.html",
     classesPage: "classes.html",
+
     schedulePage: "schedule.html",
     attendancePage: "attendance.html",
     materialsPage: "study-material.html",
@@ -2686,9 +3354,12 @@ const TEACHER_CONFIG = {
     storageKey: "CLC_TEACHER_PORTAL_DATA_V1",
 
     supportEmail: "cognitivelearning.edu@gmail.com"
+
 };
 
+
 const PAGE_NAMES = {
+
     dashboard: "Dashboard",
     profile: "My Profile",
     classes: "My Courses",
@@ -2701,50 +3372,62 @@ const PAGE_NAMES = {
     settings: "Settings",
     support: "Support",
     reports: "Reports"
+
 };
 
+
 const SCHEDULE_GRADES = [
+
     "Cambridge IGCSE",
     "O/Level",
     "AS/Levels",
     "A2/Level"
+
 ];
 
 
 /* =========================================================
    2. TEACHER ACCOUNTS
-   MATCHES YOUR INDEX.HTML LOGIN
 ========================================================= */
 
 const TEACHERS = {
 
     "shariq@cognitive-learning.edu": {
+
         name: "Sir Shariq Rafiq",
         email: "shariq@cognitive-learning.edu",
+
         subjects: [
             "Physics",
             "Chemistry",
             "Computer Science"
         ]
+
     },
 
     "shariq@cognitivelearning.com": {
+
         name: "Sir Shariq Rafiq",
         email: "shariq@cognitivelearning.com",
+
         subjects: [
             "Physics",
             "Chemistry",
             "Computer Science"
         ]
+
     },
 
     "ahemad@cognitivelearning.com": {
+
         name: "Sir Ahemad Javed",
         email: "ahemad@cognitivelearning.com",
+
         subjects: [
             "Mathematics",
             "Physics"
         ]
+
     }
 
 };
@@ -2832,66 +3515,89 @@ const TEACHER_SCHEDULES = {
 ========================================================= */
 
 function getElement(id) {
+
     return document.getElementById(id);
+
 }
 
+
 function val(id) {
+
     return getElement(id)?.value?.trim() || "";
+
 }
+
 
 function escapeHTML(value) {
 
     return String(value ?? "").replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
     }[char]));
 
 }
 
+
 function formatDate(date = new Date()) {
 
     return date.toLocaleDateString("en-PK", {
+
         weekday: "short",
         day: "2-digit",
         month: "short",
         year: "numeric"
+
     });
 
 }
 
+
 function getTodayName() {
 
     return new Intl.DateTimeFormat("en-US", {
+
         weekday: "long"
+
     }).format(new Date());
 
 }
+
 
 function showToast(message) {
 
     const toast = getElement("toast");
 
     if (!toast) {
+
         console.log(message);
         return;
+
     }
 
     toast.textContent = message;
+
     toast.classList.add("show");
 
     clearTimeout(window.teacherToastTimer);
 
     window.teacherToastTimer = setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, 3000);
 
 }
 
+
 function safeArray(value) {
+
     return Array.isArray(value) ? value : [];
+
 }
 
 
@@ -2899,29 +3605,20 @@ function safeArray(value) {
    5. HOMEPAGE LOGIN CONNECTION
 ========================================================= */
 
-/*
-   Your index.html currently saves:
-
-   localStorage.setItem("teacherLoggedIn", "true");
-   localStorage.setItem("teacherEmail", TEACHER_EMAIL);
-
-   This portal supports those exact keys.
-
-   It also supports the shared CLC_USER_SESSION format.
-*/
-
 function getLoggedInUser() {
 
     try {
 
-        // First check the shared CLC session.
-        let session =
-            localStorage.getItem(TEACHER_CONFIG.sessionKey);
+        let session = localStorage.getItem(
+            TEACHER_CONFIG.sessionKey
+        );
 
         if (!session) {
+
             session = sessionStorage.getItem(
                 TEACHER_CONFIG.sessionKey
             );
+
         }
 
         if (session) {
@@ -2929,29 +3626,37 @@ function getLoggedInUser() {
             const user = JSON.parse(session);
 
             if (user && user.email) {
+
                 return user;
+
             }
 
         }
 
-        // Read the exact login keys from index.html.
-        const isLoggedIn =
-            localStorage.getItem("teacherLoggedIn");
+        const isLoggedIn = localStorage.getItem(
+            "teacherLoggedIn"
+        );
 
-        const email =
-            localStorage.getItem("teacherEmail");
+        const email = localStorage.getItem(
+            "teacherEmail"
+        );
 
         if (isLoggedIn === "true" && email) {
 
-            return {
-                name: TEACHERS[email.trim().toLowerCase()]?.name
-                    || "Teacher",
+            const normalizedEmail = email
+                .trim()
+                .toLowerCase();
 
-                email: email.trim().toLowerCase(),
+            return {
+
+                name: TEACHERS[normalizedEmail]?.name || "Teacher",
+
+                email: normalizedEmail,
 
                 role: "teacher",
 
                 loginTime: new Date().toISOString()
+
             };
 
         }
@@ -2961,6 +3666,7 @@ function getLoggedInUser() {
     } catch (error) {
 
         console.error("CLC login session error:", error);
+
         return null;
 
     }
@@ -2985,11 +3691,15 @@ function getCurrentTeacher() {
     if (!registeredTeacher) return null;
 
     return {
+
         ...registeredTeacher,
         ...user,
+
         name: registeredTeacher.name,
         email,
+
         subjects: registeredTeacher.subjects
+
     };
 
 }
@@ -3013,7 +3723,9 @@ function protectTeacherPortal() {
 
     }
 
-    const role = String(user.role || "teacher").toLowerCase();
+    const role = String(
+        user.role || "teacher"
+    ).toLowerCase();
 
     if (role === "admin") {
 
@@ -3075,23 +3787,30 @@ function displayTeacherInformation() {
     document.querySelectorAll(
         "[data-teacher-name], [data-user-name]"
     ).forEach(element => {
+
         element.textContent = teacher.name;
+
     });
 
     document.querySelectorAll(
         "[data-teacher-email], [data-user-email]"
     ).forEach(element => {
+
         element.textContent = teacher.email;
+
     });
 
     document.querySelectorAll(
         "[data-user-role]"
     ).forEach(element => {
+
         element.textContent = "TEACHER";
+
     });
 
     document.title =
-        teacher.name + " | Cognitive Learning Teacher Portal";
+        teacher.name +
+        " | Cognitive Learning Teacher Portal";
 
 }
 
@@ -3105,10 +3824,13 @@ function updateDate() {
     const element = getElement("currentDate");
 
     if (element) {
+
         element.textContent = formatDate();
+
     }
 
 }
+
 
 function updateClock() {
 
@@ -3119,12 +3841,15 @@ function updateClock() {
     element.textContent = new Date().toLocaleTimeString(
         "en-PK",
         {
+
             hour: "2-digit",
             minute: "2-digit"
+
         }
     );
 
 }
+
 
 function updateScheduleDate() {
 
@@ -3135,21 +3860,27 @@ function updateScheduleDate() {
     const month = getElement("scheduleMonth");
 
     if (day) {
+
         day.textContent = today.toLocaleDateString(
             "en-PK",
             { weekday: "short" }
         );
+
     }
 
     if (date) {
+
         date.textContent = today.getDate();
+
     }
 
     if (month) {
+
         month.textContent = today.toLocaleDateString(
             "en-PK",
             { month: "short" }
         );
+
     }
 
 }
@@ -3167,6 +3898,7 @@ function openSidebar() {
 
 }
 
+
 function closeSidebar() {
 
     getElement("sidebar")?.classList.remove("open");
@@ -3174,6 +3906,7 @@ function closeSidebar() {
     getElement("sidebarOverlay")?.classList.remove("show");
 
 }
+
 
 function toggleSidebar() {
 
@@ -3202,6 +3935,7 @@ function currentPage() {
 
 }
 
+
 function goPage(page) {
 
     if (!PAGE_NAMES[page]) return;
@@ -3217,6 +3951,7 @@ function goPage(page) {
     renderPage();
 
 }
+
 
 function initializeNavigation() {
 
@@ -3245,6 +3980,7 @@ function initializeNavigation() {
     });
 
 }
+
 
 function initializeQuickCards() {
 
@@ -3287,7 +4023,9 @@ function logoutTeacher(askConfirmation = true) {
         askConfirmation &&
         !confirm("Are you sure you want to log out?")
     ) {
+
         return;
+
     }
 
     localStorage.removeItem(
@@ -3298,8 +4036,8 @@ function logoutTeacher(askConfirmation = true) {
         TEACHER_CONFIG.sessionKey
     );
 
-    // Clear homepage login session.
     localStorage.removeItem("teacherLoggedIn");
+
     localStorage.removeItem("teacherEmail");
 
     window.location.replace(
@@ -3324,9 +4062,11 @@ function filterTeacherSections() {
     ).forEach(element => {
 
         const email = (
+
             element.getAttribute(
                 "data-assigned-teacher-email"
             ) || ""
+
         ).trim().toLowerCase();
 
         element.hidden = email !== teacher.email;
@@ -3345,9 +4085,11 @@ function readPortalData() {
     try {
 
         const stored = JSON.parse(
+
             localStorage.getItem(
                 TEACHER_CONFIG.storageKey
             )
+
         );
 
         return stored && typeof stored === "object"
@@ -3357,20 +4099,26 @@ function readPortalData() {
     } catch (error) {
 
         console.error("Portal data error:", error);
+
         return {};
 
     }
 
 }
 
+
 function writePortalData(data) {
 
     localStorage.setItem(
+
         TEACHER_CONFIG.storageKey,
+
         JSON.stringify(data)
+
     );
 
 }
+
 
 function teacherKey() {
 
@@ -3378,9 +4126,11 @@ function teacherKey() {
 
 }
 
+
 function createDefaultData() {
 
     return {
+
         attendance: [],
         materials: [],
         leave: [],
@@ -3388,53 +4138,70 @@ function createDefaultData() {
         earnings: [],
         notifications: [],
         profile: {}
+
     };
 
 }
 
+
 function scopedData() {
 
     const all = readPortalData();
+
     const key = teacherKey();
 
     if (!all[key]) {
+
         all[key] = createDefaultData();
+
     }
 
-    // Keep older stored records compatible.
     const defaults = createDefaultData();
 
     all[key] = {
+
         ...defaults,
         ...all[key]
+
     };
 
-    Object.keys(defaults).forEach(key => {
+    Object.keys(defaults).forEach(itemKey => {
 
         if (
-            Array.isArray(defaults[key]) &&
-            !Array.isArray(all[teacherKey()][key])
+
+            Array.isArray(defaults[itemKey]) &&
+            !Array.isArray(all[key][itemKey])
+
         ) {
-            all[teacherKey()][key] = [];
+
+            all[key][itemKey] = [];
+
         }
 
     });
 
     if (
-        !all[teacherKey()].profile ||
-        typeof all[teacherKey()].profile !== "object"
+
+        !all[key].profile ||
+        typeof all[key].profile !== "object"
+
     ) {
-        all[teacherKey()].profile = {};
+
+        all[key].profile = {};
+
     }
 
     writePortalData(all);
 
     return {
+
         all,
         data: all[key]
+
     };
 
 }
+
 
 function saveScoped(data) {
 
@@ -3456,66 +4223,110 @@ function tableOrEmpty(headers, rows, emptyMessage) {
     if (!rows.length) {
 
         return `
+
             <div class="empty">
-                ${escapeHTML(emptyMessage || "No records yet.")}
+
+                ${escapeHTML(
+                    emptyMessage || "No records yet."
+                )}
+
             </div>
+
         `;
 
     }
 
     return `
+
         <div class="table-wrap">
+
             <table>
+
                 <thead>
+
                     <tr>
-                        ${headers.map(header =>
-                            `<th>${escapeHTML(header)}</th>`
-                        ).join("")}
+
+                        ${headers.map(header => `
+
+                            <th>${escapeHTML(header)}</th>
+
+                        `).join("")}
+
                     </tr>
+
                 </thead>
 
                 <tbody>
+
                     ${rows.join("")}
+
                 </tbody>
+
             </table>
+
         </div>
+
     `;
 
 }
 
 
 /* =========================================================
-   16. IFRAME PAGES
+   16. RESPONSIVE IFRAME SYSTEM
 ========================================================= */
+
+/*
+   ALL SIX PAGES USE THIS FUNCTION.
+
+   Profile       -> teacher-portfolio.html
+   Courses       -> classes.html
+   Schedule      -> schedule.html
+   Attendance    -> attendance.html
+   Study Material-> study-material.html
+   Earnings      -> earnings.html
+
+*/
 
 function renderPortalIframe(src, title) {
 
-    const iframeURL = new URL(src, location.href);
+    const iframeURL = new URL(
+        src,
+        window.location.href
+    );
+
+    const teacher = getCurrentTeacher();
+
+    if (teacher) {
+
+        iframeURL.searchParams.set(
+            "teacherEmail",
+            teacher.email
+        );
+
+    }
 
     return `
-        <div class="teacher-portfolio-container"
-             style="
-                width:100%;
-                height:calc(100vh - 150px);
-                min-height:650px;
-             ">
+
+        <div class="teacher-portfolio-container">
 
             <iframe
+
                 class="teacher-portfolio-frame"
+
                 src="${escapeHTML(iframeURL.href)}"
+
                 title="${escapeHTML(title)}"
+
                 loading="eager"
-                style="
-                    width:100%;
-                    height:100%;
-                    border:0;
-                    display:block;
-                    border-radius:12px;
-                "
-                allow="fullscreen">
-            </iframe>
+
+                allow="fullscreen"
+
+                referrerpolicy="strict-origin-when-cross-origin"
+
+            ></iframe>
 
         </div>
+
     `;
 
 }
@@ -3530,92 +4341,151 @@ function pageHeader(page, description) {
     const banners = {
 
         profile: [
+
             "Meet the Educator Behind Every Success",
+
             "Your professional teaching profile, expertise and account details.",
+
             "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1400&q=80",
+
             "Profile & identity"
+
         ],
 
         schedule: [
+
             "A Smarter Way to Plan Your Week",
+
             "Keep your lessons, time slots and subjects in one clear timetable.",
+
             "https://images.unsplash.com/photo-1506784983877-45594ffd0bce?auto=format&fit=crop&w=1400&q=80",
+
             "Weekly timetable"
+
         ],
 
         attendance: [
+
             "Every Student. Every Lesson.",
+
             "Record attendance and keep a clear view of student participation.",
+
             "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=80",
+
             "Attendance tracking"
+
         ],
 
         materials: [
+
             "Your Classroom, Beyond the Classroom",
+
             "Build a useful library of notes, lessons, videos and practice resources.",
+
             "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=80",
+
             "Learning resources"
+
         ],
 
         leave: [
+
             "Take Care of Yourself, Too",
+
             "Submit leave requests and keep your teaching schedule organised.",
+
             "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80",
+
             "Leave management"
+
         ],
 
         earnings: [
+
             "Your Work. Your Progress.",
+
             "Keep a personal record of teaching payments and monthly entries.",
+
             "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
+
             "Earnings overview"
+
         ],
 
         notifications: [
+
             "Stay Connected with Your Campus",
+
             "Important reminders and updates, gathered in one place.",
+
             "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
+
             "Portal updates"
+
         ],
 
         settings: [
+
             "Make Your Workspace Yours",
+
             "Manage your portal preferences and keep your records organised.",
+
             "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80",
+
             "Personal settings"
+
         ],
 
         support: [
+
             "We're Here to Help You Succeed",
+
             "Reach the administration team and get help with your portal.",
+
             "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80",
+
             "Teacher support"
+
         ],
 
         reports: [
+
             "A Clear View of Your Teaching Activity",
+
             "Review your saved records and export your teacher portal data.",
+
             "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+
             "Activity reports"
+
         ]
 
     };
 
     const banner = banners[page] || [
+
         PAGE_NAMES[page] || "Teacher Portal",
+
         description || "Manage your teaching activities.",
+
         "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80",
+
         "Cognitive Learning"
+
     ];
 
     return `
+
         <section class="lms-banner"
+
             style="--banner-image:url('${banner[2]}')">
 
             <div class="banner-copy">
 
                 <div class="eyebrow">
+
                     COGNITIVE LEARNING · TEACHER PORTAL
+
                 </div>
 
                 <h1>${escapeHTML(banner[0])}</h1>
@@ -3623,18 +4493,27 @@ function pageHeader(page, description) {
                 <p>${escapeHTML(banner[1])}</p>
 
                 <span class="banner-chip">
+
                     ${escapeHTML(banner[3])}
+
                 </span>
 
             </div>
 
             <img
+
                 class="banner-art"
+
                 src="${escapeHTML(banner[2])}"
+
                 alt="Education and teaching"
-                loading="lazy">
+
+                loading="lazy"
+
+            >
 
         </section>
+
     `;
 
 }
@@ -3652,31 +4531,39 @@ function getTodaysSchedule() {
 
     const today = getTodayName();
 
-    // Use the assigned teacher timetable as the default.
     const assigned =
         TEACHER_SCHEDULES[teacherKey()] || [];
 
     const schedule = saved.length
         ? saved
         : assigned.map(item => ({
+
             subject: item.subject,
             days: item.days,
             time: item.time,
             tag: item.tag,
             grade: "All assigned grades"
+
         }));
 
     return schedule
+
         .filter(item =>
+
             item.day === today ||
             safeArray(item.days).includes(today)
+
         )
+
         .map(item => ({
+
             ...item,
             day: today
+
         }));
 
 }
+
 
 function displayTodaysClasses() {
 
@@ -3689,9 +4576,13 @@ function displayTodaysClasses() {
     if (!entries.length) {
 
         timeline.innerHTML = `
+
             <p style="font-size:13px;color:#64748b;">
+
                 No classes scheduled for today.
+
             </p>
+
         `;
 
         return;
@@ -3705,13 +4596,39 @@ function displayTodaysClasses() {
             <i></i>
 
             <div>
-                <strong>${escapeHTML(item.time || "Time not set")}</strong>
-                <b>${escapeHTML(item.subject || "Class")}</b>
-                <small>${escapeHTML(item.grade || "")}</small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        item.time || "Time not set"
+                    )}
+
+                </strong>
+
+                <b>
+
+                    ${escapeHTML(
+                        item.subject || "Class"
+                    )}
+
+                </b>
+
+                <small>
+
+                    ${escapeHTML(item.grade || "")}
+
+                </small>
+
             </div>
 
-            <span class="class-tag ${escapeHTML(item.tag || "tag-blue")}">
-                ${escapeHTML(item.subject || "Class")}
+            <span class="class-tag ${escapeHTML(
+                item.tag || "tag-blue"
+            )}">
+
+                ${escapeHTML(
+                    item.subject || "Class"
+                )}
+
             </span>
 
         </div>
@@ -3734,16 +4651,27 @@ function updateDashboardFromStorage() {
     const records = safeArray(data.attendance);
 
     const count = status =>
-        records.filter(item => item.status === status).length;
+
+        records.filter(item =>
+            item.status === status
+        ).length;
 
     const rate = records.length
-        ? Math.round(count("Present") / records.length * 100)
+
+        ? Math.round(
+            count("Present") / records.length * 100
+        )
+
         : 0;
 
-    const donut = document.querySelector(".donut strong");
+    const donut = document.querySelector(
+        ".donut strong"
+    );
 
     if (donut) {
+
         donut.textContent = rate + "%";
+
     }
 
     const legend = document.querySelector(
@@ -3753,16 +4681,22 @@ function updateDashboardFromStorage() {
     if (legend) {
 
         legend.innerHTML = [
+
             ["Present", "present"],
             ["Absent", "absent"],
             ["Late", "late"],
             ["Leave", "leave"]
+
         ].map(([label, cssClass]) => `
 
             <p>
+
                 <i class="dot ${cssClass}"></i>
+
                 ${label}
+
                 <b>${count(label)}</b>
+
             </p>
 
         `).join("");
@@ -3770,19 +4704,34 @@ function updateDashboardFromStorage() {
     }
 
     const metricValues = {
-        "[data-total-classes]": getTodaysSchedule().length,
-        "[data-total-attendance]": records.length,
-        "[data-total-materials]": data.materials.length,
-        "[data-total-leaves]": data.leave.length
+
+        "[data-total-classes]":
+            getTodaysSchedule().length,
+
+        "[data-total-attendance]":
+            records.length,
+
+        "[data-total-materials]":
+            data.materials.length,
+
+        "[data-total-leaves]":
+            data.leave.length
+
     };
 
-    Object.entries(metricValues).forEach(([selector, value]) => {
+    Object.entries(metricValues).forEach(
+        ([selector, value]) => {
 
-        document.querySelectorAll(selector).forEach(element => {
-            element.textContent = value;
-        });
+            document.querySelectorAll(selector).forEach(
+                element => {
 
-    });
+                    element.textContent = value;
+
+                }
+            );
+
+        }
+    );
 
 }
 
@@ -3802,10 +4751,12 @@ function renderPage() {
     if (!workspace) return;
 
     const dashboardElements = [
+
         ".hero",
         ".quick-cards",
         ".dashboard-grid",
         ".footer"
+
     ];
 
     dashboardElements.forEach(selector => {
@@ -3828,9 +4779,10 @@ function renderPage() {
 
         const href = link.getAttribute("href") || "";
 
-        const linkPage =
-            new URL(href, location.href)
-                .searchParams.get("page");
+        const linkPage = new URL(
+            href,
+            location.href
+        ).searchParams.get("page");
 
         link.classList.toggle(
             "active",
@@ -3848,281 +4800,104 @@ function renderPage() {
     }
 
     const teacher = getCurrentTeacher();
+
     const data = scopedData().data;
 
     let html = "";
+
+
+    /* =====================================================
+       IFRAME PAGES
+    ===================================================== */
 
     switch (page) {
 
         case "profile":
 
             html = renderPortalIframe(
+
                 TEACHER_CONFIG.profilePage,
+
                 "CLC Teacher Portfolio"
+
             );
 
             break;
+
 
         case "classes":
 
             html = renderPortalIframe(
+
                 TEACHER_CONFIG.classesPage,
-                "CLC Teacher Classes"
+
+                "CLC Teacher Courses"
+
             );
 
             break;
 
+
         case "schedule":
 
-            html = pageHeader(page) + `
-                <div class="page-card">
-                    <h3>Add Class to My Schedule</h3>
+            html = renderPortalIframe(
 
-                    <div class="form-row">
+                TEACHER_CONFIG.schedulePage,
 
-                        <div>
-                            <label>Day</label>
-                            <select id="scDay">
-                                <option value="">Select Day</option>
-                                ${[
-                                    "Monday",
-                                    "Tuesday",
-                                    "Wednesday",
-                                    "Thursday",
-                                    "Friday",
-                                    "Saturday",
-                                    "Sunday"
-                                ].map(day => `
-                                    <option value="${day}">${day}</option>
-                                `).join("")}
-                            </select>
-                        </div>
+                "CLC Teacher Schedule"
 
-                        <div>
-                            <label>Subject</label>
-                            <select id="scSubject">
-                                <option value="">Select Subject</option>
-                                ${teacher.subjects.map(subject => `
-                                    <option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>
-                                `).join("")}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label>Grade</label>
-                            <select id="scGrade">
-                                ${SCHEDULE_GRADES.map(grade => `
-                                    <option value="${escapeHTML(grade)}">${escapeHTML(grade)}</option>
-                                `).join("")}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label>Class Time</label>
-                            <input id="scTime" type="text"
-                                placeholder="06:00 – 07:00 PM">
-                        </div>
-
-                    </div>
-
-                    <button id="addScheduleButton" type="button">
-                        Add Schedule
-                    </button>
-                </div>
-
-                <div class="page-card" style="margin-top:15px">
-                    <h3>My Timetable</h3>
-                    <div id="scheduleList"></div>
-                </div>
-            `;
+            );
 
             break;
+
 
         case "attendance":
 
-            html = pageHeader(page) + `
-                <div class="page-card">
+            html = renderPortalIframe(
 
-                    <h3>Record Student Attendance</h3>
+                TEACHER_CONFIG.attendancePage,
 
-                    <div class="form-row">
+                "CLC Teacher Attendance"
 
-                        <div>
-                            <label>Class</label>
-                            <input id="atClass" placeholder="Enter class">
-                        </div>
-
-                        <div>
-                            <label>Date</label>
-                            <input id="atDate" type="date">
-                        </div>
-
-                        <div>
-                            <label>Student Name</label>
-                            <input id="atStudent" placeholder="Student name">
-                        </div>
-
-                        <div>
-                            <label>Status</label>
-                            <select id="atStatus">
-                                <option value="">Select status</option>
-                                <option>Present</option>
-                                <option>Absent</option>
-                                <option>Late</option>
-                                <option>Leave</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <button id="addAttendanceButton" type="button">
-                        Save Attendance
-                    </button>
-
-                </div>
-
-                <div class="metric-grid">
-                    <div class="metric">
-                        <b id="attTotal">0</b>
-                        <span>Total Records</span>
-                    </div>
-                    <div class="metric">
-                        <b id="attPresent">0</b>
-                        <span>Present</span>
-                    </div>
-                    <div class="metric">
-                        <b id="attAbsent">0</b>
-                        <span>Absent</span>
-                    </div>
-                    <div class="metric">
-                        <b id="attRate">0%</b>
-                        <span>Attendance Rate</span>
-                    </div>
-                </div>
-
-                <div class="page-card">
-                    <h3>Attendance History</h3>
-                    <div id="attendanceList"></div>
-                </div>
-            `;
+            );
 
             break;
+
 
         case "materials":
 
-            html = pageHeader(page) + `
-                <div class="page-card">
+            html = renderPortalIframe(
 
-                    <h3>Add Study Material Record</h3>
+                TEACHER_CONFIG.materialsPage,
 
-                    <p class="field-help">
-                        This section saves resource information and links
-                        in your current browser. It does not upload files
-                        to a server.
-                    </p>
+                "CLC Teacher Study Materials"
 
-                    <div class="form-row">
-
-                        <div>
-                            <label>Title</label>
-                            <input id="mtTitle" placeholder="Material title">
-                        </div>
-
-                        <div>
-                            <label>Grade</label>
-                            <select id="mtGrade">
-                                ${SCHEDULE_GRADES.map(grade => `
-                                    <option value="${escapeHTML(grade)}">${escapeHTML(grade)}</option>
-                                `).join("")}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label>Subject</label>
-                            <select id="mtSubject">
-                                ${teacher.subjects.map(subject => `
-                                    <option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>
-                                `).join("")}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label>Type</label>
-                            <select id="mtType">
-                                <option>PDF</option>
-                                <option>Document</option>
-                                <option>Video</option>
-                                <option>Notes</option>
-                                <option>Link</option>
-                                <option>Assignment</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <label>Resource URL</label>
-                    <input id="mtUrl" type="url"
-                        placeholder="https://example.com/resource">
-
-                    <button id="addMaterialButton" type="button">
-                        Save Material Record
-                    </button>
-
-                </div>
-
-                <div class="page-card">
-                    <h3>My Study Materials</h3>
-                    <div id="materialList"></div>
-                </div>
-            `;
+            );
 
             break;
+
 
         case "earnings":
 
-            html = pageHeader(page) + `
-                <div class="page-card">
+            html = renderPortalIframe(
 
-                    <h3>Add Payment Record</h3>
+                TEACHER_CONFIG.earningsPage,
 
-                    <div class="form-row">
+                "CLC Teacher Earnings"
 
-                        <div>
-                            <label>Description</label>
-                            <input id="erDesc"
-                                placeholder="Monthly salary">
-                        </div>
-
-                        <div>
-                            <label>Date</label>
-                            <input id="erDate" type="date">
-                        </div>
-
-                        <div>
-                            <label>Amount (PKR)</label>
-                            <input id="erAmount" type="number"
-                                min="0" placeholder="Amount">
-                        </div>
-
-                    </div>
-
-                    <button id="addEarningButton" type="button">
-                        Save Payment
-                    </button>
-
-                </div>
-
-                <div class="page-card">
-                    <h3>Payment History</h3>
-                    <div id="earningList"></div>
-                </div>
-            `;
+            );
 
             break;
+
+
+        /* =================================================
+           LEAVE REQUESTS
+        ================================================= */
 
         case "leave":
 
             html = pageHeader(page) + `
+
                 <div class="page-card">
 
                     <h3>Apply for Leave</h3>
@@ -4130,38 +4905,60 @@ function renderPage() {
                     <div class="form-row">
 
                         <div>
+
                             <label>From</label>
+
                             <input id="lvFrom" type="date">
+
                         </div>
 
                         <div>
+
                             <label>To</label>
+
                             <input id="lvTo" type="date">
+
                         </div>
 
                     </div>
 
                     <label>Reason</label>
+
                     <textarea id="lvReason"
-                        placeholder="Write your reason"></textarea>
+
+                        placeholder="Write your reason">
+
+                    </textarea>
 
                     <button id="submitLeaveButton" type="button">
+
                         Submit Request
+
                     </button>
 
                 </div>
 
                 <div class="page-card">
+
                     <h3>My Leave Requests</h3>
+
                     <div id="leaveList"></div>
+
                 </div>
+
             `;
 
             break;
 
+
+        /* =================================================
+           NOTIFICATIONS
+        ================================================= */
+
         case "notifications":
 
             html = pageHeader(page) + `
+
                 <div class="page-card">
 
                     <h3>Notifications</h3>
@@ -4170,24 +4967,39 @@ function renderPage() {
 
                     <div class="action-row">
 
-                        <button class="secondary" id="addReminderButton">
+                        <button
+                            class="secondary"
+                            id="addReminderButton">
+
                             Add Reminder
+
                         </button>
 
-                        <button class="secondary" id="markReadButton">
+                        <button
+                            class="secondary"
+                            id="markReadButton">
+
                             Mark All Read
+
                         </button>
 
                     </div>
 
                 </div>
+
             `;
 
             break;
 
+
+        /* =================================================
+           SETTINGS
+        ================================================= */
+
         case "settings":
 
             html = pageHeader(page) + `
+
                 <div class="page-grid">
 
                     <div class="page-card">
@@ -4197,23 +5009,41 @@ function renderPage() {
                         <label>Display Name</label>
 
                         <input id="stName"
-                            value="${escapeHTML(data.profile.displayName || teacher.name)}">
+
+                            value="${escapeHTML(
+                                data.profile.displayName ||
+                                teacher.name
+                            )}">
 
                         <label>Default Grade</label>
 
                         <select id="stGrade">
 
                             ${SCHEDULE_GRADES.map(grade => `
-                                <option value="${escapeHTML(grade)}"
-                                    ${data.profile.defaultGrade === grade ? "selected" : ""}>
+
+                                <option
+
+                                    value="${escapeHTML(grade)}"
+
+                                    ${data.profile.defaultGrade === grade
+                                        ? "selected"
+                                        : ""
+                                    }>
+
                                     ${escapeHTML(grade)}
+
                                 </option>
+
                             `).join("")}
 
                         </select>
 
-                        <button id="saveSettingsButton" type="button">
+                        <button
+                            id="saveSettingsButton"
+                            type="button">
+
                             Save Settings
+
                         </button>
 
                     </div>
@@ -4223,27 +5053,44 @@ function renderPage() {
                         <h3>Data Management</h3>
 
                         <p class="field-help">
+
                             Records are stored locally in this browser.
+
                         </p>
 
-                        <button class="secondary" id="exportDataButton">
+                        <button
+                            class="secondary"
+                            id="exportDataButton">
+
                             Export My Data
+
                         </button>
 
-                        <button class="danger" id="clearDataButton">
+                        <button
+                            class="danger"
+                            id="clearDataButton">
+
                             Clear My Portal Data
+
                         </button>
 
                     </div>
 
                 </div>
+
             `;
 
             break;
 
+
+        /* =================================================
+           SUPPORT
+        ================================================= */
+
         case "support":
 
             html = pageHeader(page) + `
+
                 <div class="page-grid">
 
                     <div class="page-card">
@@ -4251,15 +5098,24 @@ function renderPage() {
                         <h3>Contact Administration</h3>
 
                         <label>Subject</label>
-                        <input id="spSubject"
+
+                        <input
+                            id="spSubject"
                             placeholder="How can we help?">
 
                         <label>Message</label>
-                        <textarea id="spMessage"
-                            placeholder="Describe your issue"></textarea>
 
-                        <button id="supportButton" type="button">
+                        <textarea
+                            id="spMessage"
+                            placeholder="Describe your issue">
+                        </textarea>
+
+                        <button
+                            id="supportButton"
+                            type="button">
+
                             Prepare Email
+
                         </button>
 
                     </div>
@@ -4269,67 +5125,102 @@ function renderPage() {
                         <h3>Quick Help</h3>
 
                         <p>• Manage assigned subjects through My Courses.</p>
+
                         <p>• Record attendance through Attendance.</p>
+
                         <p>• Submit leave requests through Leave Requests.</p>
+
                         <p>• Access resources through Study Materials.</p>
 
                     </div>
 
                 </div>
+
             `;
 
             break;
 
+
+        /* =================================================
+           REPORTS
+        ================================================= */
+
         case "reports":
 
             html = pageHeader(page) + `
+
                 <div class="metric-grid">
 
                     <div class="metric">
+
                         <b>${data.attendance.length}</b>
+
                         <span>Attendance Records</span>
+
                     </div>
 
                     <div class="metric">
+
                         <b>${data.materials.length}</b>
+
                         <span>Material Records</span>
+
                     </div>
 
                     <div class="metric">
+
                         <b>${data.schedule.length}</b>
+
                         <span>Schedule Entries</span>
+
                     </div>
 
                     <div class="metric">
+
                         <b>${data.leave.length}</b>
+
                         <span>Leave Requests</span>
+
                     </div>
 
                 </div>
 
                 <div class="page-card">
+
                     <h3>Export My Report</h3>
 
-                    <button id="downloadReportButton" type="button">
+                    <button
+                        id="downloadReportButton"
+                        type="button">
+
                         Download Report
+
                     </button>
+
                 </div>
+
             `;
 
             break;
 
     }
 
+
     workspace.innerHTML = html;
 
     initializeWorkspaceButtons();
 
-    if (page === "schedule") renderSchedule();
-    if (page === "attendance") renderAttendance();
-    if (page === "materials") renderMaterials();
-    if (page === "earnings") renderEarnings();
-    if (page === "leave") renderLeave();
-    if (page === "notifications") renderNotifications();
+    if (page === "leave") {
+
+        renderLeave();
+
+    }
+
+    if (page === "notifications") {
+
+        renderNotifications();
+
+    }
 
 }
 
@@ -4342,40 +5233,47 @@ function initializeWorkspaceButtons() {
 
     const buttons = {
 
-        addScheduleButton: addSchedule,
-        addAttendanceButton: addAttendance,
-        addMaterialButton: addMaterial,
-        addEarningButton: addEarning,
         submitLeaveButton: addLeave,
 
         addReminderButton: () => addPortalNotice(
+
             "Reminder",
+
             "Please review your class schedule."
+
         ),
 
         markReadButton: markNoticesRead,
+
         saveSettingsButton: saveSettings,
+
         exportDataButton: exportTeacherData,
+
         downloadReportButton: exportTeacherData,
+
         clearDataButton: clearTeacherData,
+
         supportButton: sendSupport
 
     };
 
-    Object.entries(buttons).forEach(([id, callback]) => {
+    Object.entries(buttons).forEach(
+        ([id, callback]) => {
 
-        getElement(id)?.addEventListener(
-            "click",
-            callback
-        );
+            getElement(id)?.addEventListener(
+                "click",
+                callback
+            );
 
-    });
+        }
+    );
 
 }
 
 
 /* =========================================================
    22. SCHEDULE FUNCTIONS
+   PRESERVED FOR DASHBOARD / OTHER FEATURES
 ========================================================= */
 
 function addSchedule() {
@@ -4383,15 +5281,24 @@ function addSchedule() {
     const data = scopedData().data;
 
     const record = {
+
         day: val("scDay"),
         subject: val("scSubject"),
         grade: val("scGrade"),
         time: val("scTime")
+
     };
 
-    if (!record.day || !record.subject || !record.time) {
+    if (
+        !record.day ||
+        !record.subject ||
+        !record.time
+    ) {
 
-        showToast("Please complete all schedule details.");
+        showToast(
+            "Please complete all schedule details."
+        );
+
         return;
 
     }
@@ -4401,53 +5308,80 @@ function addSchedule() {
     saveScoped(data);
 
     renderSchedule();
+
     displayTodaysClasses();
+
     updateDashboardFromStorage();
 
     showToast("Schedule entry saved.");
 
 }
 
+
 function renderSchedule() {
 
     const data = scopedData().data;
+
     const element = getElement("scheduleList");
 
     if (!element) return;
 
-    const assigned = TEACHER_SCHEDULES[teacherKey()] || [];
+    const assigned =
+        TEACHER_SCHEDULES[teacherKey()] || [];
 
     const rows = [
+
         ...assigned.map(item => `
+
             <tr>
-                <td>${escapeHTML(item.days.join(", "))}</td>
+
+                <td>${escapeHTML(
+                    item.days.join(", ")
+                )}</td>
+
                 <td>${escapeHTML(item.time)}</td>
+
                 <td>${escapeHTML(item.subject)}</td>
+
                 <td>Assigned timetable</td>
+
             </tr>
+
         `),
 
         ...data.schedule.map(item => `
+
             <tr>
+
                 <td>${escapeHTML(item.day)}</td>
+
                 <td>${escapeHTML(item.time)}</td>
+
                 <td>${escapeHTML(item.subject)}</td>
+
                 <td>${escapeHTML(item.grade)}</td>
+
             </tr>
+
         `)
+
     ];
 
     element.innerHTML = tableOrEmpty(
+
         ["Day", "Time", "Subject", "Grade"],
+
         rows,
+
         "No schedule entries yet."
+
     );
 
 }
 
 
 /* =========================================================
-   23. ATTENDANCE
+   23. ATTENDANCE FUNCTIONS
 ========================================================= */
 
 function addAttendance() {
@@ -4455,20 +5389,27 @@ function addAttendance() {
     const data = scopedData().data;
 
     const record = {
+
         className: val("atClass"),
         date: val("atDate"),
         student: val("atStudent"),
         status: val("atStatus")
+
     };
 
     if (
+
         !record.className ||
         !record.date ||
         !record.student ||
         !record.status
+
     ) {
 
-        showToast("Please complete all attendance fields.");
+        showToast(
+            "Please complete all attendance fields."
+        );
+
         return;
 
     }
@@ -4478,71 +5419,107 @@ function addAttendance() {
     saveScoped(data);
 
     renderAttendance();
+
     updateDashboardFromStorage();
 
     showToast("Attendance saved.");
 
 }
 
+
 function renderAttendance() {
 
     const data = scopedData().data;
+
     const element = getElement("attendanceList");
 
     if (!element) return;
 
     const count = status =>
+
         data.attendance.filter(item =>
+
             item.status === status
+
         ).length;
 
     if (getElement("attTotal")) {
+
         getElement("attTotal").textContent =
             data.attendance.length;
+
     }
 
     if (getElement("attPresent")) {
+
         getElement("attPresent").textContent =
             count("Present");
+
     }
 
     if (getElement("attAbsent")) {
+
         getElement("attAbsent").textContent =
             count("Absent");
+
     }
 
     if (getElement("attRate")) {
 
         getElement("attRate").textContent =
+
             (data.attendance.length
+
                 ? Math.round(
+
                     count("Present") /
                     data.attendance.length * 100
+
                 )
-                : 0) + "%";
+
+                : 0
+
+            ) + "%";
 
     }
 
     element.innerHTML = tableOrEmpty(
+
         ["Date", "Class", "Student", "Status"],
 
         data.attendance.map(item => `
+
             <tr>
+
                 <td>${escapeHTML(item.date)}</td>
+
                 <td>${escapeHTML(item.className)}</td>
+
                 <td>${escapeHTML(item.student)}</td>
-                <td><span class="pill">${escapeHTML(item.status)}</span></td>
+
+                <td>
+
+                    <span class="pill">
+
+                        ${escapeHTML(item.status)}
+
+                    </span>
+
+                </td>
+
             </tr>
+
         `),
 
         "No attendance recorded yet."
+
     );
 
 }
 
 
 /* =========================================================
-   24. STUDY MATERIAL RECORDS
+   24. STUDY MATERIAL FUNCTIONS
 ========================================================= */
 
 function addMaterial() {
@@ -4554,15 +5531,27 @@ function addMaterial() {
     if (url) {
 
         try {
+
             const parsed = new URL(url);
 
-            if (!["http:", "https:"].includes(parsed.protocol)) {
+            if (
+                !["http:", "https:"].includes(
+                    parsed.protocol
+                )
+            ) {
+
                 throw new Error("Invalid protocol");
+
             }
 
         } catch {
-            showToast("Please enter a valid HTTP or HTTPS URL.");
+
+            showToast(
+                "Please enter a valid HTTP or HTTPS URL."
+            );
+
             return;
+
         }
 
     }
@@ -4570,10 +5559,15 @@ function addMaterial() {
     const material = {
 
         grade: val("mtGrade"),
+
         subject: val("mtSubject"),
+
         type: val("mtType"),
+
         title: val("mtTitle"),
+
         url,
+
         date: new Date().toISOString().slice(0, 10)
 
     };
@@ -4581,6 +5575,7 @@ function addMaterial() {
     if (!material.title) {
 
         showToast("Enter a material title.");
+
         return;
 
     }
@@ -4590,42 +5585,70 @@ function addMaterial() {
     saveScoped(data);
 
     renderMaterials();
+
     updateDashboardFromStorage();
 
     showToast("Material record saved.");
 
 }
 
+
 function renderMaterials() {
 
     const data = scopedData().data;
+
     const element = getElement("materialList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
+
         ["Title", "Grade", "Subject", "Type", "Resource"],
 
         data.materials.map(item => `
 
             <tr>
+
                 <td>${escapeHTML(item.title)}</td>
+
                 <td>${escapeHTML(item.grade)}</td>
+
                 <td>${escapeHTML(item.subject)}</td>
+
                 <td>${escapeHTML(item.type)}</td>
+
                 <td>
+
                     ${item.url
-                        ? `<a target="_blank"
-                             rel="noopener noreferrer"
-                             href="${escapeHTML(item.url)}">Open</a>`
+
+                        ? `
+
+                            <a
+
+                                target="_blank"
+
+                                rel="noopener noreferrer"
+
+                                href="${escapeHTML(item.url)}">
+
+                                Open
+
+                            </a>
+
+                        `
+
                         : "—"
+
                     }
+
                 </td>
+
             </tr>
 
         `),
 
         "No material records."
+
     );
 
 }
@@ -4640,19 +5663,27 @@ function addLeave() {
     const data = scopedData().data;
 
     const from = val("lvFrom");
+
     const to = val("lvTo");
+
     const reason = val("lvReason");
 
     if (!from || !to || !reason) {
 
-        showToast("Complete the leave form first.");
+        showToast(
+            "Complete the leave form first."
+        );
+
         return;
 
     }
 
     if (to < from) {
 
-        showToast("The end date cannot be before the start date.");
+        showToast(
+            "The end date cannot be before the start date."
+        );
+
         return;
 
     }
@@ -4662,7 +5693,9 @@ function addLeave() {
         from,
         to,
         reason,
+
         status: "Pending",
+
         createdAt: new Date().toISOString()
 
     });
@@ -4670,39 +5703,61 @@ function addLeave() {
     saveScoped(data);
 
     renderLeave();
+
     updateDashboardFromStorage();
 
-    showToast("Leave request saved as Pending.");
+    showToast(
+        "Leave request saved as Pending."
+    );
 
 }
+
 
 function renderLeave() {
 
     const data = scopedData().data;
+
     const element = getElement("leaveList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
+
         ["From", "To", "Reason", "Status"],
 
         data.leave.map(item => `
+
             <tr>
+
                 <td>${escapeHTML(item.from)}</td>
+
                 <td>${escapeHTML(item.to)}</td>
+
                 <td>${escapeHTML(item.reason)}</td>
-                <td><span class="pill">${escapeHTML(item.status)}</span></td>
+
+                <td>
+
+                    <span class="pill">
+
+                        ${escapeHTML(item.status)}
+
+                    </span>
+
+                </td>
+
             </tr>
+
         `),
 
         "No leave requests submitted."
+
     );
 
 }
 
 
 /* =========================================================
-   26. EARNINGS
+   26. EARNINGS FUNCTIONS
 ========================================================= */
 
 function addEarning() {
@@ -4712,13 +5767,18 @@ function addEarning() {
     const amount = Number(val("erAmount"));
 
     if (
+
         !val("erDesc") ||
         !val("erDate") ||
         !Number.isFinite(amount) ||
         amount <= 0
+
     ) {
 
-        showToast("Enter a valid date, description and amount.");
+        showToast(
+            "Enter a valid date, description and amount."
+        );
+
         return;
 
     }
@@ -4726,7 +5786,9 @@ function addEarning() {
     data.earnings.push({
 
         description: val("erDesc"),
+
         amount,
+
         date: val("erDate")
 
     });
@@ -4739,25 +5801,41 @@ function addEarning() {
 
 }
 
+
 function renderEarnings() {
 
     const data = scopedData().data;
+
     const element = getElement("earningList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
+
         ["Date", "Description", "Amount (PKR)"],
 
         data.earnings.map(item => `
+
             <tr>
+
                 <td>${escapeHTML(item.date)}</td>
+
                 <td>${escapeHTML(item.description)}</td>
-                <td>${Number(item.amount).toLocaleString("en-PK")}</td>
+
+                <td>
+
+                    ${Number(item.amount).toLocaleString(
+                        "en-PK"
+                    )}
+
+                </td>
+
             </tr>
+
         `),
 
         "No payment entries recorded."
+
     );
 
 }
@@ -4774,8 +5852,11 @@ function addPortalNotice(title, message) {
     data.notifications.unshift({
 
         title,
+
         message,
+
         date: new Date().toLocaleString("en-PK"),
+
         read: false
 
     });
@@ -4788,9 +5869,11 @@ function addPortalNotice(title, message) {
 
 }
 
+
 function renderNotifications() {
 
     const data = scopedData().data;
+
     const element = getElement("notificationList");
 
     if (!element) return;
@@ -4810,8 +5893,13 @@ function renderNotifications() {
                     <p>${escapeHTML(item.message)}</p>
 
                     <small>
-                        ${escapeHTML(item.date)} ·
+
+                        ${escapeHTML(item.date)}
+
+                        ·
+
                         ${item.read ? "Read" : "Unread"}
+
                     </small>
 
                 </div>
@@ -4820,23 +5908,36 @@ function renderNotifications() {
 
         `).join("")
 
-        : `<div class="empty">No saved notifications yet.</div>`;
+        : `
+
+            <div class="empty">
+
+                No saved notifications yet.
+
+            </div>
+
+        `;
 
 }
+
 
 function markNoticesRead() {
 
     const data = scopedData().data;
 
     data.notifications.forEach(item => {
+
         item.read = true;
+
     });
 
     saveScoped(data);
 
     renderNotifications();
 
-    showToast("Notifications marked as read.");
+    showToast(
+        "Notifications marked as read."
+    );
 
 }
 
@@ -4854,16 +5955,22 @@ function saveProfile() {
         ...data.profile,
 
         displayName: val("pfName"),
+
         phone: val("pfPhone"),
+
         qualification: val("pfQualification"),
+
         subjects: val("pfSubjects"),
+
         bio: val("pfBio")
 
     };
 
     saveScoped(data);
 
-    showToast("Profile saved in this browser.");
+    showToast(
+        "Profile saved in this browser."
+    );
 
 }
 
@@ -4879,6 +5986,7 @@ function saveSettings() {
     data.profile = data.profile || {};
 
     data.profile.displayName = val("stName");
+
     data.profile.defaultGrade = val("stGrade");
 
     saveScoped(data);
@@ -4909,8 +6017,11 @@ function exportTeacherData() {
     };
 
     const blob = new Blob(
+
         [JSON.stringify(exportObject, null, 2)],
+
         { type: "application/json" }
+
     );
 
     const url = URL.createObjectURL(blob);
@@ -4918,14 +6029,20 @@ function exportTeacherData() {
     const anchor = document.createElement("a");
 
     anchor.href = url;
+
     anchor.download = "clc-teacher-portal-data.json";
 
     document.body.appendChild(anchor);
 
     anchor.click();
+
     anchor.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
 
 }
 
@@ -4937,9 +6054,13 @@ function exportTeacherData() {
 function clearTeacherData() {
 
     if (!confirm(
+
         "Clear all portal records saved for this teacher?"
+
     )) {
+
         return;
+
     }
 
     const all = readPortalData();
@@ -4949,9 +6070,12 @@ function clearTeacherData() {
     writePortalData(all);
 
     renderPage();
+
     updateDashboardFromStorage();
 
-    showToast("Your portal records were cleared.");
+    showToast(
+        "Your portal records were cleared."
+    );
 
 }
 
@@ -4963,7 +6087,10 @@ function clearTeacherData() {
 function sendSupport() {
 
     const subject = encodeURIComponent(
-        val("spSubject") || "Teacher Portal Support"
+
+        val("spSubject") ||
+        "Teacher Portal Support"
+
     );
 
     const body = encodeURIComponent(
@@ -4971,14 +6098,19 @@ function sendSupport() {
         val("spMessage") +
 
         "\n\nTeacher: " +
+
         (getCurrentTeacher()?.email || "")
 
     );
 
     window.location.href =
+
         "mailto:" +
+
         TEACHER_CONFIG.supportEmail +
+
         "?subject=" + subject +
+
         "&body=" + body;
 
 }
@@ -4991,7 +6123,9 @@ function sendSupport() {
 window.addEventListener("popstate", () => {
 
     if (protectTeacherPortal()) {
+
         renderPage();
+
     }
 
 });
@@ -5007,18 +6141,27 @@ window.addEventListener("pageshow", () => {
 
 });
 
-document.addEventListener("visibilitychange", () => {
 
-    if (!document.hidden) {
-        protectTeacherPortal();
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden) {
+
+            protectTeacherPortal();
+
+        }
+
     }
+);
 
-});
 
 document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
+
         closeSidebar();
+
     }
 
 });
@@ -5035,59 +6178,103 @@ function initializeTeacherPortal() {
     displayTeacherInformation();
 
     updateDate();
+
     updateClock();
+
     updateScheduleDate();
 
     initializeNavigation();
+
     initializeQuickCards();
+
     filterTeacherSections();
 
-    // Mobile sidebar.
+
+    /* MOBILE SIDEBAR */
+
     getElement("menuToggle")?.addEventListener(
+
         "click",
+
         toggleSidebar
+
     );
+
 
     getElement("sidebarOverlay")?.addEventListener(
+
         "click",
+
         closeSidebar
+
     );
 
-    // Logout.
+
+    /* LOGOUT */
+
     getElement("logoutButton")?.addEventListener(
+
         "click",
+
         event => {
+
             event.preventDefault();
+
             logoutTeacher();
+
         }
+
     );
 
-    // Notifications.
+
+    /* NOTIFICATIONS */
+
     getElement("notificationButton")?.addEventListener(
+
         "click",
+
         () => goPage("notifications")
+
     );
 
-    // Profile.
+
+    /* PROFILE */
+
     getElement("profileMenu")?.addEventListener(
+
         "click",
+
         () => goPage("profile")
+
     );
 
-    // Attendance shortcut.
+
+    /* ATTENDANCE SHORTCUT */
+
     getElement("monthSelect")?.addEventListener(
+
         "click",
+
         () => goPage("attendance")
+
     );
+
+
+    /* DASHBOARD */
 
     updateDashboardFromStorage();
 
     renderPage();
 
-    // Clock refresh.
+
+    /* CLOCK REFRESH */
+
     setInterval(updateClock, 60000);
 
-    console.log("CLC Teacher Portal Ready.");
+
+    console.log(
+        "CLC Teacher Portal Ready."
+    );
 
     console.log(
         "Logged-in Teacher:",
@@ -5099,15 +6286,31 @@ function initializeTeacherPortal() {
         getCurrentTeacher()?.email
     );
 
-    console.log("Authentication: Homepage localStorage");
+    console.log(
+        "Authentication: Homepage localStorage"
+    );
 
-    console.log("Server Connection: DISABLED");
+    console.log(
+        "Storage: LocalStorage"
+    );
+
+    console.log(
+        "Server Connection: DISABLED"
+    );
+
+    console.log(
+        "Iframe Pages: Profile, Courses, Schedule, Attendance, Study Materials, Earnings"
+    );
 
 }
 
+
 document.addEventListener(
+
     "DOMContentLoaded",
+
     initializeTeacherPortal
+
 );
 
 
@@ -5116,18 +6319,34 @@ document.addEventListener(
 ========================================================= */
 
 window.goPage = goPage;
+
 window.openSidebar = openSidebar;
+
 window.closeSidebar = closeSidebar;
+
 window.toggleSidebar = toggleSidebar;
+
 window.logoutTeacher = logoutTeacher;
+
 window.addSchedule = addSchedule;
+
 window.addAttendance = addAttendance;
+
 window.addMaterial = addMaterial;
+
 window.addLeave = addLeave;
+
 window.addEarning = addEarning;
+
 window.saveProfile = saveProfile;
+
 window.saveSettings = saveSettings;
+
 window.exportTeacherData = exportTeacherData;
+
+window.renderPortalIframe = renderPortalIframe;
+
+window.renderPage = renderPage;
 
 
 
