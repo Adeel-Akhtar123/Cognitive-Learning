@@ -1,0 +1,1429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b52">
+<title>Teacher Weekly Schedule | Cognitive Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --navy: #071b45;
+    --blue: #14518c;
+    --cyan: #22c1d6;
+    --text: #172b4d;
+    --border: #e5ebf3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body {
+    padding: 5px;
+    font-family: 'Inter', Arial, sans-serif;
+    background: #edf3fa;
+    color: var(--text);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.schedule-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 9px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    background: #ffffff;
+    border: 1px solid #e4eaf2;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(7, 27, 69, 0.06);
+
+    overflow: hidden;
+}
+
+/* =========================================
+   INFORMATION BAR
+========================================= */
+
+.info-bar {
+    flex: 0 0 55px;
+    min-height: 55px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 7px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+
+    background: linear-gradient(110deg, #071b45, #14518c);
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+.info-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.info-subtitle {
+    margin-top: 3px;
+    color: #c5d8ee;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    color: #ffffff;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+
+    font-size: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.live-indicator span {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #42e69b;
+    box-shadow: 0 0 7px #42e69b;
+}
+
+/* =========================================
+   TABLE AREA
+========================================= */
+
+.table-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+#scheduleTable {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    max-width: 100%;
+
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* =========================================
+   COLUMN WIDTHS
+========================================= */
+
+#scheduleTable th,
+#scheduleTable td {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#scheduleTable .day-column {
+    width: 11%;
+}
+
+#scheduleTable .misc-column {
+    width: 13%;
+}
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+#scheduleTable thead {
+    height: 11%;
+}
+
+#scheduleTable thead th {
+    height: auto;
+    padding: 5px 2px;
+
+    background: linear-gradient(135deg, #102c60, #174b86);
+    color: #ffffff;
+
+    font-size: clamp(6px, 0.75vw, 9px);
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    text-align: center;
+
+    border-right: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 2px solid var(--cyan);
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TABLE ROWS
+========================================= */
+
+#scheduleTable tbody tr {
+    height: auto;
+}
+
+#scheduleTable tbody tr:nth-child(even) {
+    background: #f8fafd;
+}
+
+#scheduleTable tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+#scheduleTable tbody tr:hover {
+    background: #f1f7ff;
+}
+
+/* =========================================
+   TABLE CELLS
+========================================= */
+
+#scheduleTable tbody td {
+    height: auto;
+    padding: 4px 2px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    font-size: clamp(7px, 0.8vw, 10px);
+    font-weight: 700;
+    line-height: 1.25;
+
+    color: var(--text);
+
+    border: 1px solid #e9eef5;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+
+    transition: background 0.2s ease;
+}
+
+/* DAY COLUMN */
+
+#scheduleTable tbody td.day {
+    background: #edf4fc;
+    color: #123b70;
+
+    font-size: clamp(7px, 0.8vw, 10px);
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EDITABLE CELLS
+========================================= */
+
+#scheduleTable [contenteditable="true"] {
+    outline: none;
+    cursor: text;
+}
+
+#scheduleTable tbody td[contenteditable="true"]:focus {
+    background: #ffffff !important;
+    box-shadow: inset 0 0 0 2px var(--cyan);
+    border-radius: 3px;
+}
+
+#scheduleTable thead th[contenteditable="true"]:focus {
+    background: #1b5a91;
+    box-shadow: inset 0 0 0 2px #52e5f3;
+}
+
+#scheduleTable td:empty::after {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 2px;
+    border-radius: 5px;
+    background: #e6edf5;
+}
+
+/* =========================================
+   SUBJECT COLORS
+========================================= */
+
+#scheduleTable td.subject-physics {
+    background: #e8f2ff;
+    color: #1762b1;
+    border-left: 2px solid #3d91e8;
+}
+
+#scheduleTable td.subject-maths {
+    background: #e5f8ef;
+    color: #168451;
+    border-left: 2px solid #35b77a;
+}
+
+#scheduleTable td.subject-online {
+    background: #fff2e5;
+    color: #d97706;
+    border-left: 2px solid #f5a33b;
+}
+
+#scheduleTable td.subject-other {
+    background: #f1ebff;
+    color: #7550bd;
+    border-left: 2px solid #9874e6;
+}
+
+/* =========================================
+   LEGEND
+========================================= */
+
+.legend-section {
+    flex: 0 0 34px;
+    min-height: 34px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 4px 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+.legend-title {
+    color: #526782;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.legend-items {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #52627a;
+    font-size: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.legend-color {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+.physics-color { background: #3d91e8; }
+.maths-color { background: #35b77a; }
+.online-color { background: #f5a33b; }
+.other-color { background: #9874e6; }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.schedule-footer {
+    flex: 0 0 19px;
+    min-height: 19px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 2px 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+    color: var(--navy);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+}
+
+.footer-brand span {
+    color: #159dbd;
+}
+
+.footer-message {
+    color: #8290a4;
+    font-size: 8px;
+    text-align: right;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.controls {
+    flex: 0 0 30px;
+    min-height: 30px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.controls button {
+    min-width: 95px;
+    height: 28px;
+
+    padding: 5px 10px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.controls button:hover {
+    transform: translateY(-1px);
+}
+
+.save-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #087bba, #16b5c9);
+    box-shadow: 0 3px 8px rgba(22,181,201,0.18);
+}
+
+.print-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #153b70, #245b9b);
+}
+
+.reset-btn {
+    color: #d34a4a;
+    background: #fff0f0;
+    border: 1px solid #ffdada !important;
+}
+
+/* =========================================
+   SAVE STATUS
+========================================= */
+
+.save-status {
+    flex: 0 0 13px;
+    min-height: 13px;
+
+    margin: 0;
+
+    color: #19956a;
+    font-size: 8px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 4px;
+    }
+
+    .schedule-container {
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .info-bar {
+        flex-basis: 49px;
+        min-height: 49px;
+        padding: 6px 9px;
+    }
+
+    .info-title {
+        font-size: 14px;
+    }
+
+    #scheduleTable thead th {
+        padding: 4px 1px;
+        font-size: 7px;
+    }
+
+    #scheduleTable tbody td {
+        padding: 3px 1px;
+        font-size: 8px;
+        line-height: 1.2;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 8px;
+    }
+
+    .legend-section {
+        flex-basis: 32px;
+        min-height: 32px;
+    }
+
+    .legend-items {
+        gap: 6px;
+    }
+
+    .legend-item {
+        font-size: 7px;
+    }
+
+    .controls button {
+        min-width: 85px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        padding: 3px;
+    }
+
+    .schedule-container {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 5px;
+        gap: 5px;
+        border-radius: 8px;
+    }
+
+    .info-bar {
+        flex-basis: 44px;
+        min-height: 44px;
+        padding: 5px 7px;
+        gap: 4px;
+    }
+
+    .info-title {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .info-subtitle {
+        font-size: 7px;
+    }
+
+    .live-indicator {
+        padding: 4px 6px;
+        font-size: 6px;
+        gap: 3px;
+    }
+
+    .live-indicator span {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* TABLE: FULL WIDTH, NO SCROLL */
+
+    .table-wrapper {
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #scheduleTable {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: 100%;
+        table-layout: fixed;
+    }
+
+    #scheduleTable .day-column {
+        width: 11%;
+    }
+
+    #scheduleTable .misc-column {
+        width: 13%;
+    }
+
+    #scheduleTable thead th {
+        padding: 3px 1px;
+        font-size: 6px;
+        letter-spacing: 0;
+        line-height: 1.15;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #scheduleTable tbody td {
+        padding: 2px 1px;
+        font-size: 7px;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    /* LEGEND */
+
+    .legend-section {
+        flex: 0 0 34px;
+        min-height: 34px;
+        padding: 3px 4px;
+        justify-content: center;
+    }
+
+    .legend-title {
+        display: none;
+    }
+
+    .legend-items {
+        width: 100%;
+        justify-content: center;
+        gap: 5px 9px;
+    }
+
+    .legend-item {
+        font-size: 7px;
+        gap: 3px;
+    }
+
+    .legend-color {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* FOOTER */
+
+    .schedule-footer {
+        flex-basis: 17px;
+        min-height: 17px;
+        padding: 1px 2px;
+    }
+
+    .footer-brand,
+    .footer-message {
+        font-size: 6px;
+    }
+
+    /* BUTTONS */
+
+    .controls {
+        flex: 0 0 27px;
+        min-height: 27px;
+        gap: 4px;
+    }
+
+    .controls button {
+        min-width: 0;
+        flex: 1 1 0;
+        height: 25px;
+        padding: 4px 2px;
+        font-size: 7px;
+    }
+
+    .save-status {
+        flex-basis: 11px;
+        min-height: 11px;
+        font-size: 7px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .schedule-container {
+        padding: 3px;
+        gap: 4px;
+    }
+
+    .info-title {
+        font-size: 10px;
+    }
+
+    .info-subtitle {
+        font-size: 6px;
+    }
+
+    .live-indicator {
+        font-size: 5px;
+        padding: 3px 4px;
+    }
+
+    #scheduleTable thead th {
+        font-size: 5px;
+        padding: 2px 0;
+    }
+
+    #scheduleTable tbody td {
+        font-size: 6px;
+        padding: 2px 0;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 6px;
+    }
+
+    .legend-items {
+        gap: 4px 6px;
+    }
+
+    .legend-item {
+        font-size: 6px;
+    }
+
+    .controls button {
+        font-size: 6px;
+    }
+}
+
+/* =========================================
+   SHORT SCREEN RESPONSIVE
+========================================= */
+
+@media (max-height: 500px) {
+
+    .schedule-container {
+        padding: 4px;
+        gap: 3px;
+    }
+
+    .info-bar {
+        flex-basis: 37px;
+        min-height: 37px;
+        padding: 3px 8px;
+    }
+
+    .legend-section {
+        flex-basis: 26px;
+        min-height: 26px;
+    }
+
+    .controls {
+        flex-basis: 24px;
+        min-height: 24px;
+    }
+
+    .controls button {
+        height: 22px;
+    }
+
+    .schedule-footer {
+        flex-basis: 14px;
+        min-height: 14px;
+    }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 6mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .schedule-container {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        overflow: visible;
+        box-shadow: none;
+        border: none;
+    }
+
+    .table-wrapper {
+        flex: none;
+        height: auto;
+        overflow: visible;
+    }
+
+    #scheduleTable {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    #scheduleTable tbody tr {
+        height: 65px;
+    }
+
+    .controls,
+    .save-status {
+        display: none !important;
+    }
+
+    .info-bar,
+    #scheduleTable thead th,
+    #scheduleTable td.subject-physics,
+    #scheduleTable td.subject-maths,
+    #scheduleTable td.subject-online,
+    #scheduleTable td.subject-other {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* =========================================
+   COMPACT TABLE + PERFECT TEXT ALIGNMENT
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    flex: 1 1 0;
+}
+
+#scheduleTable {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* ALL TABLE HEADINGS */
+
+#scheduleTable thead th {
+    padding: 3px 1px !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    font-weight: 800;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* ALL TABLE CONTENT */
+
+#scheduleTable tbody td {
+    padding: 2px 2px !important;
+
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    font-weight: 600;
+
+    text-align: center !important;
+    vertical-align: middle !important;
+
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+
+    height: auto;
+}
+
+/* DAY COLUMN */
+
+#scheduleTable tbody td.day {
+    padding: 2px 1px !important;
+    font-size: 8px !important;
+    font-weight: 800;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* SUBJECT CELLS */
+
+#scheduleTable td.subject-physics,
+#scheduleTable td.subject-maths,
+#scheduleTable td.subject-online,
+#scheduleTable td.subject-other {
+    padding: 2px 1px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* EDITABLE TEXT ALIGNMENT */
+
+#scheduleTable [contenteditable="true"] {
+    text-align: center !important;
+    vertical-align: middle !important;
+    outline: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    #scheduleTable thead th {
+        padding: 2px 1px !important;
+        font-size: 7px !important;
+    }
+
+    #scheduleTable tbody td {
+        padding: 2px 1px !important;
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 7px !important;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .table-wrapper {
+        overflow: hidden !important;
+    }
+
+    #scheduleTable {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    #scheduleTable thead th {
+        padding: 2px 0 !important;
+        font-size: 6px !important;
+        line-height: 1.05 !important;
+        letter-spacing: 0 !important;
+    }
+
+    #scheduleTable tbody td {
+        padding: 1px !important;
+        font-size: 6px !important;
+        line-height: 1.1 !important;
+        font-weight: 600;
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 6px !important;
+        font-weight: 800;
+    }
+
+    #scheduleTable td.subject-physics,
+    #scheduleTable td.subject-maths,
+    #scheduleTable td.subject-online,
+    #scheduleTable td.subject-other {
+        border-left-width: 2px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    #scheduleTable thead th {
+        font-size: 5px !important;
+        padding: 1px 0 !important;
+    }
+
+    #scheduleTable tbody td {
+        font-size: 5px !important;
+        padding: 1px 0 !important;
+        line-height: 1.05 !important;
+    }
+
+    #scheduleTable tbody td.day {
+        font-size: 5px !important;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="schedule-container">
+
+    <!-- HEADER REMOVED COMPLETELY -->
+
+    <!-- INFORMATION BAR -->
+
+    <div class="info-bar">
+
+        <div>
+            <div class="info-title">Weekly Class Timetable</div>
+
+            <div class="info-subtitle">
+                Manage your teaching hours and class sessions
+            </div>
+        </div>
+
+        <div class="live-indicator">
+            <span></span>
+            SCHEDULE ACTIVE
+        </div>
+
+    </div>
+
+    <!-- WEEKLY TABLE -->
+
+    <div class="table-wrapper">
+
+        <table id="scheduleTable">
+
+            <colgroup>
+                <col class="day-column">
+                <col class="misc-column">
+                <col>
+                <col>
+                <col>
+                <col>
+                <col>
+            </colgroup>
+
+            <thead>
+
+                <tr>
+                    <th contenteditable="true">DAY</th>
+                    <th contenteditable="true">MISC TIME</th>
+                    <th contenteditable="true">3:00 – 4:00</th>
+                    <th contenteditable="true">4:00 – 5:00</th>
+                    <th contenteditable="true">5:00 – 6:00</th>
+                    <th contenteditable="true">6:00 – 7:00</th>
+                    <th contenteditable="true">7:00 – 8:00</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td class="day" contenteditable="true">Monday</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true">'A2' Physics</td>
+                    <td contenteditable="true">'AS' Physics</td>
+                    <td contenteditable="true">'AS' Maths</td>
+                    <td contenteditable="true">'A2' Maths</td>
+                </tr>
+
+                <tr>
+                    <td class="day" contenteditable="true">Tuesday</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true">'A2' Physics</td>
+                    <td contenteditable="true">'AS' Physics</td>
+                    <td contenteditable="true">Online</td>
+                    <td contenteditable="true">Online</td>
+                </tr>
+
+                <tr>
+                    <td class="day" contenteditable="true">Wednesday</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true">Add Maths</td>
+                    <td contenteditable="true">'O' Maths</td>
+                    <td contenteditable="true">'AS' Maths</td>
+                    <td contenteditable="true">'A2' Maths</td>
+                </tr>
+
+                <tr>
+                    <td class="day" contenteditable="true">Thursday</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true">'A2' Physics</td>
+                    <td contenteditable="true">'AS' Physics</td>
+                    <td contenteditable="true">Online</td>
+                    <td contenteditable="true">Online</td>
+                </tr>
+
+                <tr>
+                    <td class="day" contenteditable="true">Friday</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true">'AS' Maths</td>
+                    <td contenteditable="true">'O' Maths</td>
+                    <td contenteditable="true">Add Maths</td>
+                    <td contenteditable="true">'A2' Maths</td>
+                    <td contenteditable="true">Online</td>
+                </tr>
+
+                <tr>
+                    <td class="day" contenteditable="true">Saturday</td>
+                    <td contenteditable="true">2:00 - 3:00 Add Maths</td>
+                    <td contenteditable="true">'O' Maths</td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SUBJECT LEGEND -->
+
+    <div class="legend-section">
+
+        <div class="legend-title">SUBJECT INDICATORS</div>
+
+        <div class="legend-items">
+
+            <div class="legend-item">
+                <span class="legend-color physics-color"></span>
+                Physics
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color maths-color"></span>
+                Mathematics
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color online-color"></span>
+                Online Classes
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color other-color"></span>
+                Other Subjects
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="schedule-footer">
+
+        <div class="footer-brand">
+            COGNITIVE <span>LEARNING</span>
+        </div>
+
+        <div class="footer-message">
+            Excellence in Education • Building Brighter Futures
+        </div>
+
+    </div>
+
+    <!-- CONTROLS -->
+
+    <div class="controls">
+
+        <button class="save-btn" onclick="saveSchedule()">
+            ✓ Save Schedule
+        </button>
+
+        <button class="print-btn" onclick="window.print()">
+            Print Schedule
+        </button>
+
+        <button class="reset-btn" onclick="resetSchedule()">
+            Reset Schedule
+        </button>
+
+    </div>
+
+    <div class="save-status" id="saveStatus">
+        ✓ All changes saved
+    </div>
+
+</div>
+
+<script>
+
+/* STORAGE KEY */
+
+const STORAGE_KEY = "CLC_FULL_EDITABLE_SCHEDULE";
+
+/* ONLY TABLE CELLS ARE EDITABLE */
+
+function getEditableElements() {
+
+    return document.querySelectorAll(
+        "#scheduleTable [contenteditable='true']"
+    );
+
+}
+
+/* SUBJECT COLOR AUTOMATION */
+
+function applySubjectColors() {
+
+    const cells = document.querySelectorAll(
+        "#scheduleTable tbody td:not(.day)"
+    );
+
+    cells.forEach(cell => {
+
+        cell.classList.remove(
+            "subject-physics",
+            "subject-maths",
+            "subject-online",
+            "subject-other"
+        );
+
+        const text = cell.innerText.toLowerCase();
+
+        if (!text.trim()) return;
+
+        if (text.includes("physics")) {
+
+            cell.classList.add("subject-physics");
+
+        }
+        else if (
+            text.includes("math") ||
+            text.includes("maths")
+        ) {
+
+            cell.classList.add("subject-maths");
+
+        }
+        else if (text.includes("online")) {
+
+            cell.classList.add("subject-online");
+
+        }
+        else {
+
+            cell.classList.add("subject-other");
+
+        }
+
+    });
+
+}
+
+/* SAVE SCHEDULE */
+
+function saveSchedule() {
+
+    const elements = getEditableElements();
+
+    const savedData = Array.from(elements).map(element => {
+        return element.innerHTML;
+    });
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(savedData)
+    );
+
+    document.getElementById("saveStatus").textContent =
+        "✓ All changes saved successfully!";
+
+    applySubjectColors();
+
+}
+
+/* LOAD SCHEDULE */
+
+function loadSchedule() {
+
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (savedData) {
+
+        try {
+
+            const data = JSON.parse(savedData);
+            const elements = getEditableElements();
+
+            if (
+                Array.isArray(data) &&
+                data.length === elements.length
+            ) {
+
+                elements.forEach((element, index) => {
+
+                    element.innerHTML = data[index];
+
+                });
+
+            }
+
+        } catch(error) {
+
+            console.error("Schedule loading error:", error);
+
+        }
+
+    }
+
+    applySubjectColors();
+
+}
+
+/* AUTOMATIC SAVING */
+
+document.addEventListener("input", function(event) {
+
+    if (
+        event.target.closest(
+            "#scheduleTable [contenteditable='true']"
+        )
+    ) {
+
+        document.getElementById("saveStatus").textContent =
+            "Saving changes...";
+
+        saveSchedule();
+
+    }
+
+});
+
+/* RESET */
+
+function resetSchedule() {
+
+    const confirmation = confirm(
+        "Are you sure you want to reset your entire schedule?"
+    );
+
+    if (confirmation) {
+
+        localStorage.removeItem(STORAGE_KEY);
+
+        location.reload();
+
+    }
+
+}
+
+/* INITIALIZE */
+
+loadSchedule();
+
+</script>
+
+</body>
+</html>

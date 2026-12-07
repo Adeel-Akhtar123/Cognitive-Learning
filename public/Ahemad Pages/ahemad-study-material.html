@@ -1,0 +1,2667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b52">
+<title>CLC | Teacher Study Material</title>
+
+<style>
+:root{
+    --navy:#071b52;
+    --blue:#3977f6;
+    --cyan:#32c5d6;
+    --bg:#f0f2f8;
+    --white:#fff;
+    --text:#263451;
+    --muted:#8993a8;
+    --border:#e8ebf3;
+    --purple:#b58bf7;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font:10px Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{cursor:pointer;}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:1px;
+}
+
+.app,.main{
+    width:100%;
+    min-height:100vh;
+}
+
+.content{
+    width:100%;
+    min-height:100vh;
+    padding:7px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:minmax(280px,1fr) minmax(260px,1fr);
+    gap:7px;
+}
+
+.view{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    padding:8px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    box-shadow:0 1px 5px #14285a08;
+    overflow:hidden;
+}
+
+#dashboard{grid-column:span 2;grid-row:1;}
+#videos{grid-column:3;grid-row:1;}
+#courses{grid-column:1;grid-row:2;}
+#upload{grid-column:2;grid-row:2;}
+#resources{grid-column:3;grid-row:2;}
+
+.page-heading,.view-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:5px;
+    margin-bottom:6px;
+    flex-shrink:0;
+}
+
+.page-heading h1{
+    font-size:15px;
+    color:var(--navy);
+}
+
+.page-heading p,.view-heading p{
+    font-size:8px;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.view-heading h2{
+    font-size:12px;
+    color:var(--navy);
+}
+
+.date-label{
+    background:#f5f7fc;
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:4px 6px;
+    font-size:8px;
+    color:#68758d;
+    white-space:nowrap;
+}
+
+.btn{
+    border:0;
+    border-radius:4px;
+    padding:5px 8px;
+    font-size:8px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn-blue{background:var(--blue);color:white;}
+.btn-blue:hover{background:#245ed4;}
+.btn-light{background:#edf3ff;color:#2865ce;}
+.btn-dark{background:var(--navy);color:white;}
+.btn:disabled{opacity:.55;cursor:not-allowed;}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:6px;
+    min-width:0;
+    min-height:0;
+    box-shadow:0 1px 4px #14285a08;
+}
+
+.panel-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:5px;
+    gap:5px;
+    flex-shrink:0;
+}
+
+.panel-title h3{
+    font-size:9px;
+    color:var(--navy);
+}
+
+.panel-title small{
+    color:var(--muted);
+    font-size:7px;
+}
+
+.grade-control{
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.grade-control label{
+    font-size:8px;
+    font-weight:bold;
+    color:#526079;
+    white-space:nowrap;
+}
+
+.grade-select{
+    border:1px solid #dce3ef;
+    border-radius:4px;
+    padding:4px 6px;
+    background:#f7f9fd;
+    color:var(--navy);
+    font-size:8px;
+    font-weight:bold;
+    max-width:110px;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    flex:0 0 38%;
+    min-height:120px;
+    gap:5px;
+}
+
+.chart-panel{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.chart-legend{
+    display:flex;
+    gap:7px;
+    font-size:7px;
+    color:var(--muted);
+    flex-wrap:wrap;
+}
+
+.legend-dot{
+    display:inline-block;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    margin-right:3px;
+    background:#3977f6;
+}
+
+.legend-dot.purple{background:var(--purple);}
+
+.chart-area{
+    flex:1;
+    min-height:0;
+    width:100%;
+    overflow:hidden;
+}
+
+.chart-area canvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.lower-grid{
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(105px,1fr);
+    gap:5px;
+    flex:1;
+    min-height:0;
+    margin-top:5px;
+}
+
+.table-panel,.completion-panel{
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.table-wrap{
+    overflow:auto;
+    min-height:0;
+    flex:1;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:0;
+}
+
+th{
+    background:#f5f7fc;
+    color:#77839b;
+    font-size:7px;
+    text-align:left;
+    padding:4px 3px;
+    white-space:nowrap;
+}
+
+td{
+    padding:5px 3px;
+    font-size:8px;
+    border-bottom:1px solid #edf0f6;
+    color:#4e5b72;
+}
+
+td strong{
+    color:var(--navy);
+    font-size:8px;
+}
+
+.status{
+    display:inline-block;
+    padding:3px 4px;
+    border-radius:3px;
+    background:#e6f8ee;
+    color:#238955;
+    font-size:6px;
+}
+
+.action-btn{
+    border:0;
+    background:#eef3ff;
+    color:#3268d7;
+    padding:3px 4px;
+    border-radius:3px;
+    margin-right:1px;
+    font-size:7px;
+}
+
+.completion-list{
+    display:grid;
+    gap:5px;
+    overflow:auto;
+}
+
+.completion-item{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.circle{
+    width:27px;
+    height:27px;
+    flex:0 0 27px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    position:relative;
+    background:conic-gradient(#3977f6 var(--progress),#e8edf5 0);
+}
+
+.circle:before{
+    content:"";
+    position:absolute;
+    width:21px;
+    height:21px;
+    background:white;
+    border-radius:50%;
+}
+
+.circle span{
+    z-index:1;
+    font-size:7px;
+    font-weight:bold;
+    color:var(--navy);
+}
+
+.completion-info{flex:1;min-width:0;}
+
+.completion-info strong{
+    font-size:7px;
+    color:var(--navy);
+    display:block;
+}
+
+.completion-info small{
+    font-size:6px;
+    color:var(--muted);
+    display:block;
+    margin-top:2px;
+}
+
+.view-body{
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+}
+
+.video-grid{
+    height:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(85px,1fr);
+    gap:4px;
+    overflow:auto;
+}
+
+.video-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:5px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+}
+
+.video-thumbnail{
+    flex:1;
+    min-height:40px;
+    background:linear-gradient(135deg,#09265e,#228fb5);
+    display:grid;
+    place-items:center;
+    color:white;
+}
+
+.video-card:nth-child(2n) .video-thumbnail{
+    background:linear-gradient(135deg,#39245e,#8b69bd);
+}
+
+.play-btn{
+    border:0;
+    background:white;
+    color:#245c9b;
+    width:23px;
+    height:23px;
+    border-radius:50%;
+    font-size:10px;
+}
+
+.video-body{padding:4px;flex-shrink:0;}
+
+.video-body h3{
+    font-size:7px;
+    color:var(--navy);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.video-body p{
+    font-size:6px;
+    color:var(--muted);
+    margin:2px 0;
+}
+
+.video-body .btn{padding:3px 5px;font-size:6px;}
+
+.course-cards{
+    height:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+    align-content:start;
+    overflow:auto;
+}
+
+.course-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:6px;
+    min-width:0;
+    overflow:hidden;
+    transition:.2s;
+}
+
+.course-card:hover{box-shadow:0 2px 7px #071b5214;}
+
+.course-icon{font-size:15px;margin-bottom:4px;}
+
+.course-card h3{
+    font-size:8px;
+    color:var(--navy);
+    margin-bottom:3px;
+}
+
+.course-card p{
+    font-size:7px;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.progress-track{
+    height:4px;
+    background:#edf0f6;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-track span{
+    height:100%;
+    display:block;
+    background:var(--blue);
+    border-radius:10px;
+}
+
+.course-meta{
+    display:flex;
+    justify-content:space-between;
+    font-size:6px;
+    margin-top:4px;
+    color:var(--muted);
+}
+
+.course-actions{
+    display:flex;
+    gap:3px;
+    margin-top:5px;
+    flex-wrap:wrap;
+}
+
+.upload-layout{
+    height:100%;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px;
+    min-height:0;
+}
+
+.upload-form-panel{
+    overflow:auto;
+    padding:6px;
+    height:100%;
+}
+
+.form-group{margin-bottom:5px;}
+
+.form-group label{
+    display:block;
+    font-size:7px;
+    font-weight:bold;
+    color:#526079;
+    margin-bottom:2px;
+}
+
+.field{
+    width:100%;
+    border:1px solid #e0e5ef;
+    background:white;
+    border-radius:4px;
+    padding:5px;
+    font-size:7px;
+    outline:none;
+    color:var(--text);
+    min-width:0;
+}
+
+.field:focus{border-color:var(--blue);}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px;
+}
+
+#upload textarea.field{
+    resize:vertical;
+    min-height:30px;
+}
+
+.dropzone{
+    border:1px dashed #9eb8df;
+    background:#f7faff;
+    border-radius:5px;
+    padding:6px;
+    text-align:center;
+    margin-bottom:5px;
+}
+
+.dropzone.drag{
+    background:#e5f6fc;
+    border-color:var(--cyan);
+}
+
+.dropzone div{font-size:13px;}
+
+.dropzone p{
+    font-size:7px;
+    margin:2px 0;
+    color:#526079;
+}
+
+.dropzone small{color:var(--muted);font-size:6px;}
+
+#upload .btn{padding:5px 7px;font-size:7px;}
+
+.resource-toolbar{
+    display:flex;
+    gap:4px;
+    align-items:center;
+    margin-bottom:5px;
+}
+
+.resource-toolbar input{max-width:150px;}
+
+.resources-panel{
+    height:calc(100% - 30px);
+    overflow:auto;
+}
+
+.resource-list{
+    height:100%;
+    overflow:auto;
+    display:grid;
+    align-content:start;
+    gap:4px;
+}
+
+.resource-row{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    border:1px solid var(--border);
+    padding:4px;
+    border-radius:5px;
+    min-width:0;
+}
+
+.resource-row:hover{background:#f9fbff;}
+
+.resource-icon{
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+    background:#edf3ff;
+    border-radius:4px;
+    display:grid;
+    place-items:center;
+    font-size:10px;
+}
+
+.resource-info{flex:1;min-width:0;}
+
+.resource-info strong{
+    display:block;
+    font-size:8px;
+    color:var(--navy);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.resource-info small{
+    font-size:6px;
+    color:var(--muted);
+    display:block;
+    margin-top:2px;
+}
+
+.resource-actions{display:flex;gap:2px;}
+
+.resource-actions button{
+    border:0;
+    background:#edf3ff;
+    color:#2865ce;
+    border-radius:3px;
+    padding:3px;
+    font-size:6px;
+}
+
+.empty{
+    padding:8px;
+    text-align:center;
+    border:1px dashed #dce3ef;
+    color:var(--muted);
+    font-size:8px;
+    border-radius:5px;
+    grid-column:1/-1;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#07152dcc;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:8px;
+    z-index:200;
+}
+
+.modal.show{display:flex;}
+
+.modal-box{
+    background:white;
+    width:min(500px,100%);
+    border-radius:6px;
+    padding:9px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+}
+
+.modal-header h3{
+    font-size:10px;
+    color:var(--navy);
+}
+
+.close-btn{
+    border:0;
+    background:#edf1f8;
+    padding:4px 6px;
+    border-radius:4px;
+    font-size:8px;
+}
+
+.toast{
+    position:fixed;
+    right:8px;
+    bottom:8px;
+    background:var(--navy);
+    color:white;
+    padding:7px 10px;
+    border-radius:5px;
+    font-size:8px;
+    z-index:300;
+    display:none;
+    box-shadow:0 3px 12px #071b5230;
+}
+
+.toast.show{display:block;}
+
+#materialFile{width:100%;font-size:7px;}
+
+#materialFile::file-selector-button{
+    background:#edf3ff;
+    color:#2865ce;
+    border:1px solid #dce6f8;
+    border-radius:3px;
+    padding:3px 6px;
+    font-size:7px;
+    font-weight:bold;
+    margin-right:4px;
+    cursor:pointer;
+}
+
+@media(max-width:900px){
+    .content{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-rows:auto;
+    }
+
+    #dashboard{
+        grid-column:span 2;
+        grid-row:auto;
+        min-height:340px;
+    }
+
+    #videos{grid-column:1;grid-row:auto;}
+    #courses{grid-column:2;grid-row:auto;}
+    #upload{grid-column:1;grid-row:auto;}
+    #resources{grid-column:2;grid-row:auto;}
+
+    .view{min-height:280px;}
+}
+
+@media(max-width:600px){
+    html,body{
+        height:auto;
+        overflow:auto;
+    }
+
+    .content{
+        min-height:100vh;
+        grid-template-columns:1fr;
+        grid-template-rows:none;
+        padding:6px;
+        gap:6px;
+        overflow:visible;
+    }
+
+    .view{min-height:300px;padding:8px;}
+
+    #dashboard,#videos,#courses,#upload,#resources{
+        grid-column:1;
+        grid-row:auto;
+    }
+
+    #dashboard{min-height:380px;}
+
+    .page-heading h1{font-size:15px;}
+
+    .dashboard-grid{flex-basis:38%;}
+
+    .lower-grid{grid-template-columns:minmax(0,1fr);}
+
+    .completion-panel{display:none;}
+
+    .course-cards,.video-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .resource-toolbar{flex-wrap:wrap;}
+
+    .resource-toolbar input{
+        max-width:none;
+        flex:1;
+    }
+
+    .form-row{grid-template-columns:1fr;}
+}
+
+@media(min-width:1500px){
+    .content{padding:9px;gap:8px;}
+    .view{padding:9px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<main class="main">
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="view" id="dashboard">
+
+    <div class="page-heading">
+        <div>
+            <h1>Study Material</h1>
+            <p>Manage your courses and learning materials.</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px">
+            <div class="grade-control">
+                <label for="gradeFilter">Grade</label>
+                <select class="grade-select" id="gradeFilter">
+                    <option>IGCSE</option>
+                    <option>O-Level</option>
+                    <option>AS-Level</option>
+                    <option>A2-Level</option>
+                </select>
+            </div>
+
+            <div class="date-label" id="currentDate"></div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel chart-panel">
+            <div class="panel-title">
+                <h3>Course Progress Analytics</h3>
+                <div class="chart-legend">
+                    <span><i class="legend-dot"></i>Current progress</span>
+                    <span><i class="legend-dot purple"></i>Remaining</span>
+                </div>
+            </div>
+
+            <div class="chart-area">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="lower-grid">
+
+        <div class="panel table-panel">
+            <div class="panel-title">
+                <div>
+                    <h3>Course List</h3>
+                    <small id="courseListCaption">Courses for selected grade</small>
+                </div>
+
+                <button class="btn btn-light" onclick="addCourse()">
+                    + Add Course
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>COURSE</th>
+                            <th>SUBJECT</th>
+                            <th>LESSONS</th>
+                            <th>PROGRESS</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel completion-panel">
+            <div class="panel-title">
+                <h3>Course Completion</h3>
+                <small>Progress</small>
+            </div>
+            <div class="completion-list" id="completionList"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO LESSONS -->
+
+<section class="view" id="videos">
+    <div class="view-heading">
+        <div>
+            <h2>Video Lessons</h2>
+            <p id="videoGradeLabel">Recorded lessons</p>
+        </div>
+
+        <button class="btn btn-blue" onclick="showView('upload')">
+            + Add Video
+        </button>
+    </div>
+
+    <div class="view-body">
+        <div class="video-grid" id="videoGrid"></div>
+    </div>
+</section>
+
+<!-- COURSES -->
+
+<section class="view" id="courses">
+    <div class="view-heading">
+        <div>
+            <h2>My Courses</h2>
+            <p id="cardsGradeLabel">Subjects and progress for selected grade</p>
+        </div>
+
+        <div style="display:flex;gap:4px;align-items:center">
+            <select class="grade-select grade-sync" aria-label="Choose grade">
+                <option>IGCSE</option>
+                <option>O-Level</option>
+                <option>AS-Level</option>
+                <option>A2-Level</option>
+            </select>
+
+            <button class="btn btn-blue" onclick="addCourse()">
+                + Add Course
+            </button>
+        </div>
+    </div>
+
+    <div class="view-body">
+        <div class="course-cards" id="courseCards"></div>
+    </div>
+</section>
+
+<!-- UPLOAD MATERIALS -->
+
+<section class="view" id="upload">
+    <div class="view-heading">
+        <div>
+            <h2>Upload Study Materials</h2>
+            <p>Upload notes, assignments and lessons.</p>
+        </div>
+    </div>
+
+    <div class="view-body">
+        <div class="upload-layout">
+            <div class="panel upload-form-panel">
+
+                <form id="uploadForm">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="materialTitle">Material Title *</label>
+                            <input class="field" id="materialTitle" required placeholder="Enter material title">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="materialType">Material Type</label>
+                            <select class="field" id="materialType">
+                                <option>Lesson Notes</option>
+                                <option>Assignment</option>
+                                <option>Worksheet</option>
+                                <option>Lesson Plan</option>
+                                <option>Video Lesson</option>
+                                <option>Presentation</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="materialSubject">Subject *</label>
+                            <select class="field" id="materialSubject" required>
+                                <option>Mathematics</option>
+                                <option>Physics</option>
+                                <option>Add Maths</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="materialGrade">Class / Grade</label>
+                            <select class="field" id="materialGrade">
+                                <option>IGCSE</option>
+                                <option>O-Level</option>
+                                <option>AS-Level</option>
+                                <option>A2-Level</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="materialDescription">Description</label>
+                        <textarea class="field"
+                            id="materialDescription"
+                            rows="2"
+                            placeholder="Describe this learning material..."></textarea>
+                    </div>
+
+                    <div class="dropzone" id="dropzone">
+                        <div>☁️</div>
+                        <p>Drag and drop files or choose a file</p>
+                        <small>PDF, DOC, DOCX, PPT, PPTX, MP4, JPG, PNG</small>
+                        <br><br>
+                        <input type="file" id="materialFile" required>
+                    </div>
+
+                    <button class="btn btn-blue" type="submit">
+                        Upload Material ↑
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESOURCES -->
+
+<section class="view" id="resources">
+    <div class="view-heading">
+        <div>
+            <h2>My Resources</h2>
+            <p>All your uploaded learning materials.</p>
+        </div>
+
+        <button class="btn btn-blue" onclick="showView('upload')">
+            + Upload Material
+        </button>
+    </div>
+
+    <div class="view-body">
+        <div class="resource-toolbar">
+            <input class="field" id="resourceSearch" placeholder="Search resources...">
+
+            <select class="field" id="typeFilter" style="max-width:140px">
+                <option value="">All Materials</option>
+                <option>Lesson Notes</option>
+                <option>Assignment</option>
+                <option>Worksheet</option>
+                <option>Lesson Plan</option>
+                <option>Video Lesson</option>
+                <option>Presentation</option>
+                <option>Other</option>
+            </select>
+
+            <select class="field grade-select grade-sync" aria-label="Filter resources by grade">
+                <option>IGCSE</option>
+                <option>O-Level</option>
+                <option>AS-Level</option>
+                <option>A2-Level</option>
+            </select>
+        </div>
+
+        <div class="panel resources-panel">
+            <div class="resource-list" id="resourceList"></div>
+        </div>
+    </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- VIDEO MODAL -->
+
+<div class="modal" id="videoModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Video Lesson</h3>
+            <button class="close-btn" onclick="closeVideo()">✕</button>
+        </div>
+        <div id="videoPlayer"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =====================================================
+   CLC TEACHER STUDY MATERIAL
+   LOCAL NODE.JS API CONNECTION
+===================================================== */
+
+const API_BASE_URL="http://localhost:5000";
+
+const API={
+    health:`${API_BASE_URL}/api/health`,
+    login:`${API_BASE_URL}/api/auth/login`,
+    materials:`${API_BASE_URL}/api/study-materials`
+};
+
+const STORAGE_KEY="CLC_LMS_DATA";
+
+const GRADES=[
+    "IGCSE",
+    "O-Level",
+    "AS-Level",
+    "A2-Level"
+];
+
+/* UPDATED SUBJECTS */
+
+const SUBJECTS=[
+    "Mathematics",
+    "Physics",
+    "Add Maths"
+];
+
+const MONTH_SHORT=[
+    "Jan","Feb","Mar","Apr","May","Jun",
+    "Jul","Aug","Sep","Oct","Nov","Dec"
+];
+
+const ICONS={
+    "Mathematics":"📐",
+    "Physics":"⚛️",
+    "Additional Mathematics":"➗"
+};
+
+const ALLOWED_EXTENSIONS=[
+    "pdf","doc","docx","ppt","pptx","xls","xlsx",
+    "txt","csv","zip","jpg","jpeg","png","webp","mp4","webm"
+];
+
+let materials=[];
+let currentVideoURL=null;
+let isLoadingMaterials=false;
+let isUploading=false;
+
+/* =====================================================
+   AUTHENTICATION
+===================================================== */
+
+function getAuthToken(){
+
+    const keys=[
+        "token",
+        "authToken",
+        "accessToken",
+        "teacherToken",
+        "adminToken",
+        "userToken",
+        "CLC_TOKEN",
+        "jwt",
+        "access_token"
+    ];
+
+    for(const key of keys){
+
+        const value=
+            localStorage.getItem(key)||
+            sessionStorage.getItem(key);
+
+        if(value)return value;
+    }
+
+    for(const key of [
+        "user",
+        "teacher",
+        "currentUser",
+        "loggedInUser",
+        "authUser"
+    ]){
+
+        try{
+            const u=JSON.parse(localStorage.getItem(key)||"{}");
+
+            if(u.token||u.accessToken||u.access_token){
+                return u.token||u.accessToken||u.access_token;
+            }
+        }catch(e){}
+    }
+
+    return null;
+}
+
+async function readResponse(response){
+
+    const type=response.headers.get("content-type")||"";
+
+    if(type.includes("application/json")){
+        return response.json();
+    }
+
+    return{
+        message:await response.text()||"Unexpected server response."
+    };
+}
+
+async function apiRequest(url,options={}){
+
+    const token=getAuthToken();
+
+    if(!token){
+        throw Error("Please log in through your local website first.");
+    }
+
+    const headers=new Headers(options.headers||{});
+
+    headers.set("Authorization",`Bearer ${token}`);
+
+    if(
+        options.body&&
+        !(options.body instanceof FormData)&&
+        !headers.has("Content-Type")
+    ){
+        headers.set("Content-Type","application/json");
+    }
+
+    let response;
+
+    try{
+        response=await fetch(url,{
+            ...options,
+            headers,
+            mode:"cors"
+        });
+    }catch(e){
+        throw Error("Cannot connect to localhost:5000. Start your Node.js server.");
+    }
+
+    const result=await readResponse(response);
+
+    if(!response.ok||result.success===false){
+        throw Error(result.message||`Server error ${response.status}`);
+    }
+
+    return result;
+}
+
+async function loginTeacher(email,password){
+
+    const r=await fetch(API.login,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email,password})
+    });
+
+    const result=await readResponse(r);
+
+    if(!r.ok||!result.token){
+        throw Error(result.message||"Login failed");
+    }
+
+    localStorage.setItem("token",result.token);
+
+    if(result.user){
+        localStorage.setItem("user",JSON.stringify(result.user));
+    }
+
+    return result;
+}
+
+/* =====================================================
+   GENERAL FUNCTIONS
+===================================================== */
+
+function uid(){
+    return"id_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+}
+
+function esc(v=""){
+
+    return String(v).replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+
+}
+
+function toast(message){
+
+    const el=document.getElementById("toast");
+
+    el.textContent=message;
+    el.classList.add("show");
+
+    clearTimeout(toast.timer);
+
+    toast.timer=setTimeout(()=>{
+        el.classList.remove("show");
+    },3500);
+
+}
+
+function selectedGrade(){
+    return document.getElementById("gradeFilter").value;
+}
+
+/* =====================================================
+   COURSE DATA
+===================================================== */
+
+function createDefaultCourse(grade,subject,index){
+
+    const lessons={
+        "Mathematics":20,
+        "Physics":16,
+        "Additional Mathematics":18
+    };
+
+    return{
+        id:`${grade}-${index}`,
+        title:`${subject} ${grade} Course`,
+        subject,
+        grade,
+        lessons:lessons[subject]||10,
+        progress:0,
+        icon:ICONS[subject]
+    };
+}
+
+function normalizeSubject(value){
+
+    if(!value)return"";
+
+    const normalized=String(value).trim().toLowerCase();
+
+    return SUBJECTS.find(s=>
+        s.toLowerCase()===normalized
+    )||"";
+}
+
+function repairCourseData(){
+
+    const existing=Array.isArray(data.courses)?data.courses:[];
+
+    const repaired=[];
+
+    GRADES.forEach(grade=>{
+
+        SUBJECTS.forEach((subject,index)=>{
+
+            const found=existing.find(c=>
+                c.grade===grade&&
+                normalizeSubject(c.subject)===subject
+            );
+
+            if(found){
+
+                repaired.push({
+
+                    ...found,
+
+                    id:found.id??uid(),
+
+                    subject,
+
+                    grade,
+
+                    title:found.title||`${subject} ${grade} Course`,
+
+                    lessons:Number(found.lessons)||10,
+
+                    progress:Math.max(
+                        0,
+                        Math.min(100,Number(found.progress)||0)
+                    ),
+
+                    icon:ICONS[subject]
+
+                });
+
+            }else{
+
+                repaired.push(
+                    createDefaultCourse(grade,subject,index)
+                );
+
+            }
+
+        });
+
+    });
+
+    data.courses=repaired;
+}
+
+/* =====================================================
+   LOCAL COURSE DATA
+===================================================== */
+
+function loadData(){
+
+    try{
+
+        const saved=JSON.parse(
+            localStorage.getItem(STORAGE_KEY)||"null"
+        );
+
+        if(saved&&Array.isArray(saved.courses)){
+
+            return{
+
+                courses:saved.courses.filter(c=>
+                    GRADES.includes(c.grade)
+                ),
+
+                videos:Array.isArray(saved.videos)?saved.videos:[],
+
+                teacher:saved.teacher||"Teacher"
+
+            };
+        }
+
+    }catch(e){
+
+        console.warn(e);
+
+    }
+
+    return{
+        courses:[],
+        videos:[],
+        teacher:"Teacher"
+    };
+}
+
+let data=loadData();
+
+repairCourseData();
+
+function saveData(){
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+    renderAll();
+}
+
+/* =====================================================
+   GRADE COURSE FILTER
+===================================================== */
+
+function gradeCourses(){
+
+    return data.courses.filter(c=>
+        c.grade===selectedGrade()&&
+        SUBJECTS.includes(normalizeSubject(c.subject))
+    ).sort((a,b)=>
+        SUBJECTS.indexOf(a.subject)-SUBJECTS.indexOf(b.subject)
+    );
+
+}
+
+/* =====================================================
+   VIEW NAVIGATION
+===================================================== */
+
+function showView(id){
+
+    const el=document.getElementById(id);
+
+    if(el){
+        el.scrollIntoView({block:"nearest"});
+    }
+
+    if(id==="dashboard"){
+        setTimeout(drawChart,30);
+    }
+}
+
+/* =====================================================
+   COURSE TABLE
+===================================================== */
+
+function renderCourseTable(){
+
+    const list=gradeCourses();
+
+    const el=document.getElementById("courseTable");
+
+    document.getElementById("courseListCaption").textContent=
+        `${selectedGrade()} · ${list.length} subjects`;
+
+    el.innerHTML=list.length?
+
+    list.map((c,i)=>{
+
+        const p=Math.max(0,Math.min(100,Number(c.progress)||0));
+
+        return`
+
+        <tr>
+            <td>${String(i+1).padStart(2,"0")}</td>
+            <td><strong>${esc(c.title)}</strong></td>
+            <td>${esc(c.subject)}</td>
+            <td>${Number(c.lessons)||0}</td>
+            <td>${p}%</td>
+
+            <td>
+                <span class="status">
+                    ${p===100?"Completed":"Active"}
+                </span>
+            </td>
+
+            <td>
+                <button class="action-btn"
+                    onclick="changeProgress('${esc(c.id)}',10)">+</button>
+
+                <button class="action-btn"
+                    onclick="editCourse('${esc(c.id)}')">✎</button>
+
+                <button class="action-btn"
+                    onclick="deleteCourse('${esc(c.id)}')">×</button>
+            </td>
+        </tr>
+
+        `;
+
+    }).join("")
+
+    :
+
+    `<tr><td colspan="7">No courses for ${esc(selectedGrade())}.</td></tr>`;
+
+}
+
+/* =====================================================
+   COURSE CARDS
+===================================================== */
+
+function renderCourseCards(){
+
+    const list=gradeCourses();
+
+    const el=document.getElementById("courseCards");
+
+    document.getElementById("cardsGradeLabel").textContent=
+        `Showing only ${selectedGrade()} courses`;
+
+    el.innerHTML=list.length?
+
+    list.map(c=>{
+
+        const p=Math.max(0,Math.min(100,Number(c.progress)||0));
+
+        return`
+
+        <article class="course-card">
+
+            <div class="course-icon">
+                ${ICONS[c.subject]||"📚"}
+            </div>
+
+            <h3>${esc(c.title)}</h3>
+
+            <p>
+                ${esc(c.subject)} · ${esc(c.grade)} ·
+                ${Number(c.lessons)||0} Lessons
+            </p>
+
+            <div class="progress-track">
+                <span style="width:${p}%"></span>
+            </div>
+
+            <div class="course-meta">
+                <span>Course progress</span>
+                <b>${p}%</b>
+            </div>
+
+            <div class="course-actions">
+
+                <button class="btn btn-light"
+                    onclick="changeProgress('${esc(c.id)}',10)">
+                    +10% Progress
+                </button>
+
+                <button class="btn btn-light"
+                    onclick="editCourse('${esc(c.id)}')">
+                    Edit
+                </button>
+
+                <button class="btn btn-light"
+                    onclick="deleteCourse('${esc(c.id)}')">
+                    ✕
+                </button>
+
+            </div>
+
+        </article>
+
+        `;
+
+    }).join("")
+
+    :
+
+    `<div class="empty">No courses available for this grade.</div>`;
+
+}
+
+/* =====================================================
+   COURSE COMPLETION
+===================================================== */
+
+function renderCompletion(){
+
+    const el=document.getElementById("completionList");
+
+    const list=gradeCourses();
+
+    el.innerHTML=list.map(c=>{
+
+        const p=Math.max(0,Math.min(100,Number(c.progress)||0));
+
+        return`
+
+        <div class="completion-item">
+
+            <div class="circle" style="--progress:${p*3.6}deg">
+                <span>${p}%</span>
+            </div>
+
+            <div class="completion-info">
+
+                <strong>${esc(c.subject)}</strong>
+
+                <small>
+                    ${esc(c.grade)} · ${Number(c.lessons)||0} lessons
+                </small>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }).join("")||'<div class="empty">No courses for this grade.</div>';
+
+}
+
+/* =====================================================
+   UPDATE COURSE PROGRESS
+===================================================== */
+
+function changeProgress(id,amount){
+
+    const c=data.courses.find(x=>String(x.id)===String(id));
+
+    if(!c)return;
+
+    c.progress=Math.min(
+        100,
+        Math.max(0,(Number(c.progress)||0)+amount)
+    );
+
+    saveData();
+
+    toast("Course progress updated");
+
+}
+
+/* =====================================================
+   ADD COURSE
+===================================================== */
+
+function addCourse(){
+
+    const grade=selectedGrade();
+
+    const subject=prompt(
+        `Choose one subject for ${grade}:\n${SUBJECTS.join(", ")}`
+    );
+
+    if(subject===null)return;
+
+    const found=normalizeSubject(subject);
+
+    if(!found){
+        return toast("Choose Mathematics, Physics, or Additional Mathematics.");
+    }
+
+    if(data.courses.some(c=>
+        c.grade===grade&&normalizeSubject(c.subject)===found
+    )){
+        return toast("This subject already has a course for this grade.");
+    }
+
+    const title=prompt(
+        "Course title:",
+        `${found} ${grade} Course`
+    );
+
+    if(!title||!title.trim())return;
+
+    const lessons=Number(prompt("Number of lessons:","10"));
+
+    data.courses.push({
+
+        id:uid(),
+        title:title.trim(),
+        subject:found,
+        grade,
+        lessons:Number.isFinite(lessons)&&lessons>0?lessons:10,
+        progress:0,
+        icon:ICONS[found]
+
+    });
+
+    saveData();
+
+    toast("Course added");
+
+}
+
+/* =====================================================
+   EDIT COURSE
+===================================================== */
+
+function editCourse(id){
+
+    const c=data.courses.find(x=>String(x.id)===String(id));
+
+    if(!c)return;
+
+    const value=prompt(
+        "Update course progress (0-100):",
+        c.progress
+    );
+
+    if(value===null)return;
+
+    const p=Number(value);
+
+    if(!Number.isFinite(p)||p<0||p>100){
+        return toast("Enter a value from 0 to 100.");
+    }
+
+    c.progress=p;
+
+    saveData();
+
+    toast("Course updated");
+
+}
+
+/* =====================================================
+   DELETE COURSE
+===================================================== */
+
+function deleteCourse(id){
+
+    if(!confirm("Reset this course progress?"))return;
+
+    const course=data.courses.find(c=>
+        String(c.id)===String(id)
+    );
+
+    if(!course)return;
+
+    course.progress=0;
+    course.title=`${course.subject} ${course.grade} Course`;
+    course.lessons=course.lessons||10;
+
+    saveData();
+
+    toast("Course progress reset");
+
+}
+
+/* =====================================================
+   HORIZONTAL PROGRESS ANALYTICS
+===================================================== */
+
+function drawChart(){
+
+    const canvas=document.getElementById("progressChart");
+
+    if(!canvas)return;
+
+    const rect=canvas.getBoundingClientRect();
+
+    if(rect.width<10||rect.height<10)return;
+
+    const dpr=window.devicePixelRatio||1;
+
+    canvas.width=Math.round(rect.width*dpr);
+    canvas.height=Math.round(rect.height*dpr);
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const w=rect.width;
+    const h=rect.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    const courses=gradeCourses();
+
+    const chartRows=SUBJECTS.map(subject=>{
+
+        const course=courses.find(c=>
+            normalizeSubject(c.subject)===subject
+        );
+
+        return{
+            subject,
+            progress:course?
+                Math.max(0,Math.min(100,Number(course.progress)||0)):
+                0
+        };
+
+    });
+
+    const left=105;
+    const right=35;
+    const top=10;
+    const bottom=25;
+
+    const chartWidth=Math.max(1,w-left-right);
+    const chartHeight=Math.max(1,h-top-bottom);
+
+    const rowHeight=chartHeight/3;
+
+    const barHeight=Math.min(15,Math.max(7,rowHeight*0.48));
+
+    ctx.textBaseline="middle";
+
+    for(let i=0;i<=12;i++){
+
+        const x=left+(chartWidth*i/12);
+
+        ctx.beginPath();
+        ctx.strokeStyle="#edf0f6";
+        ctx.lineWidth=1;
+        ctx.moveTo(x,top);
+        ctx.lineTo(x,top+chartHeight);
+        ctx.stroke();
+
+        if(i<12){
+
+            ctx.fillStyle="#8993a8";
+            ctx.textAlign="center";
+            ctx.font="8px Arial";
+
+            ctx.fillText(
+                MONTH_SHORT[i],
+                left+(chartWidth*(i+0.5)/12),
+                h-9
+            );
+
+        }
+    }
+
+    chartRows.forEach((row,i)=>{
+
+        const centerY=top+rowHeight*i+rowHeight/2;
+
+        const progress=row.progress;
+
+        const progressWidth=chartWidth*progress/100;
+
+        const barX=left;
+        const barY=centerY-barHeight/2;
+
+        ctx.fillStyle="#263451";
+        ctx.font="bold 8px Arial";
+        ctx.textAlign="left";
+
+        ctx.fillText(
+            row.subject,
+            3,
+            centerY
+        );
+
+        ctx.beginPath();
+
+        if(ctx.roundRect){
+            ctx.roundRect(barX,barY,chartWidth,barHeight,5);
+        }else{
+            ctx.rect(barX,barY,chartWidth,barHeight);
+        }
+
+        ctx.fillStyle="#b58bf7";
+        ctx.fill();
+
+        if(progressWidth>0){
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            if(ctx.roundRect){
+                ctx.roundRect(
+                    barX,barY,
+                    Math.max(1,progressWidth),
+                    barHeight,5
+                );
+            }else{
+                ctx.rect(barX,barY,progressWidth,barHeight);
+            }
+
+            ctx.clip();
+
+            ctx.fillStyle="#3977f6";
+            ctx.fillRect(barX,barY,progressWidth,barHeight);
+
+            ctx.restore();
+
+        }
+
+        ctx.fillStyle="#071b52";
+        ctx.font="bold 8px Arial";
+        ctx.textAlign="left";
+
+        const labelX=barX+chartWidth+5;
+
+        if(w-labelX>20){
+
+            ctx.fillText(
+                progress+"%",
+                labelX,
+                centerY
+            );
+
+        }
+
+    });
+
+}
+
+/* =====================================================
+   MATERIAL NORMALIZATION
+===================================================== */
+
+function normalizeMaterial(m){
+
+    const id=m.id??m.material_id;
+
+    return{
+
+        id,
+
+        title:m.title||"Untitled Material",
+
+        type:m.material_type||m.type||"Other",
+
+        subject:m.subject||"General",
+
+        grade:m.grade||"Not specified",
+
+        description:m.description||"",
+
+        name:m.original_filename||m.name||"Material",
+
+        size:Number(m.file_size??m.size??0),
+
+        date:m.created_at||m.date||"",
+
+        downloadUrl:m.downloadUrl||
+            `${API.materials}/${encodeURIComponent(id)}/download`
+
+    };
+
+}
+
+/* =====================================================
+   SERVER CONNECTION
+===================================================== */
+
+async function checkServer(){
+
+    try{
+
+        const r=await fetch(API.health);
+
+        if(!r.ok)throw Error();
+
+        return true;
+
+    }catch(e){
+
+        toast("Local server is not running. Start node server.js.");
+
+        return false;
+
+    }
+
+}
+
+/* =====================================================
+   LOAD MATERIALS
+===================================================== */
+
+async function loadMaterials(){
+
+    if(isLoadingMaterials)return;
+
+    isLoadingMaterials=true;
+
+    try{
+
+        const result=await apiRequest(API.materials);
+
+        const rows=
+            Array.isArray(result.materials)?
+                result.materials:
+            Array.isArray(result.data)?
+                result.data:
+            [];
+
+        materials=rows.map(normalizeMaterial);
+
+        renderResources();
+        renderVideos();
+
+    }catch(e){
+
+        console.error(e);
+
+        document.getElementById("resourceList").innerHTML=
+            `<div class="empty">${esc(e.message)}</div>`;
+
+    }finally{
+
+        isLoadingMaterials=false;
+
+    }
+
+}
+
+/* =====================================================
+   FILE SIZE AND DATE
+===================================================== */
+
+function formatSize(n){
+
+    return n<1048576?
+        `${(n/1024).toFixed(0)} KB`:
+        `${(n/1048576).toFixed(2)} MB`;
+
+}
+
+function formatDate(v){
+
+    if(!v)return"Recently uploaded";
+
+    const d=new Date(v);
+
+    return isNaN(d)?
+        "Recently uploaded":
+        d.toLocaleDateString("en-GB",{
+            day:"2-digit",
+            month:"short",
+            year:"numeric"
+        });
+
+}
+
+/* =====================================================
+   RESOURCE ICONS
+===================================================== */
+
+function resourceIcon(type){
+
+    return({
+
+        "Lesson Notes":"📘",
+        "Assignment":"📝",
+        "Worksheet":"📄",
+        "Lesson Plan":"📚",
+        "Video Lesson":"🎥",
+        "Presentation":"📊"
+
+    })[type]||"📁";
+
+}
+
+/* =====================================================
+   RENDER RESOURCES
+===================================================== */
+
+function renderResources(){
+
+    const el=document.getElementById("resourceList");
+
+    if(!el)return;
+
+    const q=(
+        document.getElementById("resourceSearch").value||""
+    ).toLowerCase();
+
+    const type=document.getElementById("typeFilter").value;
+
+    const grade=selectedGrade();
+
+    const rows=materials.filter(m=>
+
+        m.grade===grade&&
+        (!type||m.type===type)&&
+        [
+            m.title,
+            m.subject,
+            m.grade,
+            m.type,
+            m.name,
+            m.description
+        ].join(" ").toLowerCase().includes(q)
+
+    );
+
+    el.innerHTML=rows.length?
+
+    rows.map(m=>`
+
+        <div class="resource-row">
+
+            <div class="resource-icon">
+                ${resourceIcon(m.type)}
+            </div>
+
+            <div class="resource-info">
+
+                <strong title="${esc(m.title)}">
+                    ${esc(m.title)}
+                </strong>
+
+                <small>
+                    ${esc(m.type)} ·
+                    ${esc(m.subject)} ·
+                    ${esc(m.grade)} ·
+                    ${formatSize(m.size)} ·
+                    ${formatDate(m.date)}
+                </small>
+
+            </div>
+
+            <div class="resource-actions">
+
+                <button title="Download"
+                    onclick="downloadResource('${esc(m.id)}')">
+                    ↓
+                </button>
+
+                <button title="Delete"
+                    onclick="deleteResource('${esc(m.id)}')">
+                    ✕
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("")
+
+    :
+
+    `<div class="empty">No resources found for ${esc(grade)}.</div>`;
+
+}
+
+/* =====================================================
+   RENDER VIDEO LESSONS
+===================================================== */
+
+function renderVideos(){
+
+    const el=document.getElementById("videoGrid");
+
+    if(!el)return;
+
+    const rows=materials.filter(m=>
+        m.type==="Video Lesson"&&
+        m.grade===selectedGrade()
+    );
+
+    document.getElementById("videoGradeLabel").textContent=
+        `${selectedGrade()} video lessons`;
+
+    el.innerHTML=rows.length?
+
+    rows.map(m=>`
+
+        <div class="video-card">
+
+            <div class="video-thumbnail">
+
+                <button class="play-btn"
+                    onclick="playUploadedVideo('${esc(m.id)}')">
+                    ▶
+                </button>
+
+            </div>
+
+            <div class="video-body">
+
+                <h3>${esc(m.title)}</h3>
+
+                <p>${esc(m.subject)} · ${esc(m.grade)}</p>
+
+                <button class="btn btn-light"
+                    onclick="playUploadedVideo('${esc(m.id)}')">
+                    Open Video →
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("")
+
+    :
+
+    '<div class="empty">No uploaded video lessons for this grade.</div>';
+
+}
+
+/* =====================================================
+   DOWNLOAD MATERIALS
+===================================================== */
+
+async function downloadResponse(id){
+
+    const token=getAuthToken();
+
+    if(!token)throw Error("Please log in again.");
+
+    const r=await fetch(
+        `${API.materials}/${encodeURIComponent(id)}/download`,
+        {
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+        }
+    );
+
+    if(!r.ok){
+
+        const x=await readResponse(r);
+
+        throw Error(x.message||"Download failed");
+
+    }
+
+    return r;
+
+}
+
+async function downloadResource(id){
+
+    try{
+
+        const r=await downloadResponse(id);
+
+        const blob=await r.blob();
+
+        const url=URL.createObjectURL(blob);
+
+        const m=materials.find(x=>String(x.id)===String(id));
+
+        const a=document.createElement("a");
+
+        a.href=url;
+        a.download=m?.name||"study-material";
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        a.remove();
+
+        setTimeout(()=>{
+            URL.revokeObjectURL(url);
+        },3000);
+
+    }catch(e){
+
+        toast(e.message);
+
+    }
+
+}
+
+/* =====================================================
+   DELETE MATERIAL
+===================================================== */
+
+async function deleteResource(id){
+
+    if(!confirm("Delete this material?"))return;
+
+    try{
+
+        const r=await apiRequest(
+            `${API.materials}/${encodeURIComponent(id)}`,
+            {
+                method:"DELETE"
+            }
+        );
+
+        toast(r.message||"Material deleted");
+
+        await loadMaterials();
+
+    }catch(e){
+
+        toast(e.message);
+
+    }
+
+}
+
+/* =====================================================
+   PLAY UPLOADED VIDEO
+===================================================== */
+
+async function playUploadedVideo(id){
+
+    const m=materials.find(x=>String(x.id)===String(id));
+
+    if(!m)return;
+
+    document.getElementById("modalTitle").textContent=m.title;
+
+    document.getElementById("videoModal").classList.add("show");
+
+    const player=document.getElementById("videoPlayer");
+
+    player.innerHTML='<div class="empty">Loading video...</div>';
+
+    try{
+
+        const r=await downloadResponse(id);
+
+        const blob=await r.blob();
+
+        currentVideoURL=URL.createObjectURL(blob);
+
+        player.innerHTML=`
+            <video controls autoplay
+                style="width:100%;max-height:65vh"
+                src="${currentVideoURL}">
+            </video>
+        `;
+
+    }catch(e){
+
+        player.innerHTML=
+            `<div class="empty">${esc(e.message)}</div>`;
+
+    }
+
+}
+
+function closeVideo(){
+
+    document.getElementById("videoModal").classList.remove("show");
+
+    document.getElementById("videoPlayer").innerHTML="";
+
+    if(currentVideoURL){
+
+        URL.revokeObjectURL(currentVideoURL);
+
+        currentVideoURL=null;
+
+    }
+
+}
+
+/* =====================================================
+   UPLOAD STUDY MATERIAL
+===================================================== */
+
+document.getElementById("uploadForm").addEventListener(
+    "submit",
+    async function(e){
+
+        e.preventDefault();
+
+        if(isUploading)return;
+
+        const file=document.getElementById("materialFile").files[0];
+
+        const title=document.getElementById("materialTitle").value.trim();
+
+        const button=this.querySelector('[type="submit"]');
+
+        try{
+
+            if(!title){
+                throw Error("Enter a material title.");
+            }
+
+            if(!file||!file.size){
+                throw Error("Choose a file first.");
+            }
+
+            const ext=file.name.split(".").pop().toLowerCase();
+
+            if(!ALLOWED_EXTENSIONS.includes(ext)){
+                throw Error("This file type is not supported.");
+            }
+
+            if(file.size>100*1024*1024){
+                throw Error("Maximum file size is 100 MB.");
+            }
+
+            if(!getAuthToken()){
+                throw Error("Please log in before uploading.");
+            }
+
+            isUploading=true;
+
+            button.disabled=true;
+
+            button.textContent="Uploading...";
+
+            const fd=new FormData();
+
+            fd.append("materialFile",file);
+
+            fd.append("materialTitle",title);
+
+            fd.append(
+                "materialType",
+                document.getElementById("materialType").value
+            );
+
+            fd.append(
+                "materialSubject",
+                document.getElementById("materialSubject").value
+            );
+
+            fd.append(
+                "materialGrade",
+                document.getElementById("materialGrade").value
+            );
+
+            fd.append(
+                "materialDescription",
+                document.getElementById("materialDescription").value.trim()
+            );
+
+            const result=await apiRequest(
+                API.materials,
+                {
+                    method:"POST",
+                    body:fd
+                }
+            );
+
+            this.reset();
+
+            document.getElementById("materialGrade").value=selectedGrade();
+
+            toast(result.message||"Material uploaded successfully.");
+
+            await loadMaterials();
+
+            showView("resources");
+
+        }catch(err){
+
+            toast(err.message);
+
+            console.error(err);
+
+        }finally{
+
+            isUploading=false;
+
+            button.disabled=false;
+
+            button.textContent="Upload Material ↑";
+
+        }
+
+    }
+);
+
+/* =====================================================
+   DRAG AND DROP
+===================================================== */
+
+const dropzone=document.getElementById("dropzone");
+
+const fileInput=document.getElementById("materialFile");
+
+["dragenter","dragover"].forEach(ev=>{
+
+    dropzone.addEventListener(ev,e=>{
+
+        e.preventDefault();
+
+        dropzone.classList.add("drag");
+
+    });
+
+});
+
+["dragleave","drop"].forEach(ev=>{
+
+    dropzone.addEventListener(ev,e=>{
+
+        e.preventDefault();
+
+        dropzone.classList.remove("drag");
+
+    });
+
+});
+
+dropzone.addEventListener("drop",e=>{
+
+    if(e.dataTransfer.files.length){
+
+        const dt=new DataTransfer();
+
+        [...e.dataTransfer.files].forEach(f=>{
+            dt.items.add(f);
+        });
+
+        fileInput.files=dt.files;
+
+        toast(`${dt.files.length} file(s) selected`);
+
+    }
+
+});
+
+/* =====================================================
+   SEARCH AND FILTER
+===================================================== */
+
+document.getElementById("resourceSearch")
+.addEventListener("input",renderResources);
+
+document.getElementById("typeFilter")
+.addEventListener("change",renderResources);
+
+/* =====================================================
+   GRADE FILTER SYNCHRONIZATION
+===================================================== */
+
+document.getElementById("gradeFilter")
+.addEventListener("change",()=>{
+
+    document.querySelectorAll(".grade-sync").forEach(s=>{
+        s.value=selectedGrade();
+    });
+
+    document.getElementById("materialGrade").value=selectedGrade();
+
+    renderAll();
+
+});
+
+document.querySelectorAll(".grade-sync").forEach(s=>{
+
+    s.addEventListener("change",()=>{
+
+        document.getElementById("gradeFilter").value=s.value;
+
+        document.querySelectorAll(".grade-sync").forEach(x=>{
+            x.value=s.value;
+        });
+
+        document.getElementById("materialGrade").value=s.value;
+
+        renderAll();
+
+    });
+
+});
+
+/* =====================================================
+   VIDEO MODAL EVENTS
+===================================================== */
+
+document.getElementById("videoModal")
+.addEventListener("click",e=>{
+
+    if(e.target.id==="videoModal"){
+        closeVideo();
+    }
+
+});
+
+document.addEventListener("keydown",e=>{
+
+    if(e.key==="Escape"){
+        closeVideo();
+    }
+
+});
+
+/* =====================================================
+   WINDOW RESIZE
+===================================================== */
+
+window.addEventListener("resize",drawChart);
+
+/* =====================================================
+   RENDER EVERYTHING
+===================================================== */
+
+function renderAll(){
+
+    renderCourseTable();
+
+    renderCourseCards();
+
+    renderCompletion();
+
+    renderResources();
+
+    renderVideos();
+
+    drawChart();
+
+}
+
+/* =====================================================
+   CURRENT DATE
+===================================================== */
+
+document.getElementById("currentDate").textContent=
+    new Date().toLocaleDateString("en-US",{
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+    });
+
+/* =====================================================
+   INITIALIZE APPLICATION
+===================================================== */
+
+async function initialize(){
+
+    repairCourseData();
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+    document.querySelectorAll(".grade-sync").forEach(s=>{
+        s.value=selectedGrade();
+    });
+
+    document.getElementById("materialGrade").value=selectedGrade();
+
+    renderAll();
+
+    if(!await checkServer())return;
+
+    if(!getAuthToken()){
+
+        document.getElementById("resourceList").innerHTML=
+            '<div class="empty">Log in as a teacher or admin to view server materials.</div>';
+
+        toast("Please log in to access study materials.");
+
+        return;
+
+    }
+
+    await loadMaterials();
+
+    renderAll();
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
