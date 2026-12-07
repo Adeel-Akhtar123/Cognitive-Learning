@@ -14,8 +14,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-
-
 /* =========================================================
    COGNITIVE LEARNING — FULLY RESPONSIVE TEACHER PORTAL
    DESKTOP | LAPTOP | TABLET | MOBILE
@@ -149,12 +147,30 @@ a {
     flex: 0 0 auto;
 }
 
+/* =========================================================
+   CLC LOGO — WHITE SQUARE BACKGROUND
+========================================================= */
+
 .brand-logo {
     grid-column: 1;
     grid-row: 1;
+
     width: 55px;
     height: 55px;
+
+    padding: 5px;
+
+    background: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+
     object-fit: contain;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.20),
+        0 0 0 2px rgba(255,255,255,.12);
+
     animation: clcSoftPulse 5s ease-in-out infinite;
 }
 
@@ -3184,334 +3200,394 @@ a {
         font-size: 13px;
     }
 }
+/* =========================================================
+   HERO TEXT — MOVE SLIGHTLY UPWARD
+========================================================= */
 
+.hero-copy {
+    position: relative;
+    top: -8px;
+}
+
+@media (max-width: 850px) {
+    .hero-copy {
+        top: -7px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-copy {
+        top: -6px;
+    }
+}
 
 </style>
 </head>
-
-<body>
 <div class="app-shell">
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-<div class="brand">
+        <div class="brand">
+            <img
+                src="Image/logo_CLC-removebg-preview.png"
+                alt="Cognitive Learning Logo"
+                class="brand-logo"
+            >
 
-    <img
-        src="Image/logo_CLC-removebg-preview.png"
-        alt="Cognitive Learning Logo"
-        class="brand-logo"
-    >
+            <div class="brand-text">
+                <div class="brand-name">Cognitive<br> Learning</div>
+            </div>
 
-    <div class="brand-text">
-        <div class="brand-name">Cognitive<br> Learning</div>
-    </div>
+            <div class="brand-tagline">
+                Learn <span>·</span> Excel <span>·</span> Succeed
+            </div>
+        </div>
 
-    <div class="brand-tagline">
-        Learn <span>·</span> Excel <span>·</span> Succeed
-    </div>
+        <nav class="side-nav" aria-label="Main navigation">
 
-</div>
+            <a class="nav-link active" href="?page=dashboard" data-page="Dashboard">
+                <span class="nav-icon">⌂</span><span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="?page=profile" data-page="My Profile">
+                <span class="nav-icon">♙</span><span>My Profile</span>
+            </a>
 
-<nav class="side-nav" aria-label="Main navigation">
+            <a class="nav-link" href="?page=classes" data-page="My Courses">
+                <span class="nav-icon">▣</span><span>My Courses</span>
+            </a>
 
-<a class="nav-link active" href="?page=dashboard" data-page="Dashboard">
-<span class="nav-icon">⌂</span><span>Dashboard</span>
-</a>
+            <a class="nav-link" href="?page=schedule" data-page="My Schedule">
+                <span class="nav-icon">▦</span><span>My Schedule</span>
+            </a>
 
-<a class="nav-link" href="?page=profile" data-page="My Profile">
-<span class="nav-icon">♙</span><span>My Profile</span>
-</a>
+            <a class="nav-link" href="?page=attendance" data-page="Attendance">
+                <span class="nav-icon">☑</span><span>Attendance</span>
+            </a>
 
-<a class="nav-link" href="?page=classes" data-page="My Courses">
-<span class="nav-icon">▣</span><span>My Courses</span>
-</a>
+            <a class="nav-link" href="?page=materials">
+                <span class="nav-icon">▤</span><span>Study Materials</span>
+            </a>
 
-<a class="nav-link" href="?page=schedule" data-page="My Schedule">
-<span class="nav-icon">▦</span><span>My Schedule</span>
-</a>
+            <a class="nav-link" href="?page=leave" data-page="Leave Requests">
+                <span class="nav-icon">☷</span><span>Leave Requests</span>
+            </a>
 
-<a class="nav-link" href="?page=attendance" data-page="Attendance">
-<span class="nav-icon">☑</span><span>Attendance</span>
-</a>
+            <a class="nav-link" href="?page=earnings" data-page="Earnings">
+                <span class="nav-icon">＄</span><span>Earnings</span>
+            </a>
 
-<a class="nav-link" href="?page=materials">
-<span class="nav-icon">▤</span><span>Study Materials</span>
-</a>
+            <a class="nav-link" href="?page=notifications" data-page="Notifications">
+                <span class="nav-icon">♟</span><span>Notifications</span>
+                <span class="nav-count">3</span>
+            </a>
 
-<a class="nav-link" href="?page=leave" data-page="Leave Requests">
-<span class="nav-icon">☷</span><span>Leave Requests</span>
-</a>
-
-<a class="nav-link" href="?page=earnings" data-page="Earnings">
-<span class="nav-icon">＄</span><span>Earnings</span>
-</a>
-
-<a class="nav-link" href="?page=notifications" data-page="Notifications">
-<span class="nav-icon">♟</span><span>Notifications</span>
-<span class="nav-count">3</span>
-</a>
-
-<a class="nav-link" href="?page=settings" data-page="Settings">
-<span class="nav-icon">⚙</span><span>Settings</span>
-</a>
-
-</nav>
-
-<div class="sidebar-bottom">
-
-<a class="nav-link logout" href="#" id="logoutButton">
-<span class="nav-icon">⇥</span><span>Logout</span>
-</a>
-
-<div class="sidebar-quote">
-Together<br>for a Brighter<br>Future
-<span>〰</span>
-</div>
-
-</div>
-</aside>
-
-<!-- MAIN CONTENT -->
-<main class="main-area" id="dashboard">
-
-<header class="topbar">
-
-<button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-
-<div class="welcome">
-<span>Welcome Back,</span>
-<strong data-teacher-name>Teacher</strong>
-<span class="online"><i></i> Online</span>
-</div>
-
-<div class="topbar-spacer"></div>
-
-<div class="top-meta">
-<span class="meta-icon">▦</span>
-<span id="currentDate"></span>
-</div>
-
-<div class="top-meta clock">
-<span class="meta-icon">◷</span>
-<span id="clock">--:--</span>
-</div>
-
-<button class="icon-button notification-button" aria-label="Notifications" id="notificationButton">♧<b></b></button>
-
-<button class="profile-menu" id="profileMenu" aria-label="Teacher profile">
-<img src="Image/SR1-removebg-preview.png" alt="Teacher profile">
-<span data-teacher-name>Teacher</span>
-</button>
-
-</header>
-
-<section id="pageWorkspace" class="panel" style="display:none; margin:0 0 12px; padding:18px; overflow:auto; flex:1; min-height:0;"></section>
-
-<!-- HERO -->
-<section class="hero">
-
-<div class="hero-copy">
-
-<h1>Shariq Rafiq<br><em>Teacher Portal</em></h1>
-
-<p class="hero-subtitle">Empowering Teachers... Inspiring Students...</p>
-
-<div class="hero-features">
-<span><i>✓</i> Manage Your Classes</span>
-<span><i>✓</i> Track Attendance</span>
-<span><i>✓</i> Share Resources</span>
-<span><i>✓</i> Grow Together</span>
-</div>
-
-</div>
-</section>
-
-<!-- QUICK CARDS -->
-<section class="quick-cards" aria-label="Portal shortcuts">
-
-<a href="?page=profile" class="quick-card blue">
-<span class="quick-icon">♙</span>
-<strong>My Profile</strong>
-<small>View &amp; Update</small>
-<i>→</i>
-</a>
-
-<a href="?page=classes" class="quick-card green">
-<span class="quick-icon">♟</span>
-<strong>My Courses</strong>
-<small>Assigned Classes</small>
-<i>→</i>
-</a>
-
-<a href="?page=schedule" class="quick-card amber">
-<span class="quick-icon">▦</span>
-<strong>My Schedule</strong>
-<small>Class Timetable</small>
-<i>→</i>
-</a>
-
-<a href="?page=attendance" class="quick-card purple">
-<span class="quick-icon">☑</span>
-<strong>Attendance</strong>
-<small>Mark &amp; View</small>
-<i>→</i>
-</a>
-
-<a href="?page=materials" class="quick-card cyan">
-<span class="quick-icon">▤</span>
-<strong>Study Materials</strong>
-<small>Upload / Access</small>
-<i>→</i>
-</a>
-
-<a href="?page=earnings" class="quick-card pink">
-<span class="quick-icon">▰</span>
-<strong>Earnings</strong>
-<small>View Details</small>
-<i>→</i>
-</a>
-
-</section>
-
-<!-- DASHBOARD GRID -->
-<section class="dashboard-grid">
-
-<article class="panel schedule-panel" id="schedule">
-
-<div class="panel-heading">
-<h2><span>▦</span>Today's Schedule</h2>
-<a href="?page=schedule">View All <b>→</b></a>
-</div>
-
-<div class="schedule-content">
-
-<div class="date-tile">
-<span id="scheduleDay">Today</span>
-<strong id="scheduleDate">--</strong>
-<small id="scheduleMonth">---</small>
-</div>
-
-<div class="timeline" id="todaySchedule">
-<p style="font-size:13px;color:#64748b;">Loading today's classes...</p>
-</div>
-
-</div>
-</article>
-
-<article class="panel attendance-panel" id="attendance">
-
-<div class="panel-heading">
-<h2><span>▥</span>Attendance Overview</h2>
-<button class="select-month" id="monthSelect">This Month⌄</button>
-</div>
-
-<div class="attendance-content">
-
-<div class="donut-wrap">
-<div class="donut"><strong>95%</strong></div>
-<b>Overall Attendance</b>
-</div>
-
-<div class="attendance-legend">
-<p><i class="dot present"></i>Present<b>57</b></p>
-<p><i class="dot absent"></i>Absent<b>2</b></p>
-<p><i class="dot late"></i>Late<b>1</b></p>
-<p><i class="dot leave"></i>Leave<b>1</b></p>
-</div>
-
-<div class="growth">
-<strong>↗ +2%</strong>
-<span>vs Last Month</span>
-<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-
-</div>
-</article>
-
-<article class="panel notifications-panel" id="notifications">
-
-<div class="panel-heading">
-<h2><span>♟</span>Recent Notifications</h2>
-<a href="?page=notifications">View All <b>→</b></a>
-</div>
-
-<div class="notice-list">
-
-<div class="notice">
-<span class="notice-icon blue-icon">⚑</span>
-<div><b>New Announcement</b><p>Parent Meeting on Saturday at 10 AM.</p></div>
-<time>2 hours ago</time>
-</div>
-
-<div class="notice">
-<span class="notice-icon green-icon">✓</span>
-<div><b>Attendance Updated</b><p>Class attendance has been saved.</p></div>
-<time>3 hours ago</time>
-</div>
-
-<div class="notice">
-<span class="notice-icon orange-icon">i</span>
-<div><b>Leave Approved</b><p>Your leave request has been approved.</p></div>
-<time>1 day ago</time>
-</div>
-
-</div>
-</article>
-
-<article class="panel links-panel">
-
-<div class="panel-heading">
-<h2><span>↗</span>Quick Links</h2>
-</div>
-
-<div class="quick-links">
-
-<a href="?page=materials">
-<span>▣</span>
-<b>Upload<br>Materials</b>
-</a>
-
-<a href="?page=leave"><span>☑</span><b>Apply<br>Leave</b></a>
-<a href="?page=support"><span>•••</span><b>Contact<br>Admin</b></a>
-<a href="?page=support"><span>☏</span><b>Get<br>Support</b></a>
-<a href="?page=reports"><span>▥</span><b>View<br>Reports</b></a>
-
-</div>
-</article>
-
-</section>
-
-<footer class="footer">
-<span></span>
-<b>🏆</b>
-<em>Education is the key to a better tomorrow</em>
-<span></span>
-<strong>Cognitive Learning</strong>
-</footer>
-
-</main>
+            <a class="nav-link" href="?page=settings" data-page="Settings">
+                <span class="nav-icon">⚙</span><span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a class="nav-link logout" href="#" id="logoutButton">
+                <span class="nav-icon">⇥</span><span>Logout</span>
+            </a>
+
+            <div class="sidebar-quote">
+                Together<br>for a Brighter<br>Future
+                <span>〰</span>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area" id="dashboard">
+
+        <header class="topbar">
+
+            <button class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation">☰</button>
+
+            <div class="welcome">
+                <span>Welcome Back,</span>
+                <strong data-teacher-name>Teacher</strong>
+                <span class="online"><i></i> Online</span>
+            </div>
+
+            <div class="topbar-spacer"></div>
+
+            <div class="top-meta">
+                <span class="meta-icon">▦</span>
+                <span id="currentDate"></span>
+            </div>
+
+            <div class="top-meta clock">
+                <span class="meta-icon">◷</span>
+                <span id="clock">--:--</span>
+            </div>
+
+            <button class="icon-button notification-button"
+                    aria-label="Notifications"
+                    id="notificationButton">♧<b></b></button>
+
+            <button class="profile-menu" id="profileMenu" aria-label="Teacher profile">
+                <img
+                    id="teacherProfileImage"
+                    src="Image/SR1-removebg-preview.png"
+                    alt="Teacher profile"
+                >
+                <span data-teacher-name>Teacher</span>
+            </button>
+
+        </header>
+
+        <section id="pageWorkspace"
+                 class="panel"
+                 style="display:none; margin:0 0 12px; padding:18px; overflow:auto; flex:1; min-height:0;">
+        </section>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <h1><em>Teacher Portal</em></h1>
+
+                <p class="hero-subtitle">
+                    Empowering Teachers... Inspiring Students...
+                </p>
+
+                <div class="hero-features">
+                    <span><i>✓</i> Manage Your Classes</span>
+                    <span><i>✓</i> Track Attendance</span>
+                    <span><i>✓</i> Share Resources</span>
+                    <span><i>✓</i> Grow Together</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- QUICK CARDS -->
+        <section class="quick-cards" aria-label="Portal shortcuts">
+
+            <a href="?page=profile" class="quick-card blue">
+                <span class="quick-icon">♙</span>
+                <strong>My Profile</strong>
+                <small>View &amp; Update</small>
+                <i>→</i>
+            </a>
+
+            <a href="?page=classes" class="quick-card green">
+                <span class="quick-icon">♟</span>
+                <strong>My Courses</strong>
+                <small>Assigned Classes</small>
+                <i>→</i>
+            </a>
+
+            <a href="?page=schedule" class="quick-card amber">
+                <span class="quick-icon">▦</span>
+                <strong>My Schedule</strong>
+                <small>Class Timetable</small>
+                <i>→</i>
+            </a>
+
+            <a href="?page=attendance" class="quick-card purple">
+                <span class="quick-icon">☑</span>
+                <strong>Attendance</strong>
+                <small>Mark &amp; View</small>
+                <i>→</i>
+            </a>
+
+            <a href="?page=materials" class="quick-card cyan">
+                <span class="quick-icon">▤</span>
+                <strong>Study Materials</strong>
+                <small>Upload / Access</small>
+                <i>→</i>
+            </a>
+
+            <a href="?page=earnings" class="quick-card pink">
+                <span class="quick-icon">▰</span>
+                <strong>Earnings</strong>
+                <small>View Details</small>
+                <i>→</i>
+            </a>
+
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+            <article class="panel schedule-panel" id="schedule">
+
+                <div class="panel-heading">
+                    <h2><span>▦</span>Today's Schedule</h2>
+                    <a href="?page=schedule">View All <b>→</b></a>
+                </div>
+
+                <div class="schedule-content">
+
+                    <div class="date-tile">
+                        <span id="scheduleDay">Today</span>
+                        <strong id="scheduleDate">--</strong>
+                        <small id="scheduleMonth">---</small>
+                    </div>
+
+                    <div class="timeline" id="todaySchedule">
+                        <p style="font-size:13px;color:#64748b;">
+                            Loading today's classes...
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="panel attendance-panel" id="attendance">
+
+                <div class="panel-heading">
+                    <h2><span>▥</span>Attendance Overview</h2>
+                    <button class="select-month" id="monthSelect">
+                        This Month⌄
+                    </button>
+                </div>
+
+                <div class="attendance-content">
+
+                    <div class="donut-wrap">
+                        <div class="donut"><strong>95%</strong></div>
+                        <b>Overall Attendance</b>
+                    </div>
+
+                    <div class="attendance-legend">
+                        <p><i class="dot present"></i>Present<b>57</b></p>
+                        <p><i class="dot absent"></i>Absent<b>2</b></p>
+                        <p><i class="dot late"></i>Late<b>1</b></p>
+                        <p><i class="dot leave"></i>Leave<b>1</b></p>
+                    </div>
+
+                    <div class="growth">
+                        <strong>↗ +2%</strong>
+                        <span>vs Last Month</span>
+                        <div class="bars">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="panel notifications-panel" id="notifications">
+
+                <div class="panel-heading">
+                    <h2><span>♟</span>Recent Notifications</h2>
+                    <a href="?page=notifications">View All <b>→</b></a>
+                </div>
+
+                <div class="notice-list">
+
+                    <div class="notice">
+                        <span class="notice-icon blue-icon">⚑</span>
+                        <div>
+                            <b>New Announcement</b>
+                            <p>Parent Meeting on Saturday at 10 AM.</p>
+                        </div>
+                        <time>2 hours ago</time>
+                    </div>
+
+                    <div class="notice">
+                        <span class="notice-icon green-icon">✓</span>
+                        <div>
+                            <b>Attendance Updated</b>
+                            <p>Class attendance has been saved.</p>
+                        </div>
+                        <time>3 hours ago</time>
+                    </div>
+
+                    <div class="notice">
+                        <span class="notice-icon orange-icon">i</span>
+                        <div>
+                            <b>Leave Approved</b>
+                            <p>Your leave request has been approved.</p>
+                        </div>
+                        <time>1 day ago</time>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="panel links-panel">
+
+                <div class="panel-heading">
+                    <h2><span>↗</span>Quick Links</h2>
+                </div>
+
+                <div class="quick-links">
+
+                    <a href="?page=materials">
+                        <span>▣</span>
+                        <b>Upload<br>Materials</b>
+                    </a>
+
+                    <a href="?page=leave">
+                        <span>☑</span>
+                        <b>Apply<br>Leave</b>
+                    </a>
+
+                    <a href="?page=support">
+                        <span>•••</span>
+                        <b>Contact<br>Admin</b>
+                    </a>
+
+                    <a href="?page=support">
+                        <span>☏</span>
+                        <b>Get<br>Support</b>
+                    </a>
+
+                    <a href="?page=reports">
+                        <span>▥</span>
+                        <b>View<br>Reports</b>
+                    </a>
+
+                </div>
+            </article>
+
+        </section>
+
+        <footer class="footer">
+            <span></span>
+            <b>🏆</b>
+            <em>Education is the key to a better tomorrow</em>
+            <span></span>
+            <strong>Cognitive Learning</strong>
+        </footer>
+
+    </main>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <!-- MY COURSES ACTION MODAL -->
 <div class="modal-overlay" id="actionModal" onclick="closeModalOutside(event)">
-<div class="modal">
+    <div class="modal">
 
-<div class="modal-header">
-<h2 id="modalTitle">Course Action</h2>
-<button class="close-modal" onclick="closeModal()" aria-label="Close">
-<i class="fas fa-times"></i>
-</button>
-</div>
+        <div class="modal-header">
+            <h2 id="modalTitle">Course Action</h2>
+            <button class="close-modal"
+                    onclick="closeModal()"
+                    aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
 
-<div class="modal-body" id="modalBody">
-<p>Select an action to continue.</p>
-</div>
+        <div class="modal-body" id="modalBody">
+            <p>Select an action to continue.</p>
+        </div>
 
-</div>
+    </div>
 </div>
 
 <script>
@@ -3520,19 +3596,15 @@ Together<br>for a Brighter<br>Future
 
 /* =========================================================
    COGNITIVE LEARNING
-   TEACHER PORTAL - COMPLETE HOMEPAGE CONNECTED VERSION
+   COMPLETE TEACHER PORTAL JAVASCRIPT
 
-   LOGIN: HOMEPAGE LOCALSTORAGE
-   DATA: LOCALSTORAGE
-   SERVER: DISABLED
+   HOMEPAGE LOGIN: LOCALSTORAGE
+   PORTAL RECORDS: LOCALSTORAGE
+   BACKEND: HEALTH CHECK + REUSABLE API HELPER
 
-   IFRAME PAGES:
-   1. PROFILE
-   2. COURSES
-   3. SCHEDULE
-   4. ATTENDANCE
-   5. STUDY MATERIALS
-   6. EARNINGS
+   TEACHERS:
+   1. Sir Shariq Rafiq
+   2. Sir Ahemad Javed
 ========================================================= */
 
 
@@ -3541,29 +3613,23 @@ Together<br>for a Brighter<br>Future
 ========================================================= */
 
 const TEACHER_CONFIG = {
-
-    homepage: "index.html",
-    adminDashboard: "Admin Dashboard.html",
-    studentPortal: "Student Portal.html",
-
-    profilePage: "teacher-portfolio.html",
-    classesPage: "classes.html",
-
-    schedulePage: "schedule.html",
-    attendancePage: "attendance.html",
-    materialsPage: "study-material.html",
-    earningsPage: "earnings.html",
+    homepage: "./index.html",
+    adminDashboard: "./Admin Dashboard.html",
+    studentPortal: "./Student Portal.html",
 
     sessionKey: "CLC_USER_SESSION",
     storageKey: "CLC_TEACHER_PORTAL_DATA_V1",
 
+    backendURL: "https://cognitive-learning-backend.vercel.app",
     supportEmail: "cognitivelearning.edu@gmail.com"
-
 };
 
 
-const PAGE_NAMES = {
+/* =========================================================
+   2. PAGE NAMES
+========================================================= */
 
+const PAGE_NAMES = {
     dashboard: "Dashboard",
     profile: "My Profile",
     classes: "My Courses",
@@ -3576,414 +3642,423 @@ const PAGE_NAMES = {
     settings: "Settings",
     support: "Support",
     reports: "Reports"
-
 };
 
-
 const SCHEDULE_GRADES = [
-
     "Cambridge IGCSE",
     "O/Level",
     "AS/Levels",
     "A2/Level"
-
 ];
 
 
 /* =========================================================
-   2. TEACHER ACCOUNTS
+   3. TEACHER ACCOUNTS
 ========================================================= */
 
 const TEACHERS = {
-
     "shariq@cognitive-learning.edu": {
-
         name: "Sir Shariq Rafiq",
         email: "shariq@cognitive-learning.edu",
-
         subjects: [
             "Physics",
             "Chemistry",
             "Computer Science"
         ]
-
-    },
-
-    "shariq@cognitivelearning.com": {
-
-        name: "Sir Shariq Rafiq",
-        email: "shariq@cognitivelearning.com",
-
-        subjects: [
-            "Physics",
-            "Chemistry",
-            "Computer Science"
-        ]
-
     },
 
     "ahemad@cognitivelearning.com": {
-
         name: "Sir Ahemad Javed",
         email: "ahemad@cognitivelearning.com",
-
         subjects: [
             "Mathematics",
             "Physics"
         ]
-
     }
-
 };
 
 
 /* =========================================================
-   3. TEACHER TIMETABLES
+   4. TEACHER PROFILE IMAGES
+
+   IMPORTANT:
+   Put both image files inside public/Image/.
+
+   Change Ahemad's filename here if your actual filename
+   is different.
+========================================================= */
+
+const TEACHER_PROFILE_IMAGES = {
+    "shariq@cognitive-learning.edu": {
+        image: "Image/SR1-removebg-preview.png",
+        alt: "Sir Shariq Rafiq"
+    },
+
+    "ahemad@cognitivelearning.com": {
+        image: "Image/Ahmed  Javaid removebg-preview.png",
+        alt: "Sir Ahemad Javed"
+    }
+};
+
+function displayTeacherProfileImage() {
+    const teacher = getCurrentTeacher();
+    const profileImage = getElement("teacherProfileImage");
+
+    if (!teacher || !profileImage) return;
+
+    const imageDetails = TEACHER_PROFILE_IMAGES[teacher.email];
+
+    if (!imageDetails) {
+        console.warn("No profile image configured for:", teacher.email);
+        return;
+    }
+
+    profileImage.src = imageDetails.image;
+    profileImage.alt = imageDetails.alt;
+
+    profileImage.onerror = function () {
+        console.error("Teacher profile image could not be loaded:", imageDetails.image);
+    };
+}
+
+
+/* =========================================================
+   5. INDIVIDUAL TEACHER PAGE PATHS
+========================================================= */
+
+const TEACHER_PAGES = {
+    "shariq@cognitive-learning.edu": {
+        profile: "./Shariq Pages/shariq-profile.html",
+        classes: "./Shariq Pages/shariq-classes.html",
+        schedule: "./Shariq Pages/shariq-schedule.html",
+        attendance: "./Shariq Pages/shariq-attendance.html",
+        materials: "./Shariq Pages/shariq-study-material.html",
+        earnings: "./Shariq Pages/shariq-earnings.html"
+    },
+
+    "ahemad@cognitivelearning.com": {
+        profile: "./Ahemad Pages/ahemad-profile.html",
+        classes: "./Ahemad Pages/ahemad-classes.html",
+        schedule: "./Ahemad Pages/ahemad-schedule.html",
+        attendance: "./Ahemad Pages/ahemad-attendance.html",
+        materials: "./Ahemad Pages/ahemad-study-material.html",
+        earnings: "./Ahemad Pages/ahemad-earnings.html"
+    }
+};
+
+
+/* =========================================================
+   6. DEFAULT TIMETABLES
 ========================================================= */
 
 const TEACHER_SCHEDULES = {
-
     "shariq@cognitive-learning.edu": [
-
         {
             subject: "Physics",
             days: ["Wednesday", "Friday"],
             time: "06:00 – 07:00 PM",
             tag: "tag-purple"
         },
-
         {
             subject: "Chemistry",
             days: ["Wednesday", "Friday"],
             time: "07:00 – 08:00 PM",
             tag: "tag-green"
         },
-
         {
             subject: "Computer Science",
             days: ["Monday", "Tuesday", "Thursday"],
             time: "07:00 – 08:00 PM",
             tag: "tag-blue"
         }
-
-    ],
-
-    "shariq@cognitivelearning.com": [
-
-        {
-            subject: "Physics",
-            days: ["Wednesday", "Friday"],
-            time: "06:00 – 07:00 PM",
-            tag: "tag-purple"
-        },
-
-        {
-            subject: "Chemistry",
-            days: ["Wednesday", "Friday"],
-            time: "07:00 – 08:00 PM",
-            tag: "tag-green"
-        },
-
-        {
-            subject: "Computer Science",
-            days: ["Monday", "Tuesday", "Thursday"],
-            time: "07:00 – 08:00 PM",
-            tag: "tag-blue"
-        }
-
     ],
 
     "ahemad@cognitivelearning.com": [
-
         {
             subject: "Mathematics",
             days: ["Monday", "Tuesday", "Thursday"],
             time: "06:00 – 07:00 PM",
             tag: "tag-blue"
         },
-
         {
             subject: "Physics",
             days: ["Monday", "Tuesday", "Thursday"],
             time: "03:00 – 04:00 PM",
             tag: "tag-purple"
         }
-
     ]
-
 };
 
 
 /* =========================================================
-   4. GENERAL HELPERS
+   7. GENERAL HELPERS
 ========================================================= */
 
 function getElement(id) {
-
     return document.getElementById(id);
-
 }
-
 
 function val(id) {
-
     return getElement(id)?.value?.trim() || "";
-
 }
 
+function safeArray(value) {
+    return Array.isArray(value) ? value : [];
+}
 
 function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
-
-    }[char]));
-
+    }[character]));
 }
 
-
 function formatDate(date = new Date()) {
-
     return date.toLocaleDateString("en-PK", {
-
         weekday: "short",
         day: "2-digit",
         month: "short",
         year: "numeric"
-
     });
-
 }
-
 
 function getTodayName() {
-
     return new Intl.DateTimeFormat("en-US", {
-
         weekday: "long"
-
     }).format(new Date());
-
 }
 
-
 function showToast(message) {
-
     const toast = getElement("toast");
 
     if (!toast) {
-
-        console.log(message);
+        console.log("[CLC]", message);
         return;
-
     }
 
     toast.textContent = message;
-
     toast.classList.add("show");
 
     clearTimeout(window.teacherToastTimer);
 
     window.teacherToastTimer = setTimeout(() => {
-
         toast.classList.remove("show");
-
     }, 3000);
-
-}
-
-
-function safeArray(value) {
-
-    return Array.isArray(value) ? value : [];
-
 }
 
 
 /* =========================================================
-   5. HOMEPAGE LOGIN CONNECTION
+   8. MODAL FUNCTIONS
+========================================================= */
+
+function closeModal() {
+    getElement("actionModal")?.classList.remove("show");
+}
+
+function closeModalOutside(event) {
+    if (event.target === getElement("actionModal")) {
+        closeModal();
+    }
+}
+
+
+/* =========================================================
+   9. BACKEND CONNECTION
+
+   Preserves your existing backend URL and /api/health.
+   The portal's local records remain in localStorage.
+
+   Your separate study-material page keeps its own
+   /api/study-materials upload/download integration.
+========================================================= */
+
+const CLC_API = {
+    baseURL: TEACHER_CONFIG.backendURL,
+
+    getToken() {
+        const tokenKeys = [
+            "token",
+            "authToken",
+            "accessToken",
+            "teacherToken",
+            "adminToken",
+            "CLC_TOKEN",
+            "jwt"
+        ];
+
+        for (const key of tokenKeys) {
+            const token = localStorage.getItem(key);
+            if (token) return token;
+        }
+
+        return "";
+    },
+
+    async request(path, options = {}) {
+        const headers = new Headers(options.headers || {});
+        headers.set("Accept", "application/json");
+
+        const token = this.getToken();
+
+        if (token) {
+            headers.set("Authorization", `Bearer ${token}`);
+        }
+
+        const response = await fetch(
+            `${this.baseURL}${path}`,
+            {
+                ...options,
+                headers
+            }
+        );
+
+        const contentType = response.headers.get("content-type") || "";
+
+        const result = contentType.includes("application/json")
+            ? await response.json()
+            : await response.text();
+
+        if (!response.ok) {
+            const message =
+                result?.message ||
+                result?.error ||
+                `Request failed: HTTP ${response.status}`;
+
+            throw new Error(message);
+        }
+
+        return result;
+    },
+
+    health() {
+        return this.request("/api/health", {
+            method: "GET"
+        });
+    }
+};
+
+window.CLC_API = CLC_API;
+
+
+/* =========================================================
+   10. HOMEPAGE LOGIN SESSION
 ========================================================= */
 
 function getLoggedInUser() {
-
     try {
-
         let session = localStorage.getItem(
             TEACHER_CONFIG.sessionKey
         );
 
         if (!session) {
-
             session = sessionStorage.getItem(
                 TEACHER_CONFIG.sessionKey
             );
-
         }
 
         if (session) {
-
             const user = JSON.parse(session);
 
-            if (user && user.email) {
-
-                return user;
-
+            if (user?.email) {
+                return {
+                    ...user,
+                    email: String(user.email).trim().toLowerCase()
+                };
             }
-
         }
 
-        const isLoggedIn = localStorage.getItem(
-            "teacherLoggedIn"
-        );
+        // Backward compatibility with older homepage login.
+        const loggedIn = localStorage.getItem("teacherLoggedIn");
+        const email = localStorage.getItem("teacherEmail");
 
-        const email = localStorage.getItem(
-            "teacherEmail"
-        );
-
-        if (isLoggedIn === "true" && email) {
-
-            const normalizedEmail = email
-                .trim()
-                .toLowerCase();
+        if (loggedIn === "true" && email) {
+            const normalizedEmail = email.trim().toLowerCase();
 
             return {
-
                 name: TEACHERS[normalizedEmail]?.name || "Teacher",
-
                 email: normalizedEmail,
-
                 role: "teacher",
-
+                subjects: TEACHERS[normalizedEmail]?.subjects || [],
                 loginTime: new Date().toISOString()
-
             };
-
         }
 
         return null;
 
     } catch (error) {
-
-        console.error("CLC login session error:", error);
-
+        console.error("CLC session error:", error);
         return null;
-
     }
-
 }
 
 
 /* =========================================================
-   6. CURRENT TEACHER
+   11. CURRENT TEACHER
 ========================================================= */
 
 function getCurrentTeacher() {
-
     const user = getLoggedInUser();
 
     if (!user?.email) return null;
 
     const email = user.email.trim().toLowerCase();
-
     const registeredTeacher = TEACHERS[email];
 
     if (!registeredTeacher) return null;
 
     return {
-
         ...registeredTeacher,
         ...user,
-
         name: registeredTeacher.name,
         email,
-
+        role: "teacher",
         subjects: registeredTeacher.subjects
-
     };
-
 }
 
 
 /* =========================================================
-   7. PROTECT TEACHER PORTAL
+   12. PORTAL SECURITY / ROLE CHECK
 ========================================================= */
 
 function protectTeacherPortal() {
-
     const user = getLoggedInUser();
 
     if (!user) {
-
-        window.location.replace(
-            TEACHER_CONFIG.homepage
-        );
-
+        window.location.replace(TEACHER_CONFIG.homepage);
         return false;
-
     }
 
-    const role = String(
-        user.role || "teacher"
-    ).toLowerCase();
+    const role = String(user.role || "teacher").toLowerCase();
 
     if (role === "admin") {
-
-        window.location.replace(
-            TEACHER_CONFIG.adminDashboard
-        );
-
+        window.location.replace(TEACHER_CONFIG.adminDashboard);
         return false;
-
     }
 
     if (role === "student") {
-
-        window.location.replace(
-            TEACHER_CONFIG.studentPortal
-        );
-
+        window.location.replace(TEACHER_CONFIG.studentPortal);
         return false;
-
     }
 
-    if (role !== "teacher") {
-
-        window.location.replace(
-            TEACHER_CONFIG.homepage
-        );
-
-        return false;
-
-    }
-
-    if (!getCurrentTeacher()) {
-
-        alert(
-            "Your teacher account is not registered in Cognitive Learning."
-        );
-
+    if (role !== "teacher" || !getCurrentTeacher()) {
+        alert("Your teacher account is not registered in Cognitive Learning.");
         logoutTeacher(false);
-
         return false;
-
     }
 
     return true;
-
 }
 
 
 /* =========================================================
-   8. DISPLAY TEACHER INFORMATION
+   13. DISPLAY TEACHER INFORMATION
 ========================================================= */
 
 function displayTeacherInformation() {
-
     const teacher = getCurrentTeacher();
 
     if (!teacher) return;
@@ -3991,129 +4066,85 @@ function displayTeacherInformation() {
     document.querySelectorAll(
         "[data-teacher-name], [data-user-name]"
     ).forEach(element => {
-
         element.textContent = teacher.name;
-
     });
 
     document.querySelectorAll(
         "[data-teacher-email], [data-user-email]"
     ).forEach(element => {
-
         element.textContent = teacher.email;
-
     });
 
-    document.querySelectorAll(
-        "[data-user-role]"
-    ).forEach(element => {
-
+    document.querySelectorAll("[data-user-role]").forEach(element => {
         element.textContent = "TEACHER";
-
     });
 
     document.title =
-        teacher.name +
-        " | Cognitive Learning Teacher Portal";
-
+        `${teacher.name} | Cognitive Learning Teacher Portal`;
 }
 
 
 /* =========================================================
-   9. DATE AND CLOCK
+   14. DATE AND CLOCK
 ========================================================= */
 
 function updateDate() {
-
     const element = getElement("currentDate");
 
     if (element) {
-
         element.textContent = formatDate();
-
     }
-
 }
 
-
 function updateClock() {
-
     const element = getElement("clock");
 
     if (!element) return;
 
-    element.textContent = new Date().toLocaleTimeString(
-        "en-PK",
-        {
-
-            hour: "2-digit",
-            minute: "2-digit"
-
-        }
-    );
-
+    element.textContent = new Date().toLocaleTimeString("en-PK", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 }
 
-
 function updateScheduleDate() {
-
     const today = new Date();
 
-    const day = getElement("scheduleDay");
-    const date = getElement("scheduleDate");
-    const month = getElement("scheduleMonth");
-
-    if (day) {
-
-        day.textContent = today.toLocaleDateString(
-            "en-PK",
-            { weekday: "short" }
-        );
-
+    if (getElement("scheduleDay")) {
+        getElement("scheduleDay").textContent =
+            today.toLocaleDateString("en-PK", {
+                weekday: "short"
+            });
     }
 
-    if (date) {
-
-        date.textContent = today.getDate();
-
+    if (getElement("scheduleDate")) {
+        getElement("scheduleDate").textContent = today.getDate();
     }
 
-    if (month) {
-
-        month.textContent = today.toLocaleDateString(
-            "en-PK",
-            { month: "short" }
-        );
-
+    if (getElement("scheduleMonth")) {
+        getElement("scheduleMonth").textContent =
+            today.toLocaleDateString("en-PK", {
+                month: "short"
+            });
     }
-
 }
 
 
 /* =========================================================
-   10. MOBILE SIDEBAR
+   15. MOBILE SIDEBAR
 ========================================================= */
 
 function openSidebar() {
-
     getElement("sidebar")?.classList.add("open");
-
     getElement("sidebarOverlay")?.classList.add("show");
-
 }
-
 
 function closeSidebar() {
-
     getElement("sidebar")?.classList.remove("open");
-
     getElement("sidebarOverlay")?.classList.remove("show");
-
 }
 
-
 function toggleSidebar() {
-
     const sidebar = getElement("sidebar");
 
     if (!sidebar) return;
@@ -4121,142 +4152,124 @@ function toggleSidebar() {
     sidebar.classList.contains("open")
         ? closeSidebar()
         : openSidebar();
-
 }
 
 
 /* =========================================================
-   11. PAGE NAVIGATION
+   16. NAVIGATION
+
+   IMPORTANT FIX:
+   Read the ?page= value from href first.
+   Your existing data-page attributes contain display labels,
+   not the actual page keys. They are kept unchanged.
 ========================================================= */
 
 function currentPage() {
+    const requestedPage =
+        new URLSearchParams(window.location.search).get("page") ||
+        "dashboard";
 
-    const page =
-        new URLSearchParams(location.search).get("page")
-        || "dashboard";
-
-    return PAGE_NAMES[page] ? page : "dashboard";
-
+    return PAGE_NAMES[requestedPage]
+        ? requestedPage
+        : "dashboard";
 }
 
+function getPageFromLink(link) {
+    const href = link.getAttribute("href") || "";
+
+    if (href.includes("?page=")) {
+        try {
+            return new URL(
+                href,
+                window.location.href
+            ).searchParams.get("page") || "";
+        } catch (error) {
+            console.warn("Could not read navigation URL:", error);
+        }
+    }
+
+    return "";
+}
 
 function goPage(page) {
-
     if (!PAGE_NAMES[page]) return;
 
-    const url = new URL(location.href);
-
+    const url = new URL(window.location.href);
     url.searchParams.set("page", page);
 
-    history.pushState({}, "", url);
+    history.pushState({ page }, "", url);
 
     closeSidebar();
-
     renderPage();
-
 }
 
-
 function initializeNavigation() {
-
     document.querySelectorAll(
         ".side-nav .nav-link"
     ).forEach(link => {
+        if (link.dataset.clcNavigationBound === "true") return;
 
-        link.addEventListener("click", function(event) {
+        link.dataset.clcNavigationBound = "true";
 
-            const href = this.getAttribute("href") || "";
-
-            if (!href.includes("?page=")) return;
-
-            const url = new URL(href, location.href);
-
-            const page = url.searchParams.get("page");
+        link.addEventListener("click", event => {
+            const page = getPageFromLink(link);
 
             if (!PAGE_NAMES[page]) return;
 
             event.preventDefault();
-
             goPage(page);
-
         });
-
     });
-
 }
 
-
 function initializeQuickCards() {
-
     document.querySelectorAll(
         ".quick-card, .quick-links a, .panel-heading a"
     ).forEach(link => {
+        if (link.dataset.clcQuickBound === "true") return;
 
-        link.addEventListener("click", function(event) {
+        link.dataset.clcQuickBound = "true";
 
-            const target = this.getAttribute("href");
+        link.addEventListener("click", event => {
+            const page = getPageFromLink(link);
 
-            if (!target || !target.startsWith("#")) return;
+            if (!PAGE_NAMES[page]) return;
 
-            const section = document.querySelector(target);
-
-            if (!section) {
-
-                event.preventDefault();
-
-                showToast(
-                    "This section is not available on the current dashboard."
-                );
-
-            }
-
+            event.preventDefault();
+            goPage(page);
         });
-
     });
-
 }
 
 
 /* =========================================================
-   12. LOGOUT
+   17. LOGOUT
 ========================================================= */
 
 function logoutTeacher(askConfirmation = true) {
-
     if (
         askConfirmation &&
         !confirm("Are you sure you want to log out?")
     ) {
-
         return;
-
     }
 
-    localStorage.removeItem(
-        TEACHER_CONFIG.sessionKey
-    );
-
-    sessionStorage.removeItem(
-        TEACHER_CONFIG.sessionKey
-    );
+    localStorage.removeItem(TEACHER_CONFIG.sessionKey);
+    sessionStorage.removeItem(TEACHER_CONFIG.sessionKey);
 
     localStorage.removeItem("teacherLoggedIn");
-
     localStorage.removeItem("teacherEmail");
+    localStorage.removeItem("CLC_ACTIVE_TEACHER_PAGES");
 
-    window.location.replace(
-        TEACHER_CONFIG.homepage
-    );
-
+    window.location.replace(TEACHER_CONFIG.homepage);
 }
 
 
 /* =========================================================
-   13. TEACHER-SPECIFIC CONTENT
+   18. TEACHER-SPECIFIC PAGE CONTENT
 ========================================================= */
 
 function filterTeacherSections() {
-
     const teacher = getCurrentTeacher();
 
     if (!teacher) return;
@@ -4264,77 +4277,46 @@ function filterTeacherSections() {
     document.querySelectorAll(
         "[data-assigned-teacher-email]"
     ).forEach(element => {
-
         const email = (
-
-            element.getAttribute(
-                "data-assigned-teacher-email"
-            ) || ""
-
+            element.getAttribute("data-assigned-teacher-email") || ""
         ).trim().toLowerCase();
 
         element.hidden = email !== teacher.email;
-
     });
-
 }
 
 
 /* =========================================================
-   14. LOCAL STORAGE DATABASE
+   19. LOCAL PORTAL DATA
 ========================================================= */
 
 function readPortalData() {
-
     try {
-
         const stored = JSON.parse(
-
-            localStorage.getItem(
-                TEACHER_CONFIG.storageKey
-            )
-
+            localStorage.getItem(TEACHER_CONFIG.storageKey) || "{}"
         );
 
-        return stored && typeof stored === "object"
-            ? stored
-            : {};
+        return stored && typeof stored === "object" ? stored : {};
 
     } catch (error) {
-
-        console.error("Portal data error:", error);
-
+        console.error("Portal storage error:", error);
         return {};
-
     }
-
 }
-
 
 function writePortalData(data) {
-
     localStorage.setItem(
-
         TEACHER_CONFIG.storageKey,
-
         JSON.stringify(data)
-
     );
-
 }
-
 
 function teacherKey() {
-
-    return getCurrentTeacher()?.email || "teacher";
-
+    return getCurrentTeacher()?.email || "unknown-teacher";
 }
 
-
 function createDefaultData() {
-
     return {
-
         attendance: [],
         materials: [],
         leave: [],
@@ -4342,435 +4324,283 @@ function createDefaultData() {
         earnings: [],
         notifications: [],
         profile: {}
-
     };
-
 }
 
-
 function scopedData() {
-
     const all = readPortalData();
-
     const key = teacherKey();
-
-    if (!all[key]) {
-
-        all[key] = createDefaultData();
-
-    }
-
     const defaults = createDefaultData();
 
-    all[key] = {
+    if (!all[key]) {
+        all[key] = defaults;
+    }
 
+    all[key] = {
         ...defaults,
         ...all[key]
-
     };
 
     Object.keys(defaults).forEach(itemKey => {
-
         if (
-
             Array.isArray(defaults[itemKey]) &&
             !Array.isArray(all[key][itemKey])
-
         ) {
-
             all[key][itemKey] = [];
-
         }
-
     });
 
     if (
-
         !all[key].profile ||
         typeof all[key].profile !== "object"
-
     ) {
-
         all[key].profile = {};
-
     }
 
     writePortalData(all);
 
     return {
-
         all,
         data: all[key]
-
     };
-
 }
 
-
 function saveScoped(data) {
-
     const state = scopedData();
 
     state.all[teacherKey()] = data;
 
     writePortalData(state.all);
-
 }
 
 
 /* =========================================================
-   15. TABLE HELPER
+   20. TABLE HELPER
 ========================================================= */
 
 function tableOrEmpty(headers, rows, emptyMessage) {
-
     if (!rows.length) {
-
         return `
-
             <div class="empty">
-
-                ${escapeHTML(
-                    emptyMessage || "No records yet."
-                )}
-
+                ${escapeHTML(emptyMessage || "No records yet.")}
             </div>
-
         `;
-
     }
 
     return `
-
         <div class="table-wrap">
-
             <table>
-
                 <thead>
-
                     <tr>
-
-                        ${headers.map(header => `
-
-                            <th>${escapeHTML(header)}</th>
-
-                        `).join("")}
-
+                        ${headers.map(header =>
+                            `<th>${escapeHTML(header)}</th>`
+                        ).join("")}
                     </tr>
-
                 </thead>
-
                 <tbody>
-
                     ${rows.join("")}
-
                 </tbody>
-
             </table>
-
         </div>
-
     `;
-
 }
 
 
 /* =========================================================
-   16. RESPONSIVE IFRAME SYSTEM
+   21. INDIVIDUAL TEACHER IFRAME CONNECTION
 ========================================================= */
 
-/*
-   ALL SIX PAGES USE THIS FUNCTION.
+function renderPortalIframe(page, title) {
+    const teacher = getCurrentTeacher();
 
-   Profile       -> teacher-portfolio.html
-   Courses       -> classes.html
-   Schedule      -> schedule.html
-   Attendance    -> attendance.html
-   Study Material-> study-material.html
-   Earnings      -> earnings.html
+    if (!teacher) {
+        return `<div class="empty">Teacher account not found.</div>`;
+    }
 
-*/
+    const pages = TEACHER_PAGES[teacher.email];
 
-function renderPortalIframe(src, title) {
+    if (!pages || !pages[page]) {
+        console.error(
+            "Missing teacher page:",
+            teacher.email,
+            page
+        );
+
+        return `
+            <div class="empty">
+                This page is not configured for your teacher account.
+            </div>
+        `;
+    }
 
     const iframeURL = new URL(
-        src,
+        pages[page],
         window.location.href
     );
 
-    const teacher = getCurrentTeacher();
-
-    if (teacher) {
-
-        iframeURL.searchParams.set(
-            "teacherEmail",
-            teacher.email
-        );
-
-    }
+    iframeURL.searchParams.set("teacherEmail", teacher.email);
+    iframeURL.searchParams.set("teacherName", teacher.name);
+    iframeURL.searchParams.set(
+        "teacherSubjects",
+        teacher.subjects.join(",")
+    );
 
     return `
-
         <div class="teacher-portfolio-container">
-
             <iframe
-
+                id="teacherPageFrame"
                 class="teacher-portfolio-frame"
-
                 src="${escapeHTML(iframeURL.href)}"
-
                 title="${escapeHTML(title)}"
-
                 loading="eager"
-
                 allow="fullscreen"
-
-                referrerpolicy="strict-origin-when-cross-origin"
-
-            ></iframe>
-
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
         </div>
-
     `;
-
 }
 
 
 /* =========================================================
-   17. PAGE HEADERS
+   22. PAGE HEADER
 ========================================================= */
 
-function pageHeader(page, description) {
-
+function pageHeader(page, description = "") {
     const banners = {
-
         profile: [
-
             "Meet the Educator Behind Every Success",
-
             "Your professional teaching profile, expertise and account details.",
-
             "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1400&q=80",
-
             "Profile & identity"
-
         ],
 
         schedule: [
-
             "A Smarter Way to Plan Your Week",
-
             "Keep your lessons, time slots and subjects in one clear timetable.",
-
             "https://images.unsplash.com/photo-1506784983877-45594ffd0bce?auto=format&fit=crop&w=1400&q=80",
-
             "Weekly timetable"
-
         ],
 
         attendance: [
-
             "Every Student. Every Lesson.",
-
             "Record attendance and keep a clear view of student participation.",
-
             "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=80",
-
             "Attendance tracking"
-
         ],
 
         materials: [
-
             "Your Classroom, Beyond the Classroom",
-
             "Build a useful library of notes, lessons, videos and practice resources.",
-
             "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=80",
-
             "Learning resources"
-
         ],
 
         leave: [
-
             "Take Care of Yourself, Too",
-
             "Submit leave requests and keep your teaching schedule organised.",
-
             "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80",
-
             "Leave management"
-
         ],
 
         earnings: [
-
             "Your Work. Your Progress.",
-
             "Keep a personal record of teaching payments and monthly entries.",
-
             "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
-
             "Earnings overview"
-
         ],
 
         notifications: [
-
             "Stay Connected with Your Campus",
-
             "Important reminders and updates, gathered in one place.",
-
             "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
-
             "Portal updates"
-
         ],
 
         settings: [
-
             "Make Your Workspace Yours",
-
             "Manage your portal preferences and keep your records organised.",
-
             "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80",
-
             "Personal settings"
-
         ],
 
         support: [
-
             "We're Here to Help You Succeed",
-
             "Reach the administration team and get help with your portal.",
-
             "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80",
-
             "Teacher support"
-
         ],
 
         reports: [
-
             "A Clear View of Your Teaching Activity",
-
             "Review your saved records and export your teacher portal data.",
-
             "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-
             "Activity reports"
-
         ]
-
     };
 
     const banner = banners[page] || [
-
         PAGE_NAMES[page] || "Teacher Portal",
-
         description || "Manage your teaching activities.",
-
         "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80",
-
         "Cognitive Learning"
-
     ];
 
     return `
-
         <section class="lms-banner"
-
             style="--banner-image:url('${banner[2]}')">
 
             <div class="banner-copy">
-
                 <div class="eyebrow">
-
                     COGNITIVE LEARNING · TEACHER PORTAL
-
                 </div>
 
                 <h1>${escapeHTML(banner[0])}</h1>
-
                 <p>${escapeHTML(banner[1])}</p>
 
                 <span class="banner-chip">
-
                     ${escapeHTML(banner[3])}
-
                 </span>
-
             </div>
 
             <img
-
                 class="banner-art"
-
                 src="${escapeHTML(banner[2])}"
-
                 alt="Education and teaching"
-
-                loading="lazy"
-
-            >
-
+                loading="lazy">
         </section>
-
     `;
-
 }
 
 
 /* =========================================================
-   18. TODAY'S CLASSES
+   23. TODAY'S CLASSES
 ========================================================= */
 
 function getTodaysSchedule() {
-
-    const saved = safeArray(
-        scopedData().data.schedule
-    );
-
+    const saved = safeArray(scopedData().data.schedule);
     const today = getTodayName();
 
-    const assigned =
-        TEACHER_SCHEDULES[teacherKey()] || [];
+    const assigned = TEACHER_SCHEDULES[teacherKey()] || [];
 
     const schedule = saved.length
         ? saved
         : assigned.map(item => ({
-
-            subject: item.subject,
-            days: item.days,
-            time: item.time,
-            tag: item.tag,
+            ...item,
             grade: "All assigned grades"
-
         }));
 
     return schedule
-
         .filter(item =>
-
             item.day === today ||
             safeArray(item.days).includes(today)
-
         )
-
         .map(item => ({
-
             ...item,
             day: today
-
         }));
-
 }
 
-
 function displayTodaysClasses() {
-
     const timeline = getElement("todaySchedule");
 
     if (!timeline) return;
@@ -4778,200 +4608,123 @@ function displayTodaysClasses() {
     const entries = getTodaysSchedule();
 
     if (!entries.length) {
-
         timeline.innerHTML = `
-
             <p style="font-size:13px;color:#64748b;">
-
                 No classes scheduled for today.
-
             </p>
-
         `;
 
         return;
-
     }
 
     timeline.innerHTML = entries.map(item => `
-
         <div class="timeline-item">
-
             <i></i>
 
             <div>
-
-                <strong>
-
-                    ${escapeHTML(
-                        item.time || "Time not set"
-                    )}
-
-                </strong>
-
-                <b>
-
-                    ${escapeHTML(
-                        item.subject || "Class"
-                    )}
-
-                </b>
-
-                <small>
-
-                    ${escapeHTML(item.grade || "")}
-
-                </small>
-
+                <strong>${escapeHTML(item.time || "Time not set")}</strong>
+                <b>${escapeHTML(item.subject || "Class")}</b>
+                <small>${escapeHTML(item.grade || "")}</small>
             </div>
 
-            <span class="class-tag ${escapeHTML(
-                item.tag || "tag-blue"
-            )}">
-
-                ${escapeHTML(
-                    item.subject || "Class"
-                )}
-
+            <span class="class-tag ${escapeHTML(item.tag || "tag-blue")}">
+                ${escapeHTML(item.subject || "Class")}
             </span>
-
         </div>
-
     `).join("");
-
 }
 
 
 /* =========================================================
-   19. DASHBOARD
+   24. DASHBOARD
 ========================================================= */
 
 function updateDashboardFromStorage() {
-
     const data = scopedData().data;
 
     displayTodaysClasses();
 
     const records = safeArray(data.attendance);
 
-    const count = status =>
+    const count = status => records.filter(item =>
+        String(item.status || "").toLowerCase() ===
+        status.toLowerCase()
+    ).length;
 
-        records.filter(item =>
-            item.status === status
-        ).length;
+    const presentCount = count("Present");
 
     const rate = records.length
-
-        ? Math.round(
-            count("Present") / records.length * 100
-        )
-
+        ? Math.round(presentCount / records.length * 100)
         : 0;
 
-    const donut = document.querySelector(
-        ".donut strong"
-    );
+    const donut = document.querySelector(".donut strong");
 
     if (donut) {
-
-        donut.textContent = rate + "%";
-
+        donut.textContent = `${rate}%`;
     }
 
-    const legend = document.querySelector(
-        ".attendance-legend"
-    );
+    const legend = document.querySelector(".attendance-legend");
 
     if (legend) {
-
         legend.innerHTML = [
-
             ["Present", "present"],
             ["Absent", "absent"],
             ["Late", "late"],
             ["Leave", "leave"]
-
         ].map(([label, cssClass]) => `
-
             <p>
-
                 <i class="dot ${cssClass}"></i>
-
                 ${label}
-
                 <b>${count(label)}</b>
-
             </p>
-
         `).join("");
-
     }
 
     const metricValues = {
-
-        "[data-total-classes]":
-            getTodaysSchedule().length,
-
-        "[data-total-attendance]":
-            records.length,
-
-        "[data-total-materials]":
-            data.materials.length,
-
-        "[data-total-leaves]":
-            data.leave.length
-
+        "[data-total-classes]": getTodaysSchedule().length,
+        "[data-total-attendance]": records.length,
+        "[data-total-materials]": data.materials.length,
+        "[data-total-leaves]": data.leave.length
     };
 
-    Object.entries(metricValues).forEach(
-        ([selector, value]) => {
-
-            document.querySelectorAll(selector).forEach(
-                element => {
-
-                    element.textContent = value;
-
-                }
-            );
-
-        }
-    );
-
+    Object.entries(metricValues).forEach(([selector, value]) => {
+        document.querySelectorAll(selector).forEach(element => {
+            element.textContent = value;
+        });
+    });
 }
 
 
 /* =========================================================
-   20. RENDER PAGE
+   25. RENDER PAGE
 ========================================================= */
 
 function renderPage() {
-
     if (!getCurrentTeacher()) return;
 
     const page = currentPage();
-
     const workspace = getElement("pageWorkspace");
 
-    if (!workspace) return;
+    if (!workspace) {
+        console.error(
+            'Teacher Portal HTML is missing id="pageWorkspace".'
+        );
 
-    const dashboardElements = [
+        return;
+    }
 
+    const dashboardSelectors = [
         ".hero",
         ".quick-cards",
         ".dashboard-grid",
         ".footer"
-
     ];
 
-    dashboardElements.forEach(selector => {
-
+    dashboardSelectors.forEach(selector => {
         document.querySelectorAll(selector).forEach(element => {
-
             element.style.display =
                 page === "dashboard" ? "" : "none";
-
         });
-
     });
 
     workspace.style.display =
@@ -4980,531 +4733,299 @@ function renderPage() {
     document.querySelectorAll(
         ".side-nav .nav-link"
     ).forEach(link => {
-
-        const href = link.getAttribute("href") || "";
-
-        const linkPage = new URL(
-            href,
-            location.href
-        ).searchParams.get("page");
+        const linkPage = getPageFromLink(link);
 
         link.classList.toggle(
             "active",
             linkPage === page
         );
-
     });
 
     if (page === "dashboard") {
-
         updateDashboardFromStorage();
-
         return;
-
     }
 
     const teacher = getCurrentTeacher();
-
     const data = scopedData().data;
 
     let html = "";
 
-
-    /* =====================================================
-       IFRAME PAGES
-    ===================================================== */
-
     switch (page) {
-
         case "profile":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.profilePage,
-
-                "CLC Teacher Portfolio"
-
+                "profile",
+                "CLC Teacher Profile"
             );
-
             break;
-
 
         case "classes":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.classesPage,
-
+                "classes",
                 "CLC Teacher Courses"
-
             );
-
             break;
-
 
         case "schedule":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.schedulePage,
-
+                "schedule",
                 "CLC Teacher Schedule"
-
             );
-
             break;
-
 
         case "attendance":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.attendancePage,
-
+                "attendance",
                 "CLC Teacher Attendance"
-
             );
-
             break;
-
 
         case "materials":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.materialsPage,
-
+                "materials",
                 "CLC Teacher Study Materials"
-
             );
-
             break;
-
 
         case "earnings":
-
             html = renderPortalIframe(
-
-                TEACHER_CONFIG.earningsPage,
-
+                "earnings",
                 "CLC Teacher Earnings"
-
             );
-
             break;
 
-
-        /* =================================================
-           LEAVE REQUESTS
-        ================================================= */
-
         case "leave":
-
             html = pageHeader(page) + `
-
                 <div class="page-card">
-
                     <h3>Apply for Leave</h3>
 
                     <div class="form-row">
-
                         <div>
-
-                            <label>From</label>
-
+                            <label for="lvFrom">From</label>
                             <input id="lvFrom" type="date">
-
                         </div>
 
                         <div>
-
-                            <label>To</label>
-
+                            <label for="lvTo">To</label>
                             <input id="lvTo" type="date">
-
                         </div>
-
                     </div>
 
-                    <label>Reason</label>
-
+                    <label for="lvReason">Reason</label>
                     <textarea id="lvReason"
-
-                        placeholder="Write your reason">
-
-                    </textarea>
+                        placeholder="Write your reason"></textarea>
 
                     <button id="submitLeaveButton" type="button">
-
                         Submit Request
-
                     </button>
-
                 </div>
 
                 <div class="page-card">
-
                     <h3>My Leave Requests</h3>
-
                     <div id="leaveList"></div>
-
                 </div>
-
             `;
-
             break;
 
-
-        /* =================================================
-           NOTIFICATIONS
-        ================================================= */
-
         case "notifications":
-
             html = pageHeader(page) + `
-
                 <div class="page-card">
-
                     <h3>Notifications</h3>
 
                     <div id="notificationList"></div>
 
                     <div class="action-row">
-
-                        <button
-                            class="secondary"
-                            id="addReminderButton">
-
+                        <button class="secondary"
+                                id="addReminderButton">
                             Add Reminder
-
                         </button>
 
-                        <button
-                            class="secondary"
-                            id="markReadButton">
-
+                        <button class="secondary"
+                                id="markReadButton">
                             Mark All Read
-
                         </button>
-
                     </div>
-
                 </div>
-
             `;
-
             break;
 
-
-        /* =================================================
-           SETTINGS
-        ================================================= */
-
         case "settings":
-
             html = pageHeader(page) + `
-
                 <div class="page-grid">
 
                     <div class="page-card">
-
                         <h3>Portal Preferences</h3>
 
-                        <label>Display Name</label>
-
+                        <label for="stName">Display Name</label>
                         <input id="stName"
+                            value="${escapeHTML(data.profile.displayName || teacher.name)}">
 
-                            value="${escapeHTML(
-                                data.profile.displayName ||
-                                teacher.name
-                            )}">
-
-                        <label>Default Grade</label>
-
+                        <label for="stGrade">Default Grade</label>
                         <select id="stGrade">
-
                             ${SCHEDULE_GRADES.map(grade => `
-
-                                <option
-
-                                    value="${escapeHTML(grade)}"
-
-                                    ${data.profile.defaultGrade === grade
-                                        ? "selected"
-                                        : ""
-                                    }>
-
+                                <option value="${escapeHTML(grade)}"
+                                    ${data.profile.defaultGrade === grade ? "selected" : ""}>
                                     ${escapeHTML(grade)}
-
                                 </option>
-
                             `).join("")}
-
                         </select>
 
-                        <button
-                            id="saveSettingsButton"
-                            type="button">
-
+                        <button id="saveSettingsButton" type="button">
                             Save Settings
-
                         </button>
-
                     </div>
 
                     <div class="page-card">
-
                         <h3>Data Management</h3>
 
                         <p class="field-help">
-
-                            Records are stored locally in this browser.
-
+                            These portal records are stored locally in this browser.
                         </p>
 
-                        <button
-                            class="secondary"
-                            id="exportDataButton">
-
+                        <button class="secondary"
+                                id="exportDataButton">
                             Export My Data
-
                         </button>
 
-                        <button
-                            class="danger"
-                            id="clearDataButton">
-
+                        <button class="danger"
+                                id="clearDataButton">
                             Clear My Portal Data
-
                         </button>
-
                     </div>
 
                 </div>
-
             `;
-
             break;
 
-
-        /* =================================================
-           SUPPORT
-        ================================================= */
-
         case "support":
-
             html = pageHeader(page) + `
-
                 <div class="page-grid">
 
                     <div class="page-card">
-
                         <h3>Contact Administration</h3>
 
-                        <label>Subject</label>
-
-                        <input
-                            id="spSubject"
+                        <label for="spSubject">Subject</label>
+                        <input id="spSubject"
                             placeholder="How can we help?">
 
-                        <label>Message</label>
+                        <label for="spMessage">Message</label>
+                        <textarea id="spMessage"
+                            placeholder="Describe your issue"></textarea>
 
-                        <textarea
-                            id="spMessage"
-                            placeholder="Describe your issue">
-                        </textarea>
-
-                        <button
-                            id="supportButton"
-                            type="button">
-
+                        <button id="supportButton" type="button">
                             Prepare Email
-
                         </button>
-
                     </div>
 
                     <div class="page-card">
-
                         <h3>Quick Help</h3>
-
                         <p>• Manage assigned subjects through My Courses.</p>
-
                         <p>• Record attendance through Attendance.</p>
-
                         <p>• Submit leave requests through Leave Requests.</p>
-
                         <p>• Access resources through Study Materials.</p>
-
                     </div>
 
                 </div>
-
             `;
-
             break;
 
-
-        /* =================================================
-           REPORTS
-        ================================================= */
-
         case "reports":
-
             html = pageHeader(page) + `
-
                 <div class="metric-grid">
 
                     <div class="metric">
-
                         <b>${data.attendance.length}</b>
-
                         <span>Attendance Records</span>
-
                     </div>
 
                     <div class="metric">
-
                         <b>${data.materials.length}</b>
-
                         <span>Material Records</span>
-
                     </div>
 
                     <div class="metric">
-
                         <b>${data.schedule.length}</b>
-
                         <span>Schedule Entries</span>
-
                     </div>
 
                     <div class="metric">
-
                         <b>${data.leave.length}</b>
-
                         <span>Leave Requests</span>
-
                     </div>
 
                 </div>
 
                 <div class="page-card">
-
                     <h3>Export My Report</h3>
-
-                    <button
-                        id="downloadReportButton"
-                        type="button">
-
+                    <button id="downloadReportButton" type="button">
                         Download Report
-
                     </button>
-
                 </div>
-
             `;
-
             break;
 
+        default:
+            html = `<div class="empty">Page not found.</div>`;
     }
-
 
     workspace.innerHTML = html;
 
     initializeWorkspaceButtons();
 
     if (page === "leave") {
-
         renderLeave();
-
     }
 
     if (page === "notifications") {
-
         renderNotifications();
-
     }
-
 }
 
 
 /* =========================================================
-   21. WORKSPACE BUTTONS
+   26. WORKSPACE BUTTONS
 ========================================================= */
 
 function initializeWorkspaceButtons() {
-
     const buttons = {
-
         submitLeaveButton: addLeave,
 
         addReminderButton: () => addPortalNotice(
-
             "Reminder",
-
             "Please review your class schedule."
-
         ),
 
         markReadButton: markNoticesRead,
-
         saveSettingsButton: saveSettings,
-
         exportDataButton: exportTeacherData,
-
         downloadReportButton: exportTeacherData,
-
         clearDataButton: clearTeacherData,
-
         supportButton: sendSupport
-
     };
 
-    Object.entries(buttons).forEach(
-        ([id, callback]) => {
-
-            getElement(id)?.addEventListener(
-                "click",
-                callback
-            );
-
-        }
-    );
-
+    Object.entries(buttons).forEach(([id, callback]) => {
+        getElement(id)?.addEventListener("click", callback);
+    });
 }
 
 
 /* =========================================================
-   22. SCHEDULE FUNCTIONS
-   PRESERVED FOR DASHBOARD / OTHER FEATURES
+   27. SCHEDULE FUNCTIONS
 ========================================================= */
 
 function addSchedule() {
-
     const data = scopedData().data;
 
     const record = {
-
         day: val("scDay"),
         subject: val("scSubject"),
         grade: val("scGrade"),
         time: val("scTime")
-
     };
 
-    if (
-        !record.day ||
-        !record.subject ||
-        !record.time
-    ) {
-
-        showToast(
-            "Please complete all schedule details."
-        );
-
+    if (!record.day || !record.subject || !record.time) {
+        showToast("Please complete all schedule details.");
         return;
-
     }
 
     data.schedule.push(record);
@@ -5512,110 +5033,70 @@ function addSchedule() {
     saveScoped(data);
 
     renderSchedule();
-
     displayTodaysClasses();
-
     updateDashboardFromStorage();
 
     showToast("Schedule entry saved.");
-
 }
 
-
 function renderSchedule() {
-
     const data = scopedData().data;
-
     const element = getElement("scheduleList");
 
     if (!element) return;
 
-    const assigned =
-        TEACHER_SCHEDULES[teacherKey()] || [];
+    const assigned = TEACHER_SCHEDULES[teacherKey()] || [];
 
     const rows = [
-
         ...assigned.map(item => `
-
             <tr>
-
-                <td>${escapeHTML(
-                    item.days.join(", ")
-                )}</td>
-
+                <td>${escapeHTML(item.days.join(", "))}</td>
                 <td>${escapeHTML(item.time)}</td>
-
                 <td>${escapeHTML(item.subject)}</td>
-
                 <td>Assigned timetable</td>
-
             </tr>
-
         `),
 
         ...data.schedule.map(item => `
-
             <tr>
-
                 <td>${escapeHTML(item.day)}</td>
-
                 <td>${escapeHTML(item.time)}</td>
-
                 <td>${escapeHTML(item.subject)}</td>
-
                 <td>${escapeHTML(item.grade)}</td>
-
             </tr>
-
         `)
-
     ];
 
     element.innerHTML = tableOrEmpty(
-
         ["Day", "Time", "Subject", "Grade"],
-
         rows,
-
         "No schedule entries yet."
-
     );
-
 }
 
 
 /* =========================================================
-   23. ATTENDANCE FUNCTIONS
+   28. ATTENDANCE FUNCTIONS
 ========================================================= */
 
 function addAttendance() {
-
     const data = scopedData().data;
 
     const record = {
-
         className: val("atClass"),
         date: val("atDate"),
         student: val("atStudent"),
         status: val("atStatus")
-
     };
 
     if (
-
         !record.className ||
         !record.date ||
         !record.student ||
         !record.status
-
     ) {
-
-        showToast(
-            "Please complete all attendance fields."
-        );
-
+        showToast("Please complete all attendance fields.");
         return;
-
     }
 
     data.attendance.push(record);
@@ -5623,165 +5104,106 @@ function addAttendance() {
     saveScoped(data);
 
     renderAttendance();
-
     updateDashboardFromStorage();
 
-    showToast("Attendance saved.");
-
+    showToast("Attendance saved locally.");
 }
 
-
 function renderAttendance() {
-
     const data = scopedData().data;
-
     const element = getElement("attendanceList");
 
     if (!element) return;
 
-    const count = status =>
-
-        data.attendance.filter(item =>
-
-            item.status === status
-
-        ).length;
+    const count = status => data.attendance.filter(item =>
+        String(item.status).toLowerCase() === status.toLowerCase()
+    ).length;
 
     if (getElement("attTotal")) {
-
         getElement("attTotal").textContent =
             data.attendance.length;
-
     }
 
     if (getElement("attPresent")) {
-
         getElement("attPresent").textContent =
             count("Present");
-
     }
 
     if (getElement("attAbsent")) {
-
         getElement("attAbsent").textContent =
             count("Absent");
-
     }
 
     if (getElement("attRate")) {
+        const rate = data.attendance.length
+            ? Math.round(
+                count("Present") / data.attendance.length * 100
+            )
+            : 0;
 
-        getElement("attRate").textContent =
-
-            (data.attendance.length
-
-                ? Math.round(
-
-                    count("Present") /
-                    data.attendance.length * 100
-
-                )
-
-                : 0
-
-            ) + "%";
-
+        getElement("attRate").textContent = `${rate}%`;
     }
 
     element.innerHTML = tableOrEmpty(
-
         ["Date", "Class", "Student", "Status"],
 
         data.attendance.map(item => `
-
             <tr>
-
                 <td>${escapeHTML(item.date)}</td>
-
                 <td>${escapeHTML(item.className)}</td>
-
                 <td>${escapeHTML(item.student)}</td>
-
                 <td>
-
                     <span class="pill">
-
                         ${escapeHTML(item.status)}
-
                     </span>
-
                 </td>
-
             </tr>
-
         `),
 
         "No attendance recorded yet."
-
     );
-
 }
 
 
 /* =========================================================
-   24. STUDY MATERIAL FUNCTIONS
+   29. STUDY MATERIAL RECORD FUNCTIONS
+
+   Your separate study-material page retains its existing
+   /api/study-materials upload/download functionality.
+
+   These functions are only for optional local records.
 ========================================================= */
 
 function addMaterial() {
-
     const data = scopedData().data;
-
     const url = val("mtUrl");
 
     if (url) {
-
         try {
-
             const parsed = new URL(url);
 
-            if (
-                !["http:", "https:"].includes(
-                    parsed.protocol
-                )
-            ) {
-
+            if (!["http:", "https:"].includes(parsed.protocol)) {
                 throw new Error("Invalid protocol");
-
             }
 
         } catch {
-
-            showToast(
-                "Please enter a valid HTTP or HTTPS URL."
-            );
-
+            showToast("Please enter a valid HTTP or HTTPS URL.");
             return;
-
         }
-
     }
 
     const material = {
-
         grade: val("mtGrade"),
-
         subject: val("mtSubject"),
-
         type: val("mtType"),
-
         title: val("mtTitle"),
-
         url,
-
         date: new Date().toISOString().slice(0, 10)
-
     };
 
     if (!material.title) {
-
         showToast("Enter a material title.");
-
         return;
-
     }
 
     data.materials.push(material);
@@ -5789,482 +5211,292 @@ function addMaterial() {
     saveScoped(data);
 
     renderMaterials();
-
     updateDashboardFromStorage();
 
-    showToast("Material record saved.");
-
+    showToast("Material record saved locally.");
 }
 
-
 function renderMaterials() {
-
     const data = scopedData().data;
-
     const element = getElement("materialList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
-
         ["Title", "Grade", "Subject", "Type", "Resource"],
 
         data.materials.map(item => `
-
             <tr>
-
                 <td>${escapeHTML(item.title)}</td>
-
                 <td>${escapeHTML(item.grade)}</td>
-
                 <td>${escapeHTML(item.subject)}</td>
-
                 <td>${escapeHTML(item.type)}</td>
-
                 <td>
-
                     ${item.url
-
-                        ? `
-
-                            <a
-
-                                target="_blank"
-
-                                rel="noopener noreferrer"
-
-                                href="${escapeHTML(item.url)}">
-
-                                Open
-
-                            </a>
-
-                        `
-
+                        ? `<a target="_blank"
+                              rel="noopener noreferrer"
+                              href="${escapeHTML(item.url)}">Open</a>`
                         : "—"
-
                     }
-
                 </td>
-
             </tr>
-
         `),
 
         "No material records."
-
     );
-
 }
 
 
 /* =========================================================
-   25. LEAVE REQUESTS
+   30. LEAVE REQUESTS
 ========================================================= */
 
 function addLeave() {
-
     const data = scopedData().data;
 
     const from = val("lvFrom");
-
     const to = val("lvTo");
-
     const reason = val("lvReason");
 
     if (!from || !to || !reason) {
-
-        showToast(
-            "Complete the leave form first."
-        );
-
+        showToast("Complete the leave form first.");
         return;
-
     }
 
     if (to < from) {
-
-        showToast(
-            "The end date cannot be before the start date."
-        );
-
+        showToast("The end date cannot be before the start date.");
         return;
-
     }
 
     data.leave.push({
-
         from,
         to,
         reason,
-
         status: "Pending",
-
         createdAt: new Date().toISOString()
-
     });
 
     saveScoped(data);
 
     renderLeave();
-
     updateDashboardFromStorage();
 
-    showToast(
-        "Leave request saved as Pending."
-    );
-
+    showToast("Leave request saved as Pending.");
 }
 
-
 function renderLeave() {
-
     const data = scopedData().data;
-
     const element = getElement("leaveList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
-
         ["From", "To", "Reason", "Status"],
 
         data.leave.map(item => `
-
             <tr>
-
                 <td>${escapeHTML(item.from)}</td>
-
                 <td>${escapeHTML(item.to)}</td>
-
                 <td>${escapeHTML(item.reason)}</td>
-
                 <td>
-
                     <span class="pill">
-
                         ${escapeHTML(item.status)}
-
                     </span>
-
                 </td>
-
             </tr>
-
         `),
 
         "No leave requests submitted."
-
     );
-
 }
 
 
 /* =========================================================
-   26. EARNINGS FUNCTIONS
+   31. EARNINGS FUNCTIONS
 ========================================================= */
 
 function addEarning() {
-
     const data = scopedData().data;
-
     const amount = Number(val("erAmount"));
 
     if (
-
         !val("erDesc") ||
         !val("erDate") ||
         !Number.isFinite(amount) ||
         amount <= 0
-
     ) {
-
-        showToast(
-            "Enter a valid date, description and amount."
-        );
-
+        showToast("Enter a valid date, description and amount.");
         return;
-
     }
 
     data.earnings.push({
-
         description: val("erDesc"),
-
         amount,
-
         date: val("erDate")
-
     });
 
     saveScoped(data);
-
     renderEarnings();
 
-    showToast("Payment record saved.");
-
+    showToast("Payment record saved locally.");
 }
 
-
 function renderEarnings() {
-
     const data = scopedData().data;
-
     const element = getElement("earningList");
 
     if (!element) return;
 
     element.innerHTML = tableOrEmpty(
-
         ["Date", "Description", "Amount (PKR)"],
 
         data.earnings.map(item => `
-
             <tr>
-
                 <td>${escapeHTML(item.date)}</td>
-
                 <td>${escapeHTML(item.description)}</td>
-
-                <td>
-
-                    ${Number(item.amount).toLocaleString(
-                        "en-PK"
-                    )}
-
-                </td>
-
+                <td>${Number(item.amount).toLocaleString("en-PK")}</td>
             </tr>
-
         `),
 
         "No payment entries recorded."
-
     );
-
 }
 
 
 /* =========================================================
-   27. NOTIFICATIONS
+   32. NOTIFICATIONS
 ========================================================= */
 
 function addPortalNotice(title, message) {
-
     const data = scopedData().data;
 
     data.notifications.unshift({
-
         title,
-
         message,
-
         date: new Date().toLocaleString("en-PK"),
-
         read: false
-
     });
 
     saveScoped(data);
-
     renderNotifications();
 
     showToast("Notification added.");
-
 }
 
-
 function renderNotifications() {
-
     const data = scopedData().data;
-
     const element = getElement("notificationList");
 
     if (!element) return;
 
     element.innerHTML = data.notifications.length
-
         ? data.notifications.map(item => `
-
             <div class="notice-row">
-
                 <span class="notice-icon blue-icon">i</span>
 
                 <div>
-
                     <b>${escapeHTML(item.title)}</b>
-
                     <p>${escapeHTML(item.message)}</p>
-
                     <small>
-
                         ${escapeHTML(item.date)}
-
-                        ·
-
-                        ${item.read ? "Read" : "Unread"}
-
+                        · ${item.read ? "Read" : "Unread"}
                     </small>
-
                 </div>
-
             </div>
-
         `).join("")
-
-        : `
-
-            <div class="empty">
-
-                No saved notifications yet.
-
-            </div>
-
-        `;
-
+        : `<div class="empty">No saved notifications yet.</div>`;
 }
 
-
 function markNoticesRead() {
-
     const data = scopedData().data;
 
     data.notifications.forEach(item => {
-
         item.read = true;
-
     });
 
     saveScoped(data);
-
     renderNotifications();
 
-    showToast(
-        "Notifications marked as read."
-    );
-
+    showToast("Notifications marked as read.");
 }
 
 
 /* =========================================================
-   28. PROFILE
+   33. PROFILE AND SETTINGS
 ========================================================= */
 
 function saveProfile() {
-
     const data = scopedData().data;
 
     data.profile = {
-
         ...data.profile,
-
         displayName: val("pfName"),
-
         phone: val("pfPhone"),
-
         qualification: val("pfQualification"),
-
         subjects: val("pfSubjects"),
-
         bio: val("pfBio")
-
     };
 
     saveScoped(data);
 
-    showToast(
-        "Profile saved in this browser."
-    );
-
+    showToast("Profile saved locally.");
 }
 
-
-/* =========================================================
-   29. SETTINGS
-========================================================= */
-
 function saveSettings() {
-
     const data = scopedData().data;
 
     data.profile = data.profile || {};
-
     data.profile.displayName = val("stName");
-
     data.profile.defaultGrade = val("stGrade");
 
     saveScoped(data);
-
     displayTeacherInformation();
 
     showToast("Settings saved.");
-
 }
 
 
 /* =========================================================
-   30. EXPORT DATA
+   34. EXPORT DATA
 ========================================================= */
 
 function exportTeacherData() {
-
     const data = scopedData().data;
 
     const exportObject = {
-
         teacher: getCurrentTeacher(),
-
         exportedAt: new Date().toISOString(),
-
         portalData: data
-
     };
 
     const blob = new Blob(
-
         [JSON.stringify(exportObject, null, 2)],
-
         { type: "application/json" }
-
     );
 
     const url = URL.createObjectURL(blob);
-
     const anchor = document.createElement("a");
 
     anchor.href = url;
-
     anchor.download = "clc-teacher-portal-data.json";
 
     document.body.appendChild(anchor);
-
     anchor.click();
-
     anchor.remove();
 
-    setTimeout(() => {
-
-        URL.revokeObjectURL(url);
-
-    }, 1000);
-
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 
 /* =========================================================
-   31. CLEAR TEACHER DATA
+   35. CLEAR TEACHER DATA
 ========================================================= */
 
 function clearTeacherData() {
-
     if (!confirm(
-
-        "Clear all portal records saved for this teacher?"
-
+        "Clear all portal records saved for this teacher in this browser?"
     )) {
-
         return;
-
     }
 
     const all = readPortalData();
@@ -6274,287 +5506,207 @@ function clearTeacherData() {
     writePortalData(all);
 
     renderPage();
-
     updateDashboardFromStorage();
 
-    showToast(
-        "Your portal records were cleared."
-    );
-
+    showToast("Your local portal records were cleared.");
 }
 
 
 /* =========================================================
-   32. SUPPORT EMAIL
+   36. SUPPORT EMAIL
 ========================================================= */
 
 function sendSupport() {
-
     const subject = encodeURIComponent(
-
-        val("spSubject") ||
-        "Teacher Portal Support"
-
+        val("spSubject") || "Teacher Portal Support"
     );
 
     const body = encodeURIComponent(
-
-        val("spMessage") +
-
-        "\n\nTeacher: " +
-
-        (getCurrentTeacher()?.email || "")
-
+        `${val("spMessage")}\n\nTeacher: ${
+            getCurrentTeacher()?.email || ""
+        }`
     );
 
     window.location.href =
-
-        "mailto:" +
-
-        TEACHER_CONFIG.supportEmail +
-
-        "?subject=" + subject +
-
-        "&body=" + body;
-
+        `mailto:${TEACHER_CONFIG.supportEmail}?subject=${subject}&body=${body}`;
 }
 
 
 /* =========================================================
-   33. BROWSER BACK / FORWARD
+   37. BACK / FORWARD NAVIGATION
 ========================================================= */
 
 window.addEventListener("popstate", () => {
-
     if (protectTeacherPortal()) {
-
         renderPage();
-
     }
-
 });
 
 
 /* =========================================================
-   34. SESSION PROTECTION
+   38. SESSION PROTECTION
 ========================================================= */
 
 window.addEventListener("pageshow", () => {
-
     protectTeacherPortal();
-
 });
 
-
-document.addEventListener(
-    "visibilitychange",
-    () => {
-
-        if (!document.hidden) {
-
-            protectTeacherPortal();
-
-        }
-
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        protectTeacherPortal();
     }
-);
-
+});
 
 document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
-
         closeSidebar();
-
+        closeModal();
     }
-
 });
 
 
 /* =========================================================
-   35. INITIALIZE TEACHER PORTAL
+   39. INITIALIZE PORTAL
 ========================================================= */
 
 function initializeTeacherPortal() {
-
     if (!protectTeacherPortal()) return;
 
     displayTeacherInformation();
+    displayTeacherProfileImage();
 
     updateDate();
-
     updateClock();
-
     updateScheduleDate();
 
     initializeNavigation();
-
     initializeQuickCards();
-
     filterTeacherSections();
 
-
-    /* MOBILE SIDEBAR */
-
     getElement("menuToggle")?.addEventListener(
-
         "click",
-
         toggleSidebar
-
     );
-
 
     getElement("sidebarOverlay")?.addEventListener(
-
         "click",
-
         closeSidebar
-
     );
-
-
-    /* LOGOUT */
 
     getElement("logoutButton")?.addEventListener(
-
         "click",
-
         event => {
-
             event.preventDefault();
-
             logoutTeacher();
-
         }
-
     );
-
-
-    /* NOTIFICATIONS */
 
     getElement("notificationButton")?.addEventListener(
-
         "click",
-
         () => goPage("notifications")
-
     );
-
-
-    /* PROFILE */
 
     getElement("profileMenu")?.addEventListener(
-
         "click",
-
         () => goPage("profile")
-
     );
-
-
-    /* ATTENDANCE SHORTCUT */
 
     getElement("monthSelect")?.addEventListener(
-
         "click",
-
         () => goPage("attendance")
-
     );
-
-
-    /* DASHBOARD */
 
     updateDashboardFromStorage();
-
     renderPage();
 
+    if (window.teacherClockInterval) {
+        clearInterval(window.teacherClockInterval);
+    }
 
-    /* CLOCK REFRESH */
-
-    setInterval(updateClock, 60000);
-
-
-    console.log(
-        "CLC Teacher Portal Ready."
+    window.teacherClockInterval = setInterval(
+        updateClock,
+        60000
     );
 
-    console.log(
-        "Logged-in Teacher:",
-        getCurrentTeacher()?.name
-    );
+    // Keep the existing backend health connection.
+    CLC_API.health()
+        .then(data => {
+            console.log("CLC backend health:", data);
+        })
+        .catch(error => {
+            console.warn(
+                "CLC backend health check unavailable:",
+                error.message
+            );
+        });
 
+    console.log("CLC Teacher Portal Ready.");
+    console.log("Teacher:", getCurrentTeacher()?.name);
+    console.log("Email:", getCurrentTeacher()?.email);
     console.log(
-        "Teacher Email:",
-        getCurrentTeacher()?.email
+        "Teacher pages:",
+        TEACHER_PAGES[teacherKey()] || "Not found"
     );
-
     console.log(
-        "Authentication: Homepage localStorage"
+        "Teacher profile image:",
+        TEACHER_PROFILE_IMAGES[teacherKey()] || "Not found"
     );
-
-    console.log(
-        "Storage: LocalStorage"
-    );
-
-    console.log(
-        "Server Connection: DISABLED"
-    );
-
-    console.log(
-        "Iframe Pages: Profile, Courses, Schedule, Attendance, Study Materials, Earnings"
-    );
-
+    console.log("Authentication: Homepage localStorage session");
+    console.log("Portal local records: localStorage");
+    console.log("Backend URL:", TEACHER_CONFIG.backendURL);
 }
 
 
+/* =========================================================
+   40. START APPLICATION
+========================================================= */
+
 document.addEventListener(
-
     "DOMContentLoaded",
-
     initializeTeacherPortal
-
 );
 
 
 /* =========================================================
-   36. GLOBAL FUNCTIONS
+   41. GLOBAL FUNCTIONS
 ========================================================= */
 
 window.goPage = goPage;
 
 window.openSidebar = openSidebar;
-
 window.closeSidebar = closeSidebar;
-
 window.toggleSidebar = toggleSidebar;
-
 window.logoutTeacher = logoutTeacher;
 
 window.addSchedule = addSchedule;
+window.renderSchedule = renderSchedule;
 
 window.addAttendance = addAttendance;
+window.renderAttendance = renderAttendance;
 
 window.addMaterial = addMaterial;
+window.renderMaterials = renderMaterials;
 
 window.addLeave = addLeave;
+window.renderLeave = renderLeave;
 
 window.addEarning = addEarning;
+window.renderEarnings = renderEarnings;
 
 window.saveProfile = saveProfile;
-
 window.saveSettings = saveSettings;
 
 window.exportTeacherData = exportTeacherData;
-
 window.renderPortalIframe = renderPortalIframe;
-
 window.renderPage = renderPage;
 
+window.getCurrentTeacher = getCurrentTeacher;
+window.getLoggedInUser = getLoggedInUser;
 
+window.closeModal = closeModal;
+window.closeModalOutside = closeModalOutside;
 
-
+console.log("CLC Teacher Portal JavaScript Loaded.");
 </script>
 
 </body>
