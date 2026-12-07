@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06184b">
+
+<title>Cognitive Learning | Teacher Schedule</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+:root {
+    --navy: #06184b;
+    --blue: #0879c9;
+    --cyan: #25bad5;
+    --white: #ffffff;
+    --text: #17243c;
+    --muted: #718096;
+    --border: #dce6ef;
+    --light: #f3f8fc;
+    --shadow: 0 10px 30px rgba(6,24,75,0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #eef4f9;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =====================================
+   2. MAIN CONTAINER
+===================================== */
+
+.schedule-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    background: var(--white);
+    border: 1px solid #e6edf4;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* =====================================
+   3. RESPONSIVE TABLE
+===================================== */
+
+.table-section {
+    width: 100%;
+    padding: 20px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.schedule-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/* COLUMN WIDTHS */
+
+.schedule-table th:nth-child(1),
+.schedule-table td:nth-child(1) {
+    width: 11%;
+}
+
+.schedule-table th:nth-child(2),
+.schedule-table td:nth-child(2) {
+    width: 14%;
+}
+
+.schedule-table th:nth-child(n+3),
+.schedule-table td:nth-child(n+3) {
+    width: 15%;
+}
+
+/* =====================================
+   4. TABLE HEADER
+===================================== */
+
+.schedule-table thead th {
+    background: var(--navy);
+    color: white;
+    padding: 16px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    letter-spacing: .2px;
+}
+
+.schedule-table thead th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.schedule-table thead th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+/* =====================================
+   5. TABLE BODY
+===================================== */
+
+.schedule-table tbody td {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    height: 65px;
+    background: white;
+    overflow: hidden;
+}
+
+.schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.schedule-table tbody td:last-child {
+    border-right: none;
+}
+
+.schedule-table tbody tr:hover td {
+    background: #f7fbff;
+}
+
+/* =====================================
+   6. DAY COLUMN
+===================================== */
+
+.day-cell {
+    width: 11%;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    text-align: center;
+    padding: 8px 3px !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.today-row td {
+    background: #f0f9ff !important;
+}
+
+.today-row .day-cell {
+    color: var(--blue);
+}
+
+.today-tag {
+    display: block;
+    width: fit-content;
+    margin: 4px auto 0;
+    font-size: 9px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: #d8f2ff;
+    color: #0879c9;
+}
+
+/* =====================================
+   7. MISC COLUMN
+===================================== */
+
+.misc-cell {
+    min-width: 0;
+    padding: 8px 4px !important;
+}
+
+/* =====================================
+   8. LARGE EDITABLE SUBJECT BOXES
+===================================== */
+
+.subject-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 11px 4px;
+
+    border: 1px solid transparent;
+    outline: none;
+    border-radius: 7px;
+
+    text-align: center;
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    transition: all .2s ease;
+    cursor: text;
+}
+
+.subject-input:hover {
+    border-color: #b7d8f3;
+}
+
+.subject-input:focus {
+    border: 1px solid var(--blue);
+    background: white !important;
+    color: var(--navy) !important;
+    box-shadow: 0 0 0 3px rgba(8,121,201,.12);
+}
+
+/* =====================================
+   9. SUBJECT COLORS
+===================================== */
+
+.subject-input.physics {
+    background: #e6f1ff;
+    color: #1761b1;
+}
+
+.subject-input.maths {
+    background: #e4f8f0;
+    color: #13845b;
+}
+
+.subject-input.add-maths {
+    background: #fff0dc;
+    color: #b66a08;
+}
+
+.subject-input.online {
+    background: #f0eaff;
+    color: #7546b9;
+}
+
+.subject-input.empty {
+    background: #f7f9fc;
+    color: #8796a9;
+    border: 1px dashed #d5dfeb;
+    font-weight: 500;
+}
+
+.subject-input.empty:focus {
+    border: 1px solid var(--blue);
+}
+
+/* =====================================
+   10. MISC TIME INPUT
+===================================== */
+
+.misc-time {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    padding: 7px 3px;
+
+    border: 1px solid transparent;
+    outline: none;
+
+    background: transparent;
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-family: inherit;
+
+    border-radius: 5px;
+}
+
+.misc-time:focus {
+    border-color: var(--blue);
+    background: white;
+}
+
+/* =====================================
+   11. SUBJECT LEGEND
+===================================== */
+
+.legend-section {
+    padding: 17px 22px 20px;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legend-title {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.legend-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    color: #59677c;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+/* =====================================
+   12. SAVE STATUS
+===================================== */
+
+.save-status {
+    padding: 0 20px 14px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    color: #16845b;
+}
+
+.save-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #18a66a;
+}
+
+/* =====================================
+   13. FOOTER
+===================================== */
+
+.footer {
+    background: #f6f9fc;
+    padding: 12px;
+    text-align: center;
+    color: #8491a5;
+    font-size: 10px;
+}
+
+/* =====================================
+   14. TABLET RESPONSIVENESS
+===================================== */
+
+@media(max-width: 850px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .table-section {
+        padding: 12px;
+    }
+
+    .schedule-table {
+        min-width: 0;
+    }
+
+    .schedule-table thead th {
+        font-size: 10px;
+        padding: 12px 3px;
+    }
+
+    .schedule-table tbody td {
+        height: 57px;
+        padding: 7px 3px;
+    }
+
+    .day-cell {
+        font-size: 10px;
+    }
+
+    .subject-input {
+        font-size: 9px;
+        padding: 9px 2px;
+    }
+
+    .misc-time {
+        font-size: 9px;
+    }
+
+}
+
+/* =====================================
+   15. MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 7px;
+    }
+
+    .schedule-container {
+        border-radius: 10px;
+    }
+
+    .table-section {
+        padding: 7px;
+    }
+
+    .table-wrapper {
+        overflow: hidden;
+        border-radius: 7px;
+    }
+
+    .schedule-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .schedule-table th:nth-child(1),
+    .schedule-table td:nth-child(1) {
+        width: 12%;
+    }
+
+    .schedule-table th:nth-child(2),
+    .schedule-table td:nth-child(2) {
+        width: 14%;
+    }
+
+    .schedule-table th:nth-child(n+3),
+    .schedule-table td:nth-child(n+3) {
+        width: 14.8%;
+    }
+
+    .schedule-table thead th {
+        padding: 10px 2px;
+        font-size: 8px;
+        line-height: 1.4;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .schedule-table tbody td {
+        height: 49px;
+        padding: 5px 2px;
+    }
+
+    .day-cell {
+        font-size: 9px;
+        padding: 5px 1px !important;
+    }
+
+    .today-tag {
+        font-size: 7px;
+        padding: 2px 4px;
+    }
+
+    .subject-input {
+        width: 100%;
+        min-width: 0;
+        padding: 8px 1px;
+        font-size: 8px;
+        line-height: 1.35;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .misc-time {
+        font-size: 8px;
+        padding: 5px 0;
+    }
+
+    .legend-section {
+        padding: 13px;
+        gap: 11px;
+    }
+
+    .legend-title {
+        font-size: 10px;
+    }
+
+    .legend-items {
+        gap: 11px;
+    }
+
+    .legend-item {
+        font-size: 9px;
+    }
+
+    .footer {
+        font-size: 9px;
+    }
+
+    .save-status {
+        font-size: 9px;
+        padding: 0 10px 10px;
+    }
+
+}
+
+/* =====================================
+   16. VERY SMALL MOBILE SCREENS
+===================================== */
+
+@media(max-width: 380px) {
+
+    .schedule-table thead th {
+        font-size: 7px;
+        padding: 8px 1px;
+    }
+
+    .schedule-table tbody td {
+        height: 44px;
+    }
+
+    .day-cell {
+        font-size: 8px;
+    }
+
+    .subject-input {
+        font-size: 7px;
+        padding: 7px 0;
+    }
+
+    .misc-time {
+        font-size: 7px;
+    }
+
+}
+
+/* =====================================
+   17. PRINT
+===================================== */
+
+@media print {
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .schedule-container {
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+    }
+
+    .table-section {
+        padding: 0;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    .schedule-table {
+        min-width: 100%;
+    }
+
+    .subject-input {
+        border: none !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .save-status {
+        display: none;
+    }
+
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="schedule-container">
+
+    <!-- SCHEDULE TABLE -->
+
+    <section class="table-section">
+
+        <div class="table-wrapper">
+
+            <table class="schedule-table">
+
+                <thead>
+                    <tr>
+                        <th>DAY</th>
+                        <th>MISC TIME</th>
+                        <th>TIME 3:00 – 4:00</th>
+                        <th>TIME 4:00 – 5:00</th>
+                        <th>TIME 5:00 – 6:00</th>
+                        <th>TIME 6:00 – 7:00</th>
+                        <th>TIME 7:00 – 8:00</th>
+                    </tr>
+                </thead>
+
+                <tbody id="scheduleBody">
+                    <!-- Generated by JavaScript -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- SAVE STATUS -->
+
+    <div class="save-status">
+        <span class="save-dot"></span>
+        <span id="saveStatus">Schedule ready</span>
+    </div>
+
+
+    <!-- SUBJECT LEGEND -->
+
+    <section class="legend-section">
+
+        <div class="legend-title">
+            SUBJECT CATEGORIES
+        </div>
+
+        <div class="legend-items">
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#1761b1"></span>
+                Physics
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#13845b"></span>
+                Mathematics
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#b66a08"></span>
+                Add Maths
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#7546b9"></span>
+                Online
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        © 2026 Cognitive Learning Tuition Center. All Rights Reserved.
+    </footer>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   1. STORAGE CONFIGURATION
+========================================== */
+
+const STORAGE_KEY = "CLC_EDITABLE_TEACHER_SCHEDULE";
+
+
+/* ==========================================
+   2. DEFAULT SCHEDULE
+========================================== */
+
+const defaultSchedule = [
+
+    {
+        day: "Monday",
+        miscTime: "",
+        miscSubject: "",
+        slots: [
+            "",
+            "A2 Physics",
+            "AS Physics",
+            "AS Maths",
+            "A2 Maths"
+        ]
+    },
+
+    {
+        day: "Tuesday",
+        miscTime: "",
+        miscSubject: "",
+        slots: [
+            "",
+            "A2 Physics",
+            "AS Physics",
+            "Online",
+            "Online"
+        ]
+    },
+
+    {
+        day: "Wednesday",
+        miscTime: "",
+        miscSubject: "",
+        slots: [
+            "",
+            "Add Maths",
+            "O Maths",
+            "AS Maths",
+            "A2 Maths"
+        ]
+    },
+
+    {
+        day: "Thursday",
+        miscTime: "",
+        miscSubject: "",
+        slots: [
+            "",
+            "A2 Physics",
+            "AS Physics",
+            "Online",
+            "Online"
+        ]
+    },
+
+    {
+        day: "Friday",
+        miscTime: "",
+        miscSubject: "",
+        slots: [
+            "AS Maths",
+            "O Maths",
+            "Add Maths",
+            "A2 Maths",
+            "Online"
+        ]
+    },
+
+    {
+        day: "Saturday",
+        miscTime: "2:00 - 3:00",
+        miscSubject: "Add Maths",
+        slots: [
+            "O Maths",
+            "",
+            "",
+            "",
+            ""
+        ]
+    }
+
+];
+
+
+/* ==========================================
+   3. LOAD SAVED SCHEDULE
+========================================== */
+
+function loadSchedule() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            return JSON.parse(JSON.stringify(defaultSchedule));
+        }
+
+        const parsed = JSON.parse(saved);
+
+        // Validate stored schedule before using it.
+        if (
+            !Array.isArray(parsed) ||
+            parsed.length !== defaultSchedule.length ||
+            !parsed.every((day, index) =>
+                day.day === defaultSchedule[index].day &&
+                Array.isArray(day.slots) &&
+                day.slots.length === 5
+            )
+        ) {
+            return JSON.parse(JSON.stringify(defaultSchedule));
+        }
+
+        return parsed;
+
+    } catch (error) {
+
+        console.error("Could not load schedule:", error);
+
+        return JSON.parse(JSON.stringify(defaultSchedule));
+
+    }
+
+}
+
+let schedule = loadSchedule();
+
+
+/* ==========================================
+   4. DETECT SUBJECT COLOR
+========================================== */
+
+function getSubjectClass(subject) {
+
+    const value = subject.trim().toLowerCase();
+
+    if (!value) return "empty";
+
+    if (value.includes("physics")) {
+        return "physics";
+    }
+
+    if (value.includes("add maths")) {
+        return "add-maths";
+    }
+
+    if (value.includes("maths")) {
+        return "maths";
+    }
+
+    if (value.includes("online")) {
+        return "online";
+    }
+
+    return "maths";
+
+}
+
+
+/* ==========================================
+   5. CREATE EDITABLE SUBJECT INPUT
+========================================== */
+
+function createSubjectInput(value, onUpdate, placeholder = "Add subject") {
+
+    const input = document.createElement("input");
+
+    input.type = "text";
+
+    input.className = "subject-input";
+
+    input.value = value || "";
+
+    input.placeholder = placeholder;
+
+    input.maxLength = 50;
+
+    input.setAttribute("aria-label", "Editable subject");
+
+    updateInputColor(input);
+
+    // Save changes when the teacher types.
+
+    input.addEventListener("input", function() {
+
+        updateInputColor(input);
+
+        onUpdate(input.value);
+
+    });
+
+    return input;
+
+}
+
+
+/* ==========================================
+   6. UPDATE SUBJECT COLORS
+========================================== */
+
+function updateInputColor(input) {
+
+    input.classList.remove(
+        "physics",
+        "maths",
+        "add-maths",
+        "online",
+        "empty"
+    );
+
+    input.classList.add(
+        getSubjectClass(input.value)
+    );
+
+}
+
+
+/* ==========================================
+   7. SAVE SCHEDULE
+========================================== */
+
+function saveSchedule() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(schedule)
+        );
+
+        document.getElementById("saveStatus").textContent =
+            "Changes saved automatically";
+
+    } catch (error) {
+
+        console.error("Could not save schedule:", error);
+
+        document.getElementById("saveStatus").textContent =
+            "Unable to save changes in this browser";
+
+    }
+
+}
+
+
+/* ==========================================
+   8. RENDER TABLE
+========================================== */
+
+function renderSchedule() {
+
+    const tbody = document.getElementById("scheduleBody");
+
+    tbody.innerHTML = "";
+
+    const today = new Intl.DateTimeFormat(
+        "en-US",
+        { weekday: "long" }
+    ).format(new Date());
+
+    schedule.forEach((item, dayIndex) => {
+
+        const row = document.createElement("tr");
+
+        if (item.day === today) {
+            row.classList.add("today-row");
+        }
+
+
+        // DAY
+
+        const dayCell = document.createElement("td");
+
+        dayCell.className = "day-cell";
+
+        dayCell.textContent = item.day;
+
+        if (item.day === today) {
+
+            const badge = document.createElement("span");
+
+            badge.className = "today-tag";
+
+            badge.textContent = "TODAY";
+
+            dayCell.appendChild(badge);
+
+        }
+
+        row.appendChild(dayCell);
+
+
+        // MISC TIME AND SUBJECT
+
+        const miscCell = document.createElement("td");
+
+        miscCell.className = "misc-cell";
+
+        const miscTime = document.createElement("input");
+
+        miscTime.type = "text";
+
+        miscTime.className = "misc-time";
+
+        miscTime.placeholder = "Enter time";
+
+        miscTime.value = item.miscTime || "";
+
+        miscTime.maxLength = 30;
+
+        miscTime.setAttribute("aria-label", item.day + " miscellaneous time");
+
+        miscTime.addEventListener("input", function() {
+
+            schedule[dayIndex].miscTime = this.value;
+
+            saveSchedule();
+
+        });
+
+        const miscSubject = createSubjectInput(
+            item.miscSubject,
+            function(value) {
+
+                schedule[dayIndex].miscSubject = value;
+
+                saveSchedule();
+
+            },
+            "Add subject"
+        );
+
+        miscCell.append(miscTime, miscSubject);
+
+        row.appendChild(miscCell);
+
+
+        // REGULAR SUBJECT SLOTS
+
+        item.slots.forEach((subject, slotIndex) => {
+
+            const cell = document.createElement("td");
+
+            const input = createSubjectInput(
+                subject,
+                function(value) {
+
+                    schedule[dayIndex].slots[slotIndex] = value;
+
+                    saveSchedule();
+
+                }
+            );
+
+            cell.appendChild(input);
+
+            row.appendChild(cell);
+
+        });
+
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+/* ==========================================
+   9. INITIALIZE
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    renderSchedule();
+
+});
+
+
+/* ==========================================
+   10. RESET TO DEFAULT SCHEDULE
+========================================== */
+
+// Run resetSchedule() from the browser console
+// only when you want to restore the original timetable.
+
+function resetSchedule() {
+
+    const confirmed = confirm(
+        "Are you sure you want to restore the original schedule? Your edits will be lost."
+    );
+
+    if (!confirmed) return;
+
+    schedule = JSON.parse(JSON.stringify(defaultSchedule));
+
+    saveSchedule();
+
+    renderSchedule();
+
+}
+
+</script>
+
+</body>
+</html>
+```

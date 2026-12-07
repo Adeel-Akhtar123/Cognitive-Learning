@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ahmed Javaid - Physics A/O Level Teacher at Cognitive Learning">
+
+<title>Ahmed Javaid | Cognitive Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #080b2d;
+    --dark: #050719;
+    --blue: #3029bd;
+    --cyan: #12b8d0;
+    --coral: #ff858b;
+    --gold: #f4d64b;
+    --white: #ffffff;
+    --light: #f5f7ff;
+    --ink: #11152c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+    font-size: 12px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .23;
+    pointer-events: none;
+    z-index: 0;
+    animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: var(--blue);
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    background: var(--cyan);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes glowMove {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 80px) scale(1.3); }
+}
+
+/* MAIN FULL-SCREEN LAYOUT */
+
+.portfolio {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: none;
+    border: none;
+
+    display: grid;
+    grid-template-rows: 23% minmax(0, 1fr) 30px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 7%;
+
+    background: linear-gradient(
+        110deg,
+        #05050d 0%,
+        #11134f 50%,
+        #3029bd 100%
+    );
+
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: 5%;
+    top: -140px;
+
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,.025),
+        0 0 0 50px rgba(255,255,255,.02);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    min-width: 0;
+    animation: slideLeft 1s ease forwards;
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 2px;
+}
+
+/* HERO TEXT */
+
+.hero-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid rgba(18,184,208,.6);
+    background: rgba(18,184,208,.1);
+    color: var(--cyan);
+    border-radius: 30px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.hero h1 {
+    font-size: clamp(20px, 2.7vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero-description {
+    color: #d9ddff;
+    font-size: 8px;
+    line-height: 1.4;
+    max-width: 320px;
+    margin-bottom: 7px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 7px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.primary-button {
+    color: #06122b;
+    background: var(--gold);
+}
+
+.secondary-button {
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.07);
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+/* TEACHER PORTRAIT */
+
+.portrait-area {
+    position: relative;
+    z-index: 2;
+    width: 115px;
+    height: 135px;
+    flex-shrink: 0;
+    margin-left: 10px;
+    animation: portraitAppear 1.2s ease both;
+}
+
+@keyframes portraitAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portrait-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 45% 45% 20px 20px;
+    border: 2px solid rgba(18,184,208,.7);
+    transform: rotate(5deg);
+    box-shadow: 0 0 25px rgba(18,184,208,.2);
+}
+
+.portrait-wrap {
+    position: absolute;
+    inset: 5px;
+    border-radius: 45% 45% 18px 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #12b8d0, #3029bd);
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+    animation: floatPortrait 5s ease-in-out infinite;
+}
+
+.portrait-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+@keyframes floatPortrait {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* TWO-COLUMN CONTENT */
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.left-panel,
+.right-panel {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 15px 7%;
+    overflow: hidden;
+}
+
+.left-panel {
+    background: #ffffff;
+    color: var(--ink);
+}
+
+.right-panel {
+    background: linear-gradient(
+        145deg,
+        #080b2d,
+        #17145e 65%,
+        #3029bd
+    );
+}
+
+/* SECTION HEADINGS */
+
+.section-label {
+    display: inline-block;
+    color: var(--blue);
+    background: #eeeeff;
+    padding: 3px 7px;
+    border-radius: 30px;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+}
+
+.section-heading {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 5px;
+}
+
+.section-heading span {
+    color: var(--blue);
+}
+
+.section-description {
+    font-size: 8px;
+    line-height: 1.4;
+    color: #555b70;
+    margin-bottom: 7px;
+}
+
+/* TEACHING PHILOSOPHY */
+
+.philosophy-title {
+    font-size: 12px;
+    font-weight: 900;
+    margin: 8px 0 4px;
+}
+
+.philosophy-title span {
+    color: var(--blue);
+}
+
+.principle {
+    padding: 6px 7px;
+    border-radius: 8px;
+    background: #f5f6ff;
+    border-left: 3px solid var(--cyan);
+    margin-bottom: 4px;
+    transition: .3s ease;
+}
+
+.principle:hover {
+    transform: translateX(3px);
+    background: #e9faff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.07);
+}
+
+.principle h4 {
+    font-size: 8px;
+    margin-bottom: 2px;
+    color: var(--navy);
+}
+
+.principle p {
+    font-size: 7px;
+    color: #5b6073;
+    line-height: 1.35;
+}
+
+/* WHY I TEACH */
+
+.why-box {
+    margin-top: 7px;
+    padding: 8px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #080b2d, #3029bd);
+    color: white;
+}
+
+.why-box h3 {
+    font-size: 11px;
+    margin-bottom: 4px;
+    color: var(--gold);
+}
+
+.why-box p {
+    font-size: 7px;
+    line-height: 1.4;
+    color: #e4e7ff;
+}
+
+/* RIGHT PANEL */
+
+.right-panel .section-label {
+    color: var(--gold);
+    background: rgba(244,214,75,.1);
+}
+
+.right-panel .section-heading {
+    color: white;
+}
+
+.right-panel .section-heading span {
+    color: var(--cyan);
+}
+
+.right-panel .section-description {
+    color: #c9cbea;
+}
+
+/* SUBJECT CARDS */
+
+.subject-list {
+    display: grid;
+    gap: 4px;
+    margin: 7px 0;
+}
+
+.subject {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 8px;
+    background: rgba(255,255,255,.06);
+    transition: .3s ease;
+}
+
+.subject:hover {
+    transform: translateX(3px);
+    background: rgba(18,184,208,.15);
+    border-color: var(--cyan);
+}
+
+.subject-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(18,184,208,.15);
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.subject h4 {
+    font-size: 8px;
+    margin-bottom: 1px;
+    color: white;
+}
+
+.subject p {
+    font-size: 7px;
+    color: #bfc4e8;
+    line-height: 1.3;
+}
+
+/* TEACHING GOAL */
+
+.goal-box {
+    margin: 7px 0;
+    padding: 8px;
+    border-radius: 9px;
+    background: rgba(255,133,139,.1);
+    border: 1px solid rgba(255,133,139,.3);
+}
+
+.goal-box h3 {
+    color: var(--coral);
+    font-size: 9px;
+    margin-bottom: 3px;
+}
+
+.goal-box p {
+    color: #e5e7ff;
+    font-size: 7px;
+    line-height: 1.4;
+}
+
+/* CURRICULUM */
+
+.curriculum-title {
+    font-size: 11px;
+    color: white;
+    margin: 8px 0 4px;
+}
+
+.curriculum-list {
+    list-style: none;
+}
+
+.curriculum-list li {
+    position: relative;
+    padding: 3px 5px 3px 17px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    color: #e4e6ff;
+    font-size: 7px;
+    line-height: 1.3;
+}
+
+.curriculum-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 3px;
+    color: var(--cyan);
+    font-weight: 900;
+}
+
+/* CONTACT */
+
+.connect {
+    margin-top: 7px;
+    padding: 8px;
+    border-radius: 9px;
+    text-align: center;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+}
+
+.connect h2 {
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.connect p {
+    color: #d5d8f5;
+    font-size: 7px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 6px 10px;
+    color: #090b2a;
+    background: var(--gold);
+    border-radius: 30px;
+    font-size: 7px;
+    font-weight: 900;
+    transition: .3s ease;
+}
+
+.contact-link:hover {
+    transform: translateY(-2px) scale(1.02);
+    background: white;
+    box-shadow: 0 8px 20px rgba(244,214,75,.2);
+}
+
+/* FOOTER */
+
+.footer {
+    min-width: 0;
+    padding: 3px;
+    text-align: center;
+    background: #050719;
+    border-top: 1px solid rgba(255,255,255,.1);
+    overflow: hidden;
+}
+
+.footer p {
+    font-size: 7px;
+    color: #bfc4e8;
+    line-height: 1.3;
+}
+
+.footer span {
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+/* REVEAL CONTENT */
+
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: none;
+}
+
+/* PANEL AUTO-FIT SUPPORT */
+
+.left-panel > *,
+.right-panel > * {
+    transform-origin: top left;
+}
+
+/* SMALL HEIGHT SCREENS */
+
+@media (max-height: 650px) {
+    .portfolio {
+        grid-template-rows: 21% minmax(0, 1fr) 25px;
+    }
+
+    .hero {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .portrait-area {
+        width: 95px;
+        height: 110px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+/* NARROW SCREENS */
+
+@media (max-width: 700px) {
+    .portfolio {
+        grid-template-rows: 23% minmax(0, 1fr) 25px;
+    }
+
+    .hero {
+        padding: 7px 4%;
+    }
+
+    .hero h1 {
+        font-size: clamp(16px, 4vw, 23px);
+    }
+
+    .hero-description {
+        max-width: 240px;
+        font-size: 7px;
+    }
+
+    .brand {
+        margin-bottom: 4px;
+    }
+
+    .brand-mark {
+        width: 23px;
+        height: 23px;
+    }
+
+    .brand-name {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .portrait-area {
+        width: 75px;
+        height: 90px;
+        margin-left: 4px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 7px 5%;
+    }
+
+    .section-heading {
+        font-size: 12px;
+    }
+
+    .section-description {
+        font-size: 7px;
+    }
+
+    .principle h4,
+    .subject h4 {
+        font-size: 7px;
+    }
+
+    .principle p,
+    .subject p,
+    .goal-box p,
+    .connect p,
+    .curriculum-list li,
+    .why-box p {
+        font-size: 6px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 380px) {
+    .hero {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .portrait-area {
+        width: 62px;
+        height: 76px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    html,
+    body {
+        height: auto;
+        overflow: visible !important;
+    }
+
+    .portfolio {
+        height: auto;
+        display: block;
+        overflow: visible;
+    }
+
+    .columns {
+        height: auto;
+    }
+
+    .left-panel,
+    .right-panel {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<main class="portfolio">
+
+    <!-- HERO SECTION -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="brand"></div>
+
+            <div class="hero-tag">
+                PHYSICS A/O LEVEL TEACHER
+            </div>
+
+            <h1>
+                AHMED<br>
+                <span>JAVAID</span>
+            </h1>
+
+            <p class="hero-description">
+                Inspiring students to explore the laws of nature
+                through curiosity, scientific thinking and
+                meaningful Physics learning.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="hero-button primary-button">
+                    EXPLORE MY PROFILE
+                </a>
+
+                <a href="#contact" class="hero-button secondary-button">
+                    CONTACT ME
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="portrait-area">
+
+            <div class="portrait-border"></div>
+
+            <div class="portrait-wrap">
+                <img
+                    src="Image/AJ1-removebg-preview.png"
+                    alt="Teacher Ahmed Javaid"
+                >
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="columns">
+
+        <!-- LEFT PANEL -->
+
+        <section class="left-panel" id="about">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    MEET YOUR EDUCATOR
+                </div>
+
+                <h2 class="section-heading">
+                    About <span>Me</span>
+                </h2>
+
+                <p class="section-description">
+                    I'm a dedicated Physics educator committed to
+                    helping students discover the beauty, logic, and
+                    wonder of the physical world. With extensive
+                    experience teaching learners from diverse
+                    backgrounds, I strive to make Physics engaging,
+                    understandable, and meaningful for every student
+                    who enters my classroom.
+                </p>
+
+            </div>
+
+            <div class="reveal">
+
+                <h3 class="philosophy-title">
+                    My Teaching <span>Philosophy</span>
+                </h3>
+
+                <p class="section-description">
+                    I believe that Physics is best learned through
+                    exploration, curiosity, and hands-on experience.
+                    My teaching approach is grounded in:
+                </p>
+
+            </div>
+
+            <div class="principle reveal">
+                <h4>01. Clarity and Simplicity</h4>
+                <p>
+                    I break down complex theories and mathematical
+                    concepts into clear, relatable explanations
+                    that students can easily grasp.
+                </p>
+            </div>
+
+            <div class="principle reveal">
+                <h4>02. Inquiry-Based Learning</h4>
+                <p>
+                    I encourage students to ask questions,
+                    investigate real-world phenomena, and develop
+                    a scientific mindset.
+                </p>
+            </div>
+
+            <div class="principle reveal">
+                <h4>03. Practical Experimentation</h4>
+                <p>
+                    Labs, demonstrations, and everyday examples
+                    form a core part of my teaching, helping
+                    students connect theory to reality.
+                </p>
+            </div>
+
+            <div class="principle reveal">
+                <h4>04. Inclusivity and Accessibility</h4>
+                <p>
+                    I ensure that every lesson is approachable,
+                    regardless of a student's prior knowledge
+                    or learning style.
+                </p>
+            </div>
+
+            <div class="why-box reveal">
+
+                <h3>Why I Teach</h3>
+
+                <p>
+                    Physics has always inspired me to explore how
+                    the universe works, and teaching allows me to
+                    share that excitement with others. Seeing
+                    students develop confidence, curiosity, and
+                    analytical thinking motivates me to continuously
+                    improve and innovate in my teaching.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+
+        <section class="right-panel">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    MY EXPERTISE
+                </div>
+
+                <h2 class="section-heading">
+                    What <span>I Teach</span>
+                </h2>
+
+                <p class="section-description">
+                    I specialize in a broad range of Physics topics,
+                    helping students build strong scientific
+                    knowledge and problem-solving skills.
+                </p>
+
+            </div>
+
+            <!-- SUBJECT LIST -->
+
+            <div class="subject-list">
+
+                <div class="subject reveal">
+                    <div class="subject-icon">⚙️</div>
+                    <div>
+                        <h4>Mechanics</h4>
+                        <p>Motion, forces, energy and momentum</p>
+                    </div>
+                </div>
+
+                <div class="subject reveal">
+                    <div class="subject-icon">〰️</div>
+                    <div>
+                        <h4>Waves, Sound and Light</h4>
+                        <p>Wave properties and light phenomena</p>
+                    </div>
+                </div>
+
+                <div class="subject reveal">
+                    <div class="subject-icon">⚡</div>
+                    <div>
+                        <h4>Electricity and Magnetism</h4>
+                        <p>Circuits, electric fields and magnetism</p>
+                    </div>
+                </div>
+
+                <div class="subject reveal">
+                    <div class="subject-icon">🌡️</div>
+                    <div>
+                        <h4>Heat and Thermodynamics</h4>
+                        <p>Temperature, heat transfer and thermal energy</p>
+                    </div>
+                </div>
+
+                <div class="subject reveal">
+                    <div class="subject-icon">🔬</div>
+                    <div>
+                        <h4>Modern Physics and Space Science</h4>
+                        <p>Atomic physics and scientific exploration</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TEACHING GOAL -->
+
+            <div class="goal-box reveal">
+
+                <h3>MY TEACHING GOAL</h3>
+
+                <p>
+                    My goal is to build strong conceptual
+                    understanding and help students apply
+                    Physics principles confidently in academics
+                    and daily life.
+                </p>
+
+            </div>
+
+            <!-- CURRICULUM -->
+
+            <div class="reveal">
+
+                <h2 class="curriculum-title">
+                    My Approach to Curriculum Design
+                </h2>
+
+                <p class="section-description">
+                    I design structured, engaging, and
+                    student-centered Physics curricula that include:
+                </p>
+
+                <ul class="curriculum-list">
+                    <li>Clear learning goals</li>
+                    <li>Visual explanations and diagrams</li>
+                    <li>Laboratory activities and real-world investigations</li>
+                    <li>Mathematical problem-solving practice</li>
+                    <li>Assessment tools and progress tracking</li>
+                </ul>
+
+                <p class="section-description" style="margin-top:8px;">
+                    This approach ensures that students not only
+                    understand Physics, but also enjoy learning it.
+                </p>
+
+            </div>
+
+            <!-- CONTACT -->
+
+            <div class="connect reveal" id="contact">
+
+                <h2>Let's Connect</h2>
+
+                <p>
+                    Whether you're a fellow educator, student,
+                    parent, or institution, I'm always open to
+                    collaboration and new learning opportunities.
+                    Feel free to reach out. I look forward to
+                    working together to inspire the next generation
+                    of scientists and problem-solvers.
+                </p>
+
+                <a
+                    class="contact-link"
+                    href="mailto:teacher@example.com"
+                >
+                    CONTACT THE TEACHER
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © <span id="year"></span>
+            <span>Cognitive Learning</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Inspiring Minds. Building Futures.
+        </p>
+
+    </footer>
+
+</main>
+
+<script>
+
+/* AUTOMATIC FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/*
+   AUTOMATIC CONTENT FITTING
+
+   Both panels are measured and scaled down
+   to fit their available height and width.
+
+   No panel or page scrolling is enabled.
+*/
+
+function fitPortfolioPanels() {
+
+    const panels = [
+        document.querySelector(".left-panel"),
+        document.querySelector(".right-panel")
+    ];
+
+    panels.forEach(panel => {
+
+        if (!panel) return;
+
+        /* Reset scale before measuring */
+
+        panel.style.zoom = "1";
+
+        const availableWidth = panel.clientWidth;
+        const availableHeight = panel.clientHeight;
+
+        const contentWidth = panel.scrollWidth;
+        const contentHeight = panel.scrollHeight;
+
+        if (!availableWidth || !availableHeight) return;
+
+        const widthScale = availableWidth / contentWidth;
+        const heightScale = availableHeight / contentHeight;
+
+        /*
+           Scale down only when necessary.
+           Keep the original size when content already fits.
+        */
+
+        const scale = Math.min(
+            1,
+            widthScale,
+            heightScale
+        );
+
+        panel.style.zoom = String(scale);
+    });
+
+}
+
+/* Wait until images and fonts are ready */
+
+function initializePortfolio() {
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(fitPortfolioPanels);
+    });
+
+}
+
+window.addEventListener("load", initializePortfolio);
+
+window.addEventListener("resize", () => {
+    fitPortfolioPanels();
+});
+
+/* Recalculate when fonts finish loading */
+
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitPortfolioPanels);
+}
+
+/* Recalculate if portrait or logo dimensions change */
+
+document.querySelectorAll(".hero img").forEach(img => {
+
+    if (!img.complete) {
+        img.addEventListener("load", fitPortfolioPanels);
+        img.addEventListener("error", fitPortfolioPanels);
+    }
+
+});
+
+/* Keep content visible without scroll animations */
+
+document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("active");
+});
+
+</script>
+
+</body>
+</html>

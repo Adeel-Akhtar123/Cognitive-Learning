@@ -1,0 +1,1956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b52">
+
+<title>CLC | Student Attendance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --navy:#071b52;
+    --navy2:#102e70;
+    --blue:#2878ef;
+    --cyan:#25bfd0;
+    --bg:#f4f7fc;
+    --white:#ffffff;
+    --border:#dce4ef;
+    --text:#253550;
+    --muted:#8592a8;
+    --green:#159d70;
+    --red:#df5260;
+    --orange:#d9952f;
+    --purple:#7554c6;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.main{
+    width:100%;
+    min-height:100vh;
+}
+
+.content{
+    width:100%;
+    max-width:1800px;
+    margin:auto;
+    padding:24px;
+}
+
+/* PAGE HEADING */
+
+.heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:21px;
+}
+
+.heading h1{
+    color:var(--navy);
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.heading p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:6px;
+    line-height:1.6;
+}
+
+.heading-actions{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+/* BUTTONS */
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 15px;
+    font-size:10px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:linear-gradient(100deg,var(--blue),var(--cyan));
+    color:white;
+    box-shadow:0 4px 12px #2878ef25;
+}
+
+.btn-primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 15px #2878ef35;
+}
+
+.btn-light{
+    background:white;
+    color:var(--navy);
+    border:1px solid var(--border);
+}
+
+.btn-light:hover{
+    background:#edf4ff;
+}
+
+/* COURSE HEADER */
+
+.course-header{
+    background:linear-gradient(110deg,#071b52,#123b83);
+    color:white;
+    padding:21px 23px;
+    border-radius:12px 12px 0 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.course-header h2{
+    font-size:18px;
+    font-weight:800;
+}
+
+.course-header p{
+    font-size:10px;
+    color:#c3d6f4;
+    margin-top:7px;
+}
+
+.course-badge{
+    background:#ffffff17;
+    border:1px solid #ffffff35;
+    padding:9px 13px;
+    border-radius:8px;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+/* TABLE PANEL */
+
+.table-panel{
+    background:white;
+    border:1px solid var(--border);
+    border-top:0;
+    border-radius:0 0 12px 12px;
+    overflow:hidden;
+    box-shadow:0 7px 25px #102e7010;
+}
+
+/* FILTER TOOLBAR */
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 17px;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+}
+
+.toolbar-left,
+.toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.search{
+    position:relative;
+}
+
+.search i{
+    position:absolute;
+    left:11px;
+    top:12px;
+    color:#98a5b8;
+    font-size:11px;
+}
+
+.control{
+    height:36px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:0 10px;
+    background:#fbfcff;
+    color:var(--text);
+    font-size:10px;
+    outline:none;
+    min-width:120px;
+}
+
+.search .control{
+    width:190px;
+    padding-left:29px;
+}
+
+.control:focus{
+    border-color:var(--blue);
+    background:white;
+}
+
+/* TABLE INFORMATION */
+
+.table-info{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 18px;
+    background:#fafcff;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+}
+
+.table-info strong{
+    font-size:11px;
+    color:var(--navy);
+}
+
+.table-info span{
+    font-size:9px;
+    color:var(--muted);
+}
+
+/* TABLE */
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:1050px;
+    border-collapse:collapse;
+    table-layout:auto;
+}
+
+thead th{
+    background:#071b52;
+    color:white;
+    padding:13px 10px;
+    text-align:center;
+    font-size:10px;
+    font-weight:700;
+    white-space:nowrap;
+    border:1px solid #304576;
+}
+
+thead th:first-child,
+thead th:nth-child(2){
+    text-align:left;
+}
+
+tbody td{
+    padding:8px 9px;
+    text-align:center;
+    font-size:10px;
+    border:1px solid #dce3ed;
+    color:#34445f;
+    height:44px;
+    background:white;
+}
+
+tbody tr:nth-child(even) td{
+    background:#f8faff;
+}
+
+tbody tr:hover td{
+    background:#edf5ff;
+}
+
+/* STUDENT NAME */
+
+.student-name-cell{
+    min-width:155px;
+    text-align:left;
+    font-weight:700;
+    color:var(--navy);
+}
+
+/* EDITABLE INPUTS */
+
+.grade-cell{
+    min-width:120px;
+}
+
+.subject-cell{
+    min-width:125px;
+}
+
+.editable{
+    width:100%;
+    min-width:80px;
+    height:29px;
+    padding:4px 6px;
+    border:1px solid transparent;
+    background:transparent;
+    color:#34445f;
+    font-size:10px;
+    text-align:center;
+    border-radius:5px;
+    outline:none;
+}
+
+.editable:hover{
+    background:#edf4ff;
+    border-color:#d7e5fb;
+}
+
+.editable:focus{
+    background:white;
+    border-color:var(--blue);
+}
+
+select.editable{
+    cursor:pointer;
+}
+
+.name-input{
+    text-align:left;
+    min-width:125px;
+    font-weight:700;
+    color:var(--navy);
+}
+
+.date-input{
+    min-width:115px;
+}
+
+/* ATTENDANCE MODE */
+
+.mode-cell{
+    min-width:75px;
+    text-align:center;
+}
+
+.mode-check{
+    appearance:none;
+    -webkit-appearance:none;
+    width:19px;
+    height:19px;
+    border:1.5px solid #b9c7da;
+    border-radius:4px;
+    cursor:pointer;
+    vertical-align:middle;
+    position:relative;
+    background:white;
+    transition:.2s;
+}
+
+.mode-check:hover{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px #2878ef12;
+}
+
+.mode-check:checked{
+    background:var(--blue);
+    border-color:var(--blue);
+}
+
+.mode-check:checked:after{
+    content:"✓";
+    color:white;
+    position:absolute;
+    top:0;
+    left:3px;
+    font-size:13px;
+    font-weight:800;
+}
+
+/* AUTOMATIC STATUS */
+
+.status-display{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:85px;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.status-display.present{
+    color:#12865e;
+    background:#e5f7ef;
+}
+
+.status-display.absent{
+    color:#d84959;
+    background:#ffeaed;
+}
+
+.status-display i{
+    margin-right:5px;
+    font-size:9px;
+}
+
+/* STUDENT TYPE */
+
+.type-select{
+    min-width:90px;
+    text-align:center;
+    border-radius:20px;
+    font-weight:600;
+}
+
+/* ROW ACTIONS */
+
+.row-actions{
+    white-space:nowrap;
+    min-width:65px;
+}
+
+.icon-btn{
+    width:28px;
+    height:28px;
+    border:1px solid var(--border);
+    background:white;
+    color:#64738c;
+    border-radius:6px;
+    font-size:10px;
+    margin:0 2px;
+    transition:.2s;
+}
+
+.icon-btn:hover{
+    background:#edf4ff;
+    color:var(--blue);
+}
+
+.delete-btn:hover{
+    background:#fff0f1;
+    color:var(--red);
+}
+
+/* EMPTY STATE */
+
+.empty{
+    padding:35px;
+    color:var(--muted);
+    text-align:center;
+    font-size:11px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#071b5277;
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:540px;
+    max-width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:14px;
+    box-shadow:0 15px 50px #071b5230;
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 20px;
+    border-bottom:1px solid var(--border);
+}
+
+.modal-header h3{
+    font-size:14px;
+    color:var(--navy);
+}
+
+.close-btn{
+    border:0;
+    width:30px;
+    height:30px;
+    border-radius:7px;
+    background:#f0f3f8;
+    color:var(--navy);
+}
+
+.close-btn:hover{
+    background:#ffecee;
+    color:var(--red);
+}
+
+.modal-body{
+    padding:20px;
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.form-group label{
+    display:block;
+    color:#52617a;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    height:39px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:0 10px;
+    font-size:10px;
+    outline:none;
+    background:#fff;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:var(--blue);
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.modal-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+    margin-top:19px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1100px){
+    .content{
+        padding:20px;
+    }
+
+    .toolbar{
+        align-items:flex-start;
+    }
+}
+
+@media(max-width:760px){
+    .content{
+        padding:17px 12px;
+    }
+
+    .heading h1{
+        font-size:20px;
+    }
+
+    .course-header{
+        padding:17px;
+    }
+
+    .course-header h2{
+        font-size:15px;
+    }
+
+    .toolbar-left,
+    .toolbar-right{
+        width:100%;
+    }
+
+    .search{
+        width:100%;
+    }
+
+    .search .control{
+        width:100%;
+    }
+
+    .toolbar-left .control,
+    .toolbar-right .control{
+        flex:1;
+    }
+}
+
+@media(max-width:480px){
+    .heading{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .heading-actions{
+        width:100%;
+    }
+
+    .heading-actions .btn{
+        flex:1;
+    }
+
+    .course-header{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .course-badge{
+        white-space:normal;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .toolbar-left .control,
+    .toolbar-right .control{
+        min-width:0;
+        width:100%;
+    }
+
+    .toolbar-left,
+    .toolbar-right{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .toolbar-left .search{
+        grid-column:1/-1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="main">
+<div class="content">
+
+<!-- PAGE HEADING -->
+
+<section class="heading">
+
+    <div>
+        <h1>Attendance Management</h1>
+        <p>
+            Manage all student attendance directly through the attendance register.
+        </p>
+    </div>
+
+    <div class="heading-actions">
+
+        <button class="btn btn-primary" id="addBtn">
+            <i class="fa-solid fa-plus"></i>
+            Add Student
+        </button>
+
+    </div>
+
+</section>
+
+<!-- COURSE HEADER -->
+
+<section class="course-header">
+
+    <div>
+        <h2 id="courseTitle">All Grades All Subjects</h2>
+        <p>
+            Student Attendance Register · Cognitive Learning
+        </p>
+    </div>
+
+    <div class="course-badge">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span id="courseDate"></span>
+    </div>
+
+</section>
+
+<!-- TABLE PANEL -->
+
+<section class="table-panel">
+
+    <!-- FILTER TOOLBAR -->
+
+    <div class="toolbar">
+
+        <div class="toolbar-left">
+
+            <div class="search">
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    class="control"
+                    id="searchInput"
+                    placeholder="Search student name..."
+                >
+            </div>
+
+            <select class="control" id="gradeFilter">
+                <option value="">All Grades</option>
+                <option>Cambridge IGCSE</option>
+                <option>O-Level</option>
+                <option>AS-Level</option>
+                <option>A2-Level</option>
+            </select>
+
+            <select class="control" id="subjectFilter">
+                <option value="">All Subjects</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Computer Science</option>
+                <option>Biology</option>
+                <option>English</option>
+            </select>
+
+        </div>
+
+        <div class="toolbar-right">
+
+            <input
+                type="date"
+                class="control"
+                id="dateFilter"
+            >
+
+            <select class="control" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <button class="btn btn-light" id="resetBtn">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE INFORMATION -->
+
+    <div class="table-info">
+
+        <strong>
+            <i class="fa-solid fa-table-list"></i>
+            Student Attendance Register
+        </strong>
+
+        <span id="recordCount">0 Student Records</span>
+
+    </div>
+
+    <!-- ATTENDANCE TABLE -->
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Father's Name</th>
+                    <th>Grade</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>OnSite</th>
+                    <th>Online</th>
+                    <th>Status</th>
+                    <th>Student Type</th>
+                    <th>Manage</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+</div>
+</main>
+
+<!-- ADD STUDENT MODAL -->
+
+<div class="modal" id="studentModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h3 id="modalTitle">
+                Add Student to Attendance
+            </h3>
+
+            <button type="button" class="close-btn" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Student Name *</label>
+                        <input
+                            id="studentName"
+                            required
+                            placeholder="Student name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input
+                            id="fatherName"
+                            placeholder="Father's name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Grade *</label>
+                        <select id="studentGrade" required>
+                            <option value="">Select Grade</option>
+                            <option>Cambridge IGCSE</option>
+                            <option>O-Level</option>
+                            <option>AS-Level</option>
+                            <option>A2-Level</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <select id="studentSubject" required>
+                            <option value="">Select Subject</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Computer Science</option>
+                            <option>Biology</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input
+                            type="date"
+                            id="studentDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time *</label>
+                        <input
+                            type="time"
+                            id="studentTime"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Student Type *</label>
+                        <select id="studentType" required>
+                            <option>Regular</option>
+                            <option>Private</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        <i class="fa-solid fa-check"></i>
+                        Save Student
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   COGNITIVE LEARNING ATTENDANCE MANAGEMENT
+   AUTOMATIC ONLINE / ONSITE ATTENDANCE
+========================================= */
+
+const STORAGE_KEY = "CLC_EXCEL_STYLE_ATTENDANCE";
+
+const $ = id => document.getElementById(id);
+
+/* DATE & TIME */
+
+function getLocalDate(){
+
+    const d = new Date();
+
+    const year = d.getFullYear();
+    const month = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+}
+
+const today = getLocalDate();
+
+function getTime(){
+
+    return new Date().toLocaleTimeString("en-GB",{
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+}
+
+$("courseDate").textContent =
+    new Date().toLocaleDateString("en-PK",{
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+
+
+/* =========================================
+   SAMPLE STUDENT DATA
+   ALL STUDENTS DEFAULT TO ABSENT
+========================================= */
+
+const sampleData = [
+
+    {
+        id:1,
+        name:"Student 1",
+        father:"Muhammad Ali",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"09:00",
+        mode:"",
+        status:"Absent",
+        type:"Regular"
+    },
+
+    {
+        id:2,
+        name:"Student 2",
+        father:"Ahmed Khan",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"09:15",
+        mode:"",
+        status:"Absent",
+        type:"Regular"
+    },
+
+    {
+        id:3,
+        name:"Student 3",
+        father:"Usman Ahmed",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"09:30",
+        mode:"",
+        status:"Absent",
+        type:"Private"
+    },
+
+    {
+        id:4,
+        name:"Student 4",
+        father:"Bilal Khan",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"10:00",
+        mode:"",
+        status:"Absent",
+        type:"Regular"
+    },
+
+    {
+        id:5,
+        name:"Student 5",
+        father:"Khalid Ahmed",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"10:30",
+        mode:"",
+        status:"Absent",
+        type:"Regular"
+    },
+
+    {
+        id:6,
+        name:"Student 6",
+        father:"Tariq Malik",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"11:00",
+        mode:"",
+        status:"Absent",
+        type:"Private"
+    },
+
+    {
+        id:7,
+        name:"Student 7",
+        father:"Imran Shah",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"11:30",
+        mode:"",
+        status:"Absent",
+        type:"Regular"
+    },
+
+    {
+        id:8,
+        name:"Student 8",
+        father:"Asif Ali",
+        grade:"O-Level",
+        subject:"Computer Science",
+        date:today,
+        time:"12:00",
+        mode:"",
+        status:"Absent",
+        type:"Private"
+    }
+
+];
+
+
+/* =========================================
+   STORAGE MANAGEMENT
+========================================= */
+
+let records = [];
+let editingId = null;
+
+function normalizeRecord(r){
+
+    /*
+       Attendance is valid only when a mode
+       is selected AND the record is Present.
+
+       Old Late / Leave / Absent records
+       become Absent in the new system.
+    */
+
+    const validMode =
+        r.mode === "OnSite" || r.mode === "Online";
+
+    const mode =
+        validMode && r.status === "Present"
+            ? r.mode
+            : "";
+
+    return {
+
+        id:r.id,
+        name:r.name || "",
+        father:r.father || "",
+        grade:r.grade || "O-Level",
+        subject:r.subject || "Computer Science",
+        date:r.date || today,
+        time:r.time || getTime(),
+
+        mode:mode,
+        status:mode ? "Present" : "Absent",
+
+        type:r.type || "Regular"
+
+    };
+}
+
+function loadData(){
+
+    try{
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        records = saved
+            ? JSON.parse(saved)
+            : sampleData;
+
+        if(!Array.isArray(records)){
+            records = sampleData;
+        }
+
+        records = records.map(normalizeRecord);
+
+    }catch(error){
+
+        console.error("Storage error:",error);
+
+        records = sampleData.map(normalizeRecord);
+
+    }
+
+    saveData();
+}
+
+function saveData(){
+
+    try{
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(records)
+        );
+
+    }catch(error){
+
+        console.error("Unable to save attendance:",error);
+
+        alert("Unable to save attendance. Please check your browser storage.");
+
+    }
+}
+
+
+/* =========================================
+   SAFE HTML
+========================================= */
+
+function safe(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+
+    })[char]);
+
+}
+
+
+/* =========================================
+   AUTOMATIC STATUS CLASS
+========================================= */
+
+function statusClass(status){
+
+    return status === "Present"
+        ? "present"
+        : "absent";
+
+}
+
+
+/* =========================================
+   FILTER DATA
+========================================= */
+
+function getFilteredData(){
+
+    const search = $("searchInput").value.toLowerCase().trim();
+
+    const grade = $("gradeFilter").value;
+
+    const subject = $("subjectFilter").value;
+
+    const date = $("dateFilter").value;
+
+    const status = $("statusFilter").value;
+
+    return records.filter(r=>{
+
+        const searchable =
+            `${r.name} ${r.father}`.toLowerCase();
+
+        return (
+
+            (!search || searchable.includes(search)) &&
+
+            (!grade || r.grade === grade) &&
+
+            (!subject || r.subject === subject) &&
+
+            (!date || r.date === date) &&
+
+            (!status || r.status === status)
+
+        );
+
+    }).sort((a,b)=>
+
+        a.date.localeCompare(b.date) ||
+        a.time.localeCompare(b.time)
+
+    );
+
+}
+
+
+/* =========================================
+   UPDATE COURSE TITLE
+========================================= */
+
+function updateCourseTitle(){
+
+    const grade = $("gradeFilter").value;
+
+    const subject = $("subjectFilter").value;
+
+    const gradeNames = {
+
+        "Cambridge IGCSE":"IGCSE",
+        "O-Level":"O Level",
+        "AS-Level":"AS Level",
+        "A2-Level":"A2 Level"
+
+    };
+
+    const selectedGrade =
+        gradeNames[grade] || "All Grades";
+
+    const selectedSubject =
+        subject || "All Subjects";
+
+    $("courseTitle").textContent =
+        `${selectedGrade} ${selectedSubject}`;
+
+}
+
+
+/* =========================================
+   RENDER TABLE
+========================================= */
+
+function renderTable(){
+
+    const filtered = getFilteredData();
+
+    $("recordCount").textContent =
+        `${filtered.length} Student Records`;
+
+    if(!filtered.length){
+
+        $("attendanceBody").innerHTML = `
+
+            <tr>
+
+                <td colspan="11" class="empty">
+
+                    <i class="fa-solid fa-folder-open"
+                       style="font-size:24px;display:block;margin-bottom:9px">
+                    </i>
+
+                    No student attendance records found.
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+    $("attendanceBody").innerHTML = filtered.map(r=>`
+
+        <tr data-id="${Number(r.id)}">
+
+            <!-- STUDENT NAME -->
+
+            <td class="student-name-cell">
+
+                <input
+                    class="editable name-input"
+                    value="${safe(r.name)}"
+                    data-field="name"
+                    aria-label="Student name"
+                >
+
+            </td>
+
+
+            <!-- FATHER NAME -->
+
+            <td>
+
+                <input
+                    class="editable"
+                    value="${safe(r.father)}"
+                    data-field="father"
+                    aria-label="Father name"
+                >
+
+            </td>
+
+
+            <!-- GRADE -->
+
+            <td class="grade-cell">
+
+                <select
+                    class="editable"
+                    data-field="grade"
+                    aria-label="Student grade"
+                >
+
+                    ${[
+
+                        "Cambridge IGCSE",
+                        "O-Level",
+                        "AS-Level",
+                        "A2-Level"
+
+                    ].map(g=>`
+
+                        <option
+                            value="${safe(g)}"
+                            ${r.grade===g?"selected":""}
+                        >
+
+                            ${safe(g)}
+
+                        </option>
+
+                    `).join("")}
+
+                </select>
+
+            </td>
+
+
+            <!-- SUBJECT -->
+
+            <td class="subject-cell">
+
+                <select
+                    class="editable"
+                    data-field="subject"
+                    aria-label="Student subject"
+                >
+
+                    ${[
+
+                        "Mathematics",
+                        "Physics",
+                        "Chemistry",
+                        "Computer Science",
+                        "Biology",
+                        "English"
+
+                    ].map(s=>`
+
+                        <option
+                            value="${safe(s)}"
+                            ${r.subject===s?"selected":""}
+                        >
+
+                            ${safe(s)}
+
+                        </option>
+
+                    `).join("")}
+
+                </select>
+
+            </td>
+
+
+            <!-- DATE -->
+
+            <td>
+
+                <input
+                    type="date"
+                    class="editable date-input"
+                    value="${safe(r.date)}"
+                    data-field="date"
+                    aria-label="Attendance date"
+                >
+
+            </td>
+
+
+            <!-- TIME -->
+
+            <td>
+
+                <input
+                    type="time"
+                    class="editable"
+                    value="${safe(r.time)}"
+                    data-field="time"
+                    aria-label="Attendance time"
+                >
+
+            </td>
+
+
+            <!-- ONSITE ATTENDANCE -->
+
+            <td class="mode-cell">
+
+                <input
+                    type="checkbox"
+                    class="mode-check"
+                    ${r.mode === "OnSite" ? "checked" : ""}
+                    data-mode="OnSite"
+                    data-id="${Number(r.id)}"
+                    aria-label="OnSite attendance"
+                    title="Mark Present OnSite"
+                >
+
+            </td>
+
+
+            <!-- ONLINE ATTENDANCE -->
+
+            <td class="mode-cell">
+
+                <input
+                    type="checkbox"
+                    class="mode-check"
+                    ${r.mode === "Online" ? "checked" : ""}
+                    data-mode="Online"
+                    data-id="${Number(r.id)}"
+                    aria-label="Online attendance"
+                    title="Mark Present Online"
+                >
+
+            </td>
+
+
+            <!-- AUTOMATIC STATUS -->
+
+            <td>
+
+                <span class="status-display ${statusClass(r.status)}">
+
+                    ${
+                        r.status === "Present"
+                        ? '<i class="fa-solid fa-circle-check"></i> Present'
+                        : '<i class="fa-solid fa-circle-xmark"></i> Absent'
+                    }
+
+                </span>
+
+            </td>
+
+
+            <!-- STUDENT TYPE -->
+
+            <td>
+
+                <select
+                    class="editable type-select"
+                    data-field="type"
+                    aria-label="Student type"
+                >
+
+                    <option
+                        value="Regular"
+                        ${r.type==="Regular"?"selected":""}
+                    >
+                        Regular
+                    </option>
+
+                    <option
+                        value="Private"
+                        ${r.type==="Private"?"selected":""}
+                    >
+                        Private
+                    </option>
+
+                </select>
+
+            </td>
+
+
+            <!-- MANAGE -->
+
+            <td class="row-actions">
+
+                <button
+                    class="icon-btn"
+                    data-edit="${Number(r.id)}"
+                    title="Edit student"
+                    aria-label="Edit student"
+                >
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </button>
+
+                <button
+                    class="icon-btn delete-btn"
+                    data-delete="${Number(r.id)}"
+                    title="Delete student"
+                    aria-label="Delete student"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+/* =========================================
+   INLINE TABLE EDITING
+========================================= */
+
+$("attendanceBody").addEventListener("change",function(e){
+
+    const row = e.target.closest("tr");
+
+    if(!row) return;
+
+    const id = Number(row.dataset.id);
+
+    const record = records.find(r=>r.id===id);
+
+    if(!record) return;
+
+
+    /* EDITABLE FIELDS */
+
+    const field = e.target.dataset.field;
+
+    if(field){
+
+        record[field] = e.target.value;
+
+        saveData();
+
+        if(field === "grade" || field === "subject"){
+
+            updateCourseTitle();
+
+        }
+
+        return;
+
+    }
+
+
+    /* =====================================
+       AUTOMATIC ONLINE / ONSITE ATTENDANCE
+    ===================================== */
+
+    if(e.target.classList.contains("mode-check")){
+
+        const selectedMode = e.target.dataset.mode;
+
+        if(e.target.checked){
+
+            /*
+               If teacher selects OnSite:
+               - Mode becomes OnSite
+               - Status becomes Present
+
+               If teacher selects Online:
+               - Mode becomes Online
+               - Status becomes Present
+
+               Only one mode can be selected.
+            */
+
+            record.mode = selectedMode;
+
+            record.status = "Present";
+
+        }else{
+
+            /*
+               If teacher unchecks the selected mode:
+               - Mode becomes empty
+               - Status becomes Absent
+            */
+
+            if(record.mode === selectedMode){
+
+                record.mode = "";
+
+                record.status = "Absent";
+
+            }
+
+        }
+
+        saveData();
+
+        renderTable();
+
+    }
+
+});
+
+
+/* =========================================
+   TABLE BUTTON ACTIONS
+========================================= */
+
+$("attendanceBody").addEventListener("click",function(e){
+
+    const editButton = e.target.closest("[data-edit]");
+
+    const deleteButton = e.target.closest("[data-delete]");
+
+
+    /* EDIT STUDENT */
+
+    if(editButton){
+
+        const id = Number(editButton.dataset.edit);
+
+        const record = records.find(r=>r.id===id);
+
+        if(record){
+
+            openModal(record);
+
+        }
+
+        return;
+
+    }
+
+
+    /* DELETE STUDENT */
+
+    if(deleteButton){
+
+        const id = Number(deleteButton.dataset.delete);
+
+        const record = records.find(r=>r.id===id);
+
+        if(!record) return;
+
+        if(confirm(`Delete ${record.name} from this attendance register?`)){
+
+            records = records.filter(r=>r.id!==id);
+
+            saveData();
+
+            renderTable();
+
+        }
+
+    }
+
+});
+
+
+/* =========================================
+   OPEN ADD / EDIT MODAL
+========================================= */
+
+function openModal(record=null){
+
+    $("studentForm").reset();
+
+    editingId = record ? record.id : null;
+
+    $("modalTitle").textContent = record
+
+        ? "Edit Student"
+
+        : "Add Student to Attendance";
+
+
+    $("studentName").value =
+        record?.name || "";
+
+    $("fatherName").value =
+        record?.father || "";
+
+    $("studentGrade").value =
+        record?.grade || "";
+
+    $("studentSubject").value =
+        record?.subject || "";
+
+    $("studentDate").value =
+        record?.date || today;
+
+    $("studentTime").value =
+        record?.time || getTime();
+
+    $("studentType").value =
+        record?.type || "Regular";
+
+
+    /*
+       Attendance mode and status are deliberately
+       not included in this form.
+
+       New students always start as Absent.
+       Editing a student preserves existing attendance.
+    */
+
+    $("studentModal").classList.add("show");
+
+}
+
+
+/* =========================================
+   CLOSE MODAL
+========================================= */
+
+function closeModal(){
+
+    $("studentModal").classList.remove("show");
+
+    editingId = null;
+
+}
+
+$("addBtn").addEventListener("click",()=>openModal());
+
+$("closeModal").addEventListener("click",closeModal);
+
+$("cancelBtn").addEventListener("click",closeModal);
+
+$("studentModal").addEventListener("click",e=>{
+
+    if(e.target === $("studentModal")){
+
+        closeModal();
+
+    }
+
+});
+
+
+/* =========================================
+   SAVE STUDENT
+========================================= */
+
+$("studentForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const existingRecord = editingId
+
+        ? records.find(r=>r.id===editingId)
+
+        : null;
+
+
+    const data = {
+
+        id:editingId || Date.now(),
+
+        name:$("studentName").value.trim(),
+
+        father:$("fatherName").value.trim(),
+
+        grade:$("studentGrade").value,
+
+        subject:$("studentSubject").value,
+
+        date:$("studentDate").value,
+
+        time:$("studentTime").value,
+
+        /*
+           Existing attendance is preserved
+           when editing a student.
+
+           New students start absent.
+        */
+
+        mode:existingRecord?.mode || "",
+
+        status:existingRecord?.mode
+            ? "Present"
+            : "Absent",
+
+        type:$("studentType").value
+
+    };
+
+
+    if(editingId){
+
+        records = records.map(r=>
+
+            r.id === editingId
+
+                ? data
+
+                : r
+
+        );
+
+    }else{
+
+        records.push(data);
+
+    }
+
+
+    saveData();
+
+    renderTable();
+
+    updateCourseTitle();
+
+    closeModal();
+
+});
+
+
+/* =========================================
+   FILTER EVENTS
+========================================= */
+
+[
+
+    "searchInput",
+    "gradeFilter",
+    "subjectFilter",
+    "dateFilter",
+    "statusFilter"
+
+].forEach(id=>{
+
+    $(id).addEventListener("input",renderTable);
+
+    $(id).addEventListener("change",renderTable);
+
+});
+
+
+/* GRADE / SUBJECT TITLE */
+
+$("gradeFilter").addEventListener("change",updateCourseTitle);
+
+$("subjectFilter").addEventListener("change",updateCourseTitle);
+
+
+/* =========================================
+   RESET FILTERS
+========================================= */
+
+$("resetBtn").addEventListener("click",()=>{
+
+    $("searchInput").value = "";
+
+    $("gradeFilter").value = "";
+
+    $("subjectFilter").value = "";
+
+    $("dateFilter").value = "";
+
+    $("statusFilter").value = "";
+
+    updateCourseTitle();
+
+    renderTable();
+
+});
+
+
+/* =========================================
+   INITIALIZE ATTENDANCE SYSTEM
+========================================= */
+
+loadData();
+
+updateCourseTitle();
+
+renderTable();
+
+</script>
+
+</body>
+</html>

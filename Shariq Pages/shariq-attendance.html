@@ -1,0 +1,1862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1167d8">
+
+<title>Teacher Attendance | Cognitive Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1769df;
+    --primary-dark: #104eaf;
+    --light-blue: #eaf3ff;
+    --background: #f3f6fc;
+    --white: #ffffff;
+    --text: #202e45;
+    --muted: #8b98ac;
+    --border: #e9eef6;
+    --green: #19b985;
+    --red: #f16b73;
+    --orange: #f3a847;
+    --purple: #9272e9;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 17px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 0%, #e6f0ff 0%, transparent 28%),
+        var(--background);
+}
+
+/* PAGE TITLE */
+
+.page-heading {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heading-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 18px;
+    background: linear-gradient(135deg, #287ff0, #0752b7);
+    box-shadow: 0 6px 15px #1769df30;
+}
+
+.page-heading h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.breadcrumb {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.breadcrumb span {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* TOP GRID */
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr;
+    gap: 14px;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+.card {
+    position: relative;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #e9eef6;
+    border-radius: 16px;
+    padding: 15px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(35,65,110,.045);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+    box-shadow: 0 9px 26px rgba(35,65,110,.09);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.title-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--light-blue);
+}
+
+.card-subtitle {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: auto;
+}
+
+/* TIMESHEET */
+
+.timesheet-card {
+    background: linear-gradient(145deg, #ffffff 45%, #f0f6ff);
+}
+
+.punch-box {
+    background: #f6f9fe;
+    border: 1px solid #eaf0fa;
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 4px #f3a84720;
+}
+
+.punch-label {
+    font-size: 10px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.punch-date {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.progress-circle {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--primary) 0deg,
+        #3f9cff var(--progress),
+        #e9eff8 var(--progress),
+        #e9eff8 360deg
+    );
+    margin: 13px auto 9px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: 0 5px 16px #1769df15;
+}
+
+.progress-circle::before {
+    content: "";
+    width: 98px;
+    height: 98px;
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.circle-inner {
+    z-index: 1;
+    text-align: center;
+}
+
+.circle-inner strong {
+    font-size: 18px;
+    font-weight: 800;
+    display: block;
+    letter-spacing: -.6px;
+}
+
+.circle-inner small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.punch-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 9px auto 11px;
+    width: 85%;
+    padding: 11px 15px;
+    border-radius: 9px;
+    color: white;
+    font-size: 11px;
+    font-weight: 750;
+    background: linear-gradient(110deg, #20c38b, #0da875);
+    box-shadow: 0 5px 13px #19b98535;
+    transition: .25s;
+}
+
+.punch-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px #19b98545;
+}
+
+.punch-button.out {
+    background: linear-gradient(110deg, #ff807c, #eb565d);
+    box-shadow: 0 5px 13px #f16b7335;
+}
+
+.punch-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.timesheet-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    text-align: center;
+}
+
+.timesheet-footer div {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.timesheet-footer div:first-child {
+    border-right: 1px solid var(--border);
+}
+
+.timesheet-footer strong {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 750;
+    margin-top: 4px;
+}
+
+/* STATISTICS */
+
+.statistics-card {
+    background: linear-gradient(145deg, #fff, #fafdff);
+}
+
+.stat-item {
+    background: #fbfcff;
+    border: 1px solid #edf1f7;
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    transition: .2s;
+}
+
+.stat-item:hover {
+    background: #f5f9ff;
+    border-color: #dce9fc;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.stat-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #69778c;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+}
+
+.stat-top strong {
+    font-size: 10px;
+    color: var(--text);
+    font-weight: 750;
+}
+
+.progress-track {
+    height: 6px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    width: 0%;
+    transition: width .7s ease;
+}
+
+.green { background: linear-gradient(90deg,#27c99b,#66dfbd); }
+.red { background: linear-gradient(90deg,#f06a76,#ff9a9d); }
+.orange { background: linear-gradient(90deg,#f3a747,#ffd078); }
+.blue { background: linear-gradient(90deg,#2879e7,#66b5ff); }
+.yellow { background: linear-gradient(90deg,#d9bd36,#f7df68); }
+
+.green-bg { background: #e6faf3; color: #16a777; }
+.red-bg { background: #fff0f1; color: #ed6671; }
+.orange-bg { background: #fff5e7; color: #e59b36; }
+.blue-bg { background: #eaf3ff; color: #2879e7; }
+.purple-bg { background: #f1edff; color: #9272e9; }
+
+/* ACTIVITY */
+
+.activity-card {
+    background: linear-gradient(145deg, #ffffff, #fbfaff);
+}
+
+.activity-list {
+    position: relative;
+    padding: 3px 0 0 5px;
+}
+
+.activity-item {
+    display: flex;
+    gap: 11px;
+    position: relative;
+    min-height: 52px;
+}
+
+.activity-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 13px;
+    bottom: 0;
+    border-left: 1px dashed #dce5f1;
+}
+
+.activity-dot {
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--green);
+    background: white;
+    border-radius: 50%;
+    flex-shrink: 0;
+    z-index: 1;
+    margin-top: 2px;
+}
+
+.activity-info {
+    font-size: 10px;
+    padding-bottom: 13px;
+}
+
+.activity-info strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #344258;
+}
+
+.activity-info small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.activity-empty {
+    padding: 20px 8px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.activity-empty i {
+    display: block;
+    font-size: 23px;
+    color: #b5c9e8;
+    margin-bottom: 9px;
+}
+
+/* BOTTOM GRID */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+}
+
+.table-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-heading {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+.table-heading i {
+    color: var(--primary);
+    background: var(--light-blue);
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+}
+
+.table-wrap {
+    flex: 1;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 9px;
+}
+
+th {
+    font-weight: 750;
+    background: #f8faff;
+    color: #64738a;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+td {
+    color: #69778c;
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: #f4f8ff;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.status-completed {
+    background: #e7faf2;
+    color: #119a6d;
+}
+
+.status-working {
+    background: #eaf3ff;
+    color: #2474d9;
+}
+
+/* CHART */
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: linear-gradient(145deg, #fff, #fbfdff);
+}
+
+.chart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 10px;
+    font-size: 8px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.chart {
+    flex: 1;
+    min-height: 100px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 5px 0;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.chart-group {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.bar {
+    width: 10px;
+    min-height: 3px;
+    border-radius: 5px 5px 0 0;
+    transition: height .5s;
+    cursor: pointer;
+}
+
+.blue-bar {
+    background: linear-gradient(180deg,#65b4ff,#2879e7);
+}
+
+.green-bar {
+    background: linear-gradient(180deg,#8ce8c8,#20bb8a);
+}
+
+.bar:hover {
+    opacity: .7;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    font-size: 9px;
+    color: #8996a9;
+    padding-top: 9px;
+}
+
+/* SCROLLBARS */
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1ddec;
+    border-radius: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .dashboard {
+        overflow-y: auto;
+        height: 100dvh;
+    }
+
+    .top-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .activity-card {
+        grid-column: span 2;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+        flex: none;
+    }
+
+    .table-card {
+        min-height: 250px;
+    }
+
+    .chart-card {
+        min-height: 230px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-card {
+        grid-column: span 1;
+    }
+
+    .page-heading h2 {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-card {
+        min-height: 240px;
+    }
+
+    .chart-card {
+        min-height: 220px;
+    }
+
+    .heading-icon {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+/* SMALL HEIGHT DESKTOP */
+
+@media (min-width: 1001px) and (max-height: 720px) {
+    .dashboard {
+        padding: 10px 14px;
+        gap: 9px;
+    }
+
+    .page-heading h2 {
+        font-size: 17px;
+    }
+
+    .heading-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .top-grid {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    .card-title {
+        margin-bottom: 8px;
+    }
+
+    .progress-circle {
+        width: 90px;
+        height: 90px;
+        margin: 7px auto;
+    }
+
+    .progress-circle::before {
+        width: 76px;
+        height: 76px;
+    }
+
+    .circle-inner strong {
+        font-size: 15px;
+    }
+
+    .punch-button {
+        padding: 8px;
+        margin: 6px auto;
+    }
+
+    .stat-item {
+        padding: 6px 8px;
+        margin-bottom: 5px;
+    }
+
+    .activity-item {
+        min-height: 39px;
+    }
+
+    .activity-info {
+        padding-bottom: 8px;
+    }
+
+    th, td {
+        padding: 9px 7px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-heading">
+
+        <div class="heading-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div>
+            <h2>Attendance</h2>
+            <div class="breadcrumb">
+                Teacher Portal / <span>Attendance Management</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TOP SECTION -->
+
+    <div class="top-grid">
+
+        <!-- TIMESHEET -->
+
+        <div class="card timesheet-card">
+
+            <div class="card-title">
+                <span class="title-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </span>
+                Timesheet
+                <span class="card-subtitle">Daily tracking</span>
+            </div>
+
+            <div class="punch-box">
+
+                <span class="status-indicator" id="statusIndicator"></span>
+
+                <div>
+                    <div class="punch-label" id="punchStatus">
+                        Not Punched In
+                    </div>
+
+                    <div class="punch-date" id="punchDate">
+                        Waiting for attendance
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="progress-circle"
+                 id="progressCircle"
+                 style="--progress: 0deg">
+
+                <div class="circle-inner">
+                    <strong id="workingHours">0.00 hrs</strong>
+                    <small>Working Hours</small>
+                </div>
+
+            </div>
+
+            <button class="punch-button" id="punchButton">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Punch In
+            </button>
+
+            <div class="timesheet-footer">
+
+                <div>
+                    <i class="fa-solid fa-mug-hot"></i> BREAK
+                    <strong id="breakHours">0 hrs</strong>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-bolt"></i> OVERTIME
+                    <strong id="overtimeHours">0 hrs</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="card statistics-card">
+
+            <div class="card-title">
+                <span class="title-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </span>
+                Statistics
+                <span class="card-subtitle">Performance overview</span>
+            </div>
+
+
+            <div class="stat-item">
+
+                <div class="stat-top">
+                    <div class="stat-name">
+                        <span class="stat-icon green-bg">
+                            <i class="fa-solid fa-sun"></i>
+                        </span>
+                        Today
+                    </div>
+
+                    <strong id="todayStat">0 / 8 hrs</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill green"
+                         id="todayProgress"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-item">
+
+                <div class="stat-top">
+                    <div class="stat-name">
+                        <span class="stat-icon red-bg">
+                            <i class="fa-solid fa-calendar-week"></i>
+                        </span>
+                        This Week
+                    </div>
+
+                    <strong id="weekStat">0 / 40 hrs</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill red"
+                         id="weekProgress"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-item">
+
+                <div class="stat-top">
+                    <div class="stat-name">
+                        <span class="stat-icon orange-bg">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </span>
+                        This Month
+                    </div>
+
+                    <strong id="monthStat">0 / 160 hrs</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill orange"
+                         id="monthProgress"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-item">
+
+                <div class="stat-top">
+                    <div class="stat-name">
+                        <span class="stat-icon blue-bg">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </span>
+                        Remaining
+                    </div>
+
+                    <strong id="remainingStat">160 hrs</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill blue"
+                         id="remainingProgress"
+                         style="width:100%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-item">
+
+                <div class="stat-top">
+                    <div class="stat-name">
+                        <span class="stat-icon purple-bg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        Overtime
+                    </div>
+
+                    <strong id="totalOvertime">0 hrs</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill yellow"
+                         id="overtimeProgress"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITY -->
+
+        <div class="card activity-card">
+
+            <div class="card-title">
+                <span class="title-icon"
+                      style="background:#f0edff;color:#9272e9">
+                    <i class="fa-solid fa-list-check"></i>
+                </span>
+                Today's Activity
+                <span class="card-subtitle">Live timeline</span>
+            </div>
+
+            <div class="activity-list" id="activityList">
+
+                <div class="activity-empty">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                    Attendance not started
+                    <div style="margin-top:5px;font-size:9px">
+                        Your activity will appear here
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM SECTION -->
+
+    <div class="bottom-grid">
+
+        <!-- ATTENDANCE TABLE -->
+
+        <div class="card table-card">
+
+            <div class="table-heading">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Attendance History
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Date</th>
+                            <th>Punch In</th>
+                            <th>Punch Out</th>
+                            <th>Production</th>
+                            <th>Break</th>
+                            <th>Overtime</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable">
+
+                        <tr>
+                            <td colspan="8">
+                                No attendance records available
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHART -->
+
+        <div class="card chart-card">
+
+            <div class="card-title chart-heading">
+
+                <span style="display:flex;align-items:center;gap:9px">
+                    <span class="title-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </span>
+                    Daily Records
+                </span>
+
+                <span class="card-subtitle">Last 7 days</span>
+
+            </div>
+
+            <div class="chart-legend">
+
+                <span class="legend-item">
+                    <span class="legend-dot"
+                          style="background:#20bb8a"></span>
+                    Production
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-dot"
+                          style="background:#2879e7"></span>
+                    Total time
+                </span>
+
+            </div>
+
+            <div class="chart" id="chart"></div>
+
+            <div class="chart-labels" id="chartLabels"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ===================================
+   1. CONFIGURATION
+=================================== */
+
+const ATTENDANCE_CONFIG = {
+    teacherName: "Teacher",
+    dailyTarget: 8,
+    weeklyTarget: 40,
+    monthlyTarget: 160,
+    breakMinutes: 60,
+    storageKey: "clc_teacher_attendance"
+};
+
+
+/* ===================================
+   2. VARIABLES
+=================================== */
+
+let attendanceRecords = JSON.parse(
+    localStorage.getItem(ATTENDANCE_CONFIG.storageKey) || "[]"
+);
+
+let currentRecord = null;
+
+
+/* ===================================
+   3. DATE FUNCTIONS
+=================================== */
+
+function getTodayKey() {
+
+    const d = new Date();
+
+    const year = d.getFullYear();
+
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+
+    const day = String(d.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function getDateKey(date) {
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function getTime(date) {
+
+    return new Date(date).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+}
+
+
+function formatDate(date) {
+
+    return new Date(date).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+}
+
+
+function saveRecords() {
+
+    localStorage.setItem(
+        ATTENDANCE_CONFIG.storageKey,
+        JSON.stringify(attendanceRecords)
+    );
+
+}
+
+
+/* ===================================
+   4. FIND TODAY RECORD
+=================================== */
+
+function findTodayRecord() {
+
+    const today = getTodayKey();
+
+    return attendanceRecords.find(
+        record => record.date === today && !record.punchOut
+    ) || null;
+
+}
+
+
+/* ===================================
+   5. PUNCH IN / PUNCH OUT
+=================================== */
+
+document.getElementById("punchButton")
+.addEventListener("click", function() {
+
+    if (!currentRecord) {
+
+        const now = new Date();
+
+        currentRecord = {
+
+            id: Date.now(),
+
+            date: getTodayKey(),
+
+            punchIn: now.toISOString(),
+
+            punchOut: null,
+
+            breakMinutes: 0,
+
+            status: "Present"
+
+        };
+
+        attendanceRecords.unshift(currentRecord);
+
+        saveRecords();
+
+        addActivity("Punch In", getTime(now));
+
+        updateDashboard();
+
+    }
+
+    else {
+
+        const confirmPunch = confirm(
+            "Are you sure you want to Punch Out?"
+        );
+
+        if (!confirmPunch) return;
+
+        const now = new Date();
+
+        currentRecord.punchOut = now.toISOString();
+
+        saveRecords();
+
+        addActivity("Punch Out", getTime(now));
+
+        currentRecord = null;
+
+        updateDashboard();
+
+    }
+
+});
+
+
+/* ===================================
+   6. WORKING HOURS
+=================================== */
+
+function getWorkingHours(record) {
+
+    if (!record) return 0;
+
+    const start = new Date(record.punchIn);
+
+    const end = record.punchOut
+        ? new Date(record.punchOut)
+        : new Date();
+
+    const milliseconds = end - start;
+
+    const hours = milliseconds / 3600000;
+
+    return Math.max(
+        0,
+        hours - (record.breakMinutes || 0) / 60
+    );
+
+}
+
+
+function getOvertime(hours) {
+
+    return Math.max(
+        0,
+        hours - ATTENDANCE_CONFIG.dailyTarget
+    );
+
+}
+
+
+/* ===================================
+   7. ACTIVITY TIMELINE
+=================================== */
+
+function addActivity(title, time) {
+
+    const list = document.getElementById("activityList");
+
+    const item = document.createElement("div");
+
+    item.className = "activity-item";
+
+    const dot = document.createElement("div");
+
+    dot.className = "activity-dot";
+
+    const info = document.createElement("div");
+
+    info.className = "activity-info";
+
+    const strong = document.createElement("strong");
+
+    strong.textContent = title;
+
+    const small = document.createElement("small");
+
+    small.textContent = time;
+
+    info.append(strong, small);
+
+    item.append(dot, info);
+
+    const empty = list.querySelector(".activity-empty");
+
+    if (empty) {
+        list.innerHTML = "";
+    }
+
+    list.prepend(item);
+
+}
+
+
+/* ===================================
+   8. WEEK RECORDS
+=================================== */
+
+function getWeekRecords() {
+
+    const now = new Date();
+
+    const start = new Date(now);
+
+    const day = (now.getDay() + 6) % 7;
+
+    start.setDate(now.getDate() - day);
+
+    start.setHours(0, 0, 0, 0);
+
+    return attendanceRecords.filter(record => {
+
+        const date = new Date(record.date + "T00:00:00");
+
+        return date >= start && date <= now;
+
+    });
+
+}
+
+
+/* ===================================
+   9. MONTH RECORDS
+=================================== */
+
+function getMonthRecords() {
+
+    const now = new Date();
+
+    return attendanceRecords.filter(record => {
+
+        const date = new Date(record.date + "T00:00:00");
+
+        return date.getMonth() === now.getMonth()
+            && date.getFullYear() === now.getFullYear();
+
+    });
+
+}
+
+
+/* ===================================
+   10. PROGRESS BARS
+=================================== */
+
+function setProgress(type, value, target) {
+
+    const percentage = Math.min(
+        100,
+        value / target * 100
+    );
+
+    document.getElementById(type + "Stat").textContent =
+        value.toFixed(1) + " / " + target + " hrs";
+
+    document.getElementById(type + "Progress").style.width =
+        percentage + "%";
+
+}
+
+
+/* ===================================
+   11. UPDATE DASHBOARD
+=================================== */
+
+function updateDashboard() {
+
+    const today = getTodayKey();
+
+    currentRecord = findTodayRecord();
+
+    const completedToday = attendanceRecords.find(
+        record => record.date === today && record.punchOut
+    );
+
+    const activeRecord = currentRecord || completedToday;
+
+    const hours = getWorkingHours(activeRecord);
+
+    const overtime = getOvertime(hours);
+
+    const breakTime = activeRecord
+        ? (activeRecord.breakMinutes || 0) / 60
+        : 0;
+
+
+    /* WORKING HOURS */
+
+    document.getElementById("workingHours").textContent =
+        hours.toFixed(2) + " hrs";
+
+    document.getElementById("breakHours").textContent =
+        breakTime.toFixed(2) + " hrs";
+
+    document.getElementById("overtimeHours").textContent =
+        overtime.toFixed(2) + " hrs";
+
+
+    /* PROGRESS CIRCLE */
+
+    const percentage = Math.min(
+        100,
+        hours / ATTENDANCE_CONFIG.dailyTarget * 100
+    );
+
+    document.getElementById("progressCircle")
+        .style.setProperty(
+            "--progress",
+            (percentage * 3.6) + "deg"
+        );
+
+
+    /* STATUS INDICATOR */
+
+    const indicator = document.getElementById("statusIndicator");
+
+    if (currentRecord) {
+
+        indicator.style.background = "#19b985";
+
+        indicator.style.boxShadow = "0 0 0 4px #19b98520";
+
+    } else if (completedToday) {
+
+        indicator.style.background = "#2879e7";
+
+        indicator.style.boxShadow = "0 0 0 4px #2879e720";
+
+    } else {
+
+        indicator.style.background = "#f3a847";
+
+        indicator.style.boxShadow = "0 0 0 4px #f3a84720";
+
+    }
+
+
+    /* PUNCH BUTTON */
+
+    const button = document.getElementById("punchButton");
+
+    const status = document.getElementById("punchStatus");
+
+    const dateText = document.getElementById("punchDate");
+
+
+    if (currentRecord) {
+
+        button.innerHTML =
+            '<i class="fa-solid fa-right-from-bracket"></i> Punch Out';
+
+        button.classList.add("out");
+
+        button.disabled = false;
+
+        status.textContent =
+            "Punched In at " + getTime(currentRecord.punchIn);
+
+        dateText.textContent = "Currently working";
+
+    }
+
+    else if (completedToday) {
+
+        button.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Attendance Completed';
+
+        button.classList.remove("out");
+
+        button.disabled = true;
+
+        status.textContent = "Attendance Completed";
+
+        dateText.textContent =
+            "Punched Out at " + getTime(completedToday.punchOut);
+
+    }
+
+    else {
+
+        button.innerHTML =
+            '<i class="fa-solid fa-right-to-bracket"></i> Punch In';
+
+        button.classList.remove("out");
+
+        button.disabled = false;
+
+        status.textContent = "Not Punched In";
+
+        dateText.textContent = "Waiting for attendance";
+
+    }
+
+
+    /* STATISTICS */
+
+    const weekRecords = getWeekRecords();
+
+    const monthRecords = getMonthRecords();
+
+    const weekHours = weekRecords.reduce(
+        (sum, record) => sum + getWorkingHours(record), 0
+    );
+
+    const monthHours = monthRecords.reduce(
+        (sum, record) => sum + getWorkingHours(record), 0
+    );
+
+    const totalOvertime = attendanceRecords.reduce(
+        (sum, record) =>
+            sum + getOvertime(getWorkingHours(record)), 0
+    );
+
+
+    setProgress("today", hours, 8);
+
+    setProgress("week", weekHours, 40);
+
+    setProgress("month", monthHours, 160);
+
+
+    /* REMAINING */
+
+    const remaining = Math.max(0, 160 - monthHours);
+
+    document.getElementById("remainingStat").textContent =
+        remaining.toFixed(1) + " hrs";
+
+    document.getElementById("remainingProgress").style.width =
+        Math.max(0, 100 - monthHours / 160 * 100) + "%";
+
+
+    /* OVERTIME */
+
+    document.getElementById("totalOvertime").textContent =
+        totalOvertime.toFixed(1) + " hrs";
+
+    document.getElementById("overtimeProgress").style.width =
+        Math.min(100, totalOvertime / 20 * 100) + "%";
+
+
+    /* RENDER */
+
+    renderAttendanceTable();
+
+    renderChart();
+
+}
+
+
+/* ===================================
+   12. ATTENDANCE TABLE
+=================================== */
+
+function renderAttendanceTable() {
+
+    const table = document.getElementById("attendanceTable");
+
+    table.innerHTML = "";
+
+    const records = attendanceRecords.slice(0, 15);
+
+    if (!records.length) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 8;
+
+        cell.textContent = "No attendance records available";
+
+        row.appendChild(cell);
+
+        table.appendChild(row);
+
+        return;
+
+    }
+
+
+    records.forEach((record, index) => {
+
+        const hours = getWorkingHours(record);
+
+        const overtime = getOvertime(hours);
+
+        const row = document.createElement("tr");
+
+        const values = [
+
+            index + 1,
+
+            formatDate(record.date + "T00:00:00"),
+
+            getTime(record.punchIn),
+
+            record.punchOut
+                ? getTime(record.punchOut)
+                : "--",
+
+            hours.toFixed(2) + " hrs",
+
+            ((record.breakMinutes || 0) / 60).toFixed(2) + " hrs",
+
+            overtime.toFixed(2) + " hrs"
+
+        ];
+
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+
+        /* STATUS */
+
+        const statusCell = document.createElement("td");
+
+        const badge = document.createElement("span");
+
+        badge.className = "status-pill " +
+            (record.punchOut
+                ? "status-completed"
+                : "status-working");
+
+        badge.textContent = record.punchOut
+            ? "Completed"
+            : "Working";
+
+        statusCell.appendChild(badge);
+
+        row.appendChild(statusCell);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+/* ===================================
+   13. DAILY RECORDS CHART
+=================================== */
+
+function renderChart() {
+
+    const chart = document.getElementById("chart");
+
+    const labels = document.getElementById("chartLabels");
+
+    chart.innerHTML = "";
+
+    labels.innerHTML = "";
+
+
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = new Date();
+
+        date.setDate(date.getDate() - i);
+
+        days.push(date);
+
+    }
+
+
+    days.forEach(date => {
+
+        const key = getDateKey(date);
+
+        const record = attendanceRecords.find(
+            r => r.date === key
+        );
+
+        const hours = record
+            ? getWorkingHours(record)
+            : 0;
+
+        const totalHours = hours + (
+            record ? (record.breakMinutes || 0) / 60 : 0
+        );
+
+
+        const group = document.createElement("div");
+
+        group.className = "chart-group";
+
+
+        /* PRODUCTION BAR */
+
+        const greenBar = document.createElement("div");
+
+        greenBar.className = "bar green-bar";
+
+        greenBar.style.height =
+            Math.min(100, hours / 12 * 100) + "%";
+
+        greenBar.title =
+            hours.toFixed(2) + " production hours";
+
+
+        /* TOTAL TIME BAR */
+
+        const blueBar = document.createElement("div");
+
+        blueBar.className = "bar blue-bar";
+
+        blueBar.style.height =
+            Math.min(100, totalHours / 12 * 100) + "%";
+
+        blueBar.title =
+            totalHours.toFixed(2) + " total hours";
+
+
+        group.append(greenBar, blueBar);
+
+        chart.appendChild(group);
+
+
+        /* DAY LABEL */
+
+        const label = document.createElement("span");
+
+        label.textContent = date.toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+        labels.appendChild(label);
+
+    });
+
+}
+
+
+/* ===================================
+   14. RESTORE TODAY'S ACTIVITY
+=================================== */
+
+function restoreTodayActivity() {
+
+    const today = getTodayKey();
+
+    const record = attendanceRecords.find(
+        r => r.date === today
+    );
+
+    if (!record) return;
+
+    addActivity(
+        "Punch In",
+        getTime(record.punchIn)
+    );
+
+    if (record.punchOut) {
+
+        addActivity(
+            "Punch Out",
+            getTime(record.punchOut)
+        );
+
+    }
+
+}
+
+
+/* ===================================
+   15. START APPLICATION
+=================================== */
+
+updateDashboard();
+
+restoreTodayActivity();
+
+
+/* LIVE WORKING HOURS */
+
+setInterval(function() {
+
+    if (currentRecord) {
+
+        updateDashboard();
+
+    }
+
+}, 30000);
+
+</script>
+
+</body>
+</html>
