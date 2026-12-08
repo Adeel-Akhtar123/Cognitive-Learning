@@ -13,49 +13,48 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-:root{
+:root {
     --navy:#071b52;
-    --navy2:#102e70;
+    --navy2:#123b83;
     --blue:#2878ef;
     --cyan:#25bfd0;
     --bg:#f4f7fc;
-    --white:#ffffff;
+    --white:#fff;
     --border:#dce4ef;
     --text:#253550;
     --muted:#8592a8;
     --green:#159d70;
     --red:#df5260;
     --orange:#d9952f;
-    --purple:#7554c6;
 }
 
-*{
+* {
     box-sizing:border-box;
     margin:0;
     padding:0;
 }
 
-body{
+body {
     font-family:Inter,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
     min-height:100vh;
 }
 
-button,input,select{
+button,input,select {
     font:inherit;
 }
 
-button{
+button {
     cursor:pointer;
 }
 
-.main{
+.main {
     width:100%;
     min-height:100vh;
 }
 
-.content{
+.content {
     width:100%;
     max-width:1800px;
     margin:auto;
@@ -64,29 +63,29 @@ button{
 
 /* PAGE HEADING */
 
-.heading{
+.heading {
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     gap:15px;
     margin-bottom:21px;
 }
 
-.heading h1{
+.heading h1 {
     color:var(--navy);
     font-size:23px;
     font-weight:800;
     letter-spacing:-.5px;
 }
 
-.heading p{
+.heading p {
     color:var(--muted);
     font-size:11px;
     margin-top:6px;
     line-height:1.6;
 }
 
-.heading-actions{
+.heading-actions {
     display:flex;
     gap:9px;
     flex-wrap:wrap;
@@ -94,7 +93,7 @@ button{
 
 /* BUTTONS */
 
-.btn{
+.btn {
     border:0;
     border-radius:8px;
     padding:11px 15px;
@@ -107,30 +106,34 @@ button{
     transition:.2s;
 }
 
-.btn-primary{
+.btn:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.btn-primary {
     background:linear-gradient(100deg,var(--blue),var(--cyan));
     color:white;
     box-shadow:0 4px 12px #2878ef25;
 }
 
-.btn-primary:hover{
+.btn-primary:hover {
     transform:translateY(-1px);
-    box-shadow:0 6px 15px #2878ef35;
 }
 
-.btn-light{
+.btn-light {
     background:white;
     color:var(--navy);
     border:1px solid var(--border);
 }
 
-.btn-light:hover{
+.btn-light:hover {
     background:#edf4ff;
 }
 
 /* COURSE HEADER */
 
-.course-header{
+.course-header {
     background:linear-gradient(110deg,#071b52,#123b83);
     color:white;
     padding:21px 23px;
@@ -141,18 +144,18 @@ button{
     gap:15px;
 }
 
-.course-header h2{
+.course-header h2 {
     font-size:18px;
     font-weight:800;
 }
 
-.course-header p{
+.course-header p {
     font-size:10px;
     color:#c3d6f4;
     margin-top:7px;
 }
 
-.course-badge{
+.course-badge {
     background:#ffffff17;
     border:1px solid #ffffff35;
     padding:9px 13px;
@@ -161,20 +164,79 @@ button{
     white-space:nowrap;
 }
 
-/* TABLE PANEL */
+/* SUMMARY */
 
-.table-panel{
+.summary-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    margin:16px 0;
+}
+
+.summary-card {
     background:white;
     border:1px solid var(--border);
-    border-top:0;
-    border-radius:0 0 12px 12px;
+    border-radius:10px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 4px 15px #102e7008;
+}
+
+.summary-icon {
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    background:#edf4ff;
+    color:var(--blue);
+    font-size:15px;
+}
+
+.summary-icon.green {
+    background:#e5f7ef;
+    color:var(--green);
+}
+
+.summary-icon.red {
+    background:#ffeaed;
+    color:var(--red);
+}
+
+.summary-icon.orange {
+    background:#fff4df;
+    color:var(--orange);
+}
+
+.summary-card small {
+    display:block;
+    font-size:9px;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.summary-card strong {
+    font-size:19px;
+    color:var(--navy);
+    font-weight:800;
+}
+
+/* TABLE PANEL */
+
+.table-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
     overflow:hidden;
     box-shadow:0 7px 25px #102e7010;
 }
 
-/* FILTER TOOLBAR */
+/* TOOLBAR */
 
-.toolbar{
+.toolbar {
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -185,18 +247,18 @@ button{
 }
 
 .toolbar-left,
-.toolbar-right{
+.toolbar-right {
     display:flex;
     align-items:center;
     gap:9px;
     flex-wrap:wrap;
 }
 
-.search{
+.search {
     position:relative;
 }
 
-.search i{
+.search i {
     position:absolute;
     left:11px;
     top:12px;
@@ -204,7 +266,7 @@ button{
     font-size:11px;
 }
 
-.control{
+.control {
     height:36px;
     border:1px solid var(--border);
     border-radius:7px;
@@ -216,19 +278,19 @@ button{
     min-width:120px;
 }
 
-.search .control{
+.search .control {
     width:190px;
     padding-left:29px;
 }
 
-.control:focus{
+.control:focus {
     border-color:var(--blue);
     background:white;
 }
 
 /* TABLE INFORMATION */
 
-.table-info{
+.table-info {
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -239,31 +301,30 @@ button{
     flex-wrap:wrap;
 }
 
-.table-info strong{
+.table-info strong {
     font-size:11px;
     color:var(--navy);
 }
 
-.table-info span{
+.table-info span {
     font-size:9px;
     color:var(--muted);
 }
 
 /* TABLE */
 
-.table-wrap{
+.table-wrap {
     width:100%;
     overflow-x:auto;
 }
 
-table{
+table {
     width:100%;
-    min-width:1050px;
+    min-width:1100px;
     border-collapse:collapse;
-    table-layout:auto;
 }
 
-thead th{
+thead th {
     background:#071b52;
     color:white;
     padding:13px 10px;
@@ -275,11 +336,11 @@ thead th{
 }
 
 thead th:first-child,
-thead th:nth-child(2){
+thead th:nth-child(2) {
     text-align:left;
 }
 
-tbody td{
+tbody td {
     padding:8px 9px;
     text-align:center;
     font-size:10px;
@@ -289,80 +350,37 @@ tbody td{
     background:white;
 }
 
-tbody tr:nth-child(even) td{
+tbody tr:nth-child(even) td {
     background:#f8faff;
 }
 
-tbody tr:hover td{
+tbody tr:hover td {
     background:#edf5ff;
 }
 
-/* STUDENT NAME */
-
-.student-name-cell{
+.student-name-cell {
     min-width:155px;
     text-align:left;
     font-weight:700;
     color:var(--navy);
 }
 
-/* EDITABLE INPUTS */
-
-.grade-cell{
+.grade-cell {
     min-width:120px;
 }
 
-.subject-cell{
+.subject-cell {
     min-width:125px;
 }
 
-.editable{
-    width:100%;
-    min-width:80px;
-    height:29px;
-    padding:4px 6px;
-    border:1px solid transparent;
-    background:transparent;
-    color:#34445f;
-    font-size:10px;
-    text-align:center;
-    border-radius:5px;
-    outline:none;
-}
-
-.editable:hover{
-    background:#edf4ff;
-    border-color:#d7e5fb;
-}
-
-.editable:focus{
-    background:white;
-    border-color:var(--blue);
-}
-
-select.editable{
-    cursor:pointer;
-}
-
-.name-input{
-    text-align:left;
-    min-width:125px;
-    font-weight:700;
-    color:var(--navy);
-}
-
-.date-input{
-    min-width:115px;
-}
-
-/* ATTENDANCE MODE */
-
-.mode-cell{
+.mode-cell {
     min-width:75px;
     text-align:center;
 }
 
-.mode-check{
+/* MODE CHECKBOX */
+
+.mode-check {
     appearance:none;
     -webkit-appearance:none;
     width:19px;
@@ -376,17 +394,17 @@ select.editable{
     transition:.2s;
 }
 
-.mode-check:hover{
+.mode-check:hover {
     border-color:var(--blue);
     box-shadow:0 0 0 3px #2878ef12;
 }
 
-.mode-check:checked{
+.mode-check:checked {
     background:var(--blue);
     border-color:var(--blue);
 }
 
-.mode-check:checked:after{
+.mode-check:checked:after {
     content:"✓";
     color:white;
     position:absolute;
@@ -396,9 +414,38 @@ select.editable{
     font-weight:800;
 }
 
-/* AUTOMATIC STATUS */
+.mode-check:disabled {
+    opacity:.5;
+    cursor:wait;
+}
 
-.status-display{
+/* TIME INPUT */
+
+.time-input {
+    width:85px;
+    height:29px;
+    border:1px solid transparent;
+    border-radius:5px;
+    background:transparent;
+    color:var(--text);
+    text-align:center;
+    font-size:10px;
+    outline:none;
+}
+
+.time-input:hover {
+    background:#edf4ff;
+    border-color:#d7e5fb;
+}
+
+.time-input:focus {
+    background:white;
+    border-color:var(--blue);
+}
+
+/* STATUS */
+
+.status-display {
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -410,38 +457,42 @@ select.editable{
     white-space:nowrap;
 }
 
-.status-display.present{
+.status-display.present {
     color:#12865e;
     background:#e5f7ef;
 }
 
-.status-display.absent{
+.status-display.absent {
     color:#d84959;
     background:#ffeaed;
 }
 
-.status-display i{
+.status-display i {
     margin-right:5px;
     font-size:9px;
 }
 
 /* STUDENT TYPE */
 
-.type-select{
-    min-width:90px;
-    text-align:center;
+.type-label {
+    display:inline-block;
+    min-width:75px;
+    padding:6px 9px;
     border-radius:20px;
-    font-weight:600;
+    background:#edf4ff;
+    color:var(--navy);
+    font-size:9px;
+    font-weight:700;
 }
 
-/* ROW ACTIONS */
+/* ACTION */
 
-.row-actions{
+.row-actions {
     white-space:nowrap;
-    min-width:65px;
+    min-width:60px;
 }
 
-.icon-btn{
+.icon-btn {
     width:28px;
     height:28px;
     border:1px solid var(--border);
@@ -450,223 +501,167 @@ select.editable{
     border-radius:6px;
     font-size:10px;
     margin:0 2px;
-    transition:.2s;
 }
 
-.icon-btn:hover{
+.icon-btn:hover {
     background:#edf4ff;
     color:var(--blue);
 }
 
-.delete-btn:hover{
-    background:#fff0f1;
-    color:var(--red);
-}
+/* EMPTY / LOADING */
 
-/* EMPTY STATE */
-
-.empty{
+.empty {
     padding:35px;
     color:var(--muted);
     text-align:center;
     font-size:11px;
 }
 
-/* MODAL */
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:#071b5277;
-    z-index:100;
-    align-items:center;
-    justify-content:center;
-    padding:15px;
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modal-box{
-    background:white;
-    width:540px;
-    max-width:100%;
-    max-height:90vh;
-    overflow-y:auto;
-    border-radius:14px;
-    box-shadow:0 15px 50px #071b5230;
-}
-
-.modal-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:18px 20px;
-    border-bottom:1px solid var(--border);
-}
-
-.modal-header h3{
-    font-size:14px;
-    color:var(--navy);
-}
-
-.close-btn{
-    border:0;
-    width:30px;
-    height:30px;
-    border-radius:7px;
-    background:#f0f3f8;
-    color:var(--navy);
-}
-
-.close-btn:hover{
-    background:#ffecee;
-    color:var(--red);
-}
-
-.modal-body{
-    padding:20px;
-}
-
-/* FORM */
-
-.form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:13px;
-}
-
-.form-group label{
+.empty i {
+    font-size:24px;
     display:block;
-    color:#52617a;
-    font-size:10px;
-    font-weight:700;
-    margin-bottom:7px;
+    margin-bottom:10px;
 }
 
-.form-group input,
-.form-group select{
-    width:100%;
-    height:39px;
-    border:1px solid var(--border);
-    border-radius:7px;
-    padding:0 10px;
-    font-size:10px;
-    outline:none;
-    background:#fff;
+.error-text {
+    color:var(--red);
+    line-height:1.8;
 }
 
-.form-group input:focus,
-.form-group select:focus{
-    border-color:var(--blue);
+/* NOTIFICATION */
+
+#notification {
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:300;
+    max-width:360px;
+    padding:13px 17px;
+    border-radius:9px;
+    background:#071b52;
+    color:white;
+    font-size:11px;
+    box-shadow:0 8px 25px #071b5230;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition:.25s;
 }
 
-.full{
-    grid-column:1/-1;
+#notification.show {
+    opacity:1;
+    transform:translateY(0);
 }
 
-.modal-footer{
-    display:flex;
-    justify-content:flex-end;
-    gap:9px;
-    margin-top:19px;
+#notification.error {
+    background:#b93445;
 }
 
-/* RESPONSIVE DESIGN */
+#notification.success {
+    background:#12865e;
+}
 
-@media(max-width:1100px){
-    .content{
-        padding:20px;
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .summary-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
-
-    .toolbar{
-        align-items:flex-start;
-    }
 }
 
-@media(max-width:760px){
-    .content{
+@media(max-width:760px) {
+    .content {
         padding:17px 12px;
     }
 
-    .heading h1{
+    .heading h1 {
         font-size:20px;
     }
 
-    .course-header{
+    .course-header {
         padding:17px;
     }
 
-    .course-header h2{
+    .course-header h2 {
         font-size:15px;
     }
 
+    .toolbar {
+        align-items:flex-start;
+    }
+
     .toolbar-left,
-    .toolbar-right{
+    .toolbar-right {
         width:100%;
     }
 
-    .search{
-        width:100%;
-    }
-
-    .search .control{
+    .search,
+    .search .control {
         width:100%;
     }
 
     .toolbar-left .control,
-    .toolbar-right .control{
+    .toolbar-right .control {
         flex:1;
     }
 }
 
-@media(max-width:480px){
-    .heading{
+@media(max-width:480px) {
+    .heading {
         align-items:flex-start;
         flex-direction:column;
     }
 
-    .heading-actions{
+    .heading-actions {
         width:100%;
     }
 
-    .heading-actions .btn{
+    .heading-actions .btn {
         flex:1;
     }
 
-    .course-header{
+    .course-header {
         align-items:flex-start;
         flex-direction:column;
     }
 
-    .course-badge{
+    .course-badge {
         white-space:normal;
     }
 
-    .form-grid{
-        grid-template-columns:1fr;
+    .summary-grid {
+        gap:8px;
     }
 
-    .full{
-        grid-column:auto;
+    .summary-card {
+        padding:11px;
+        gap:8px;
     }
 
-    .toolbar-left .control,
-    .toolbar-right .control{
-        min-width:0;
-        width:100%;
+    .summary-card strong {
+        font-size:16px;
+    }
+
+    .summary-icon {
+        width:32px;
+        height:32px;
+        font-size:12px;
     }
 
     .toolbar-left,
-    .toolbar-right{
+    .toolbar-right {
         display:grid;
         grid-template-columns:1fr 1fr;
     }
 
-    .toolbar-left .search{
+    .toolbar-left .search {
         grid-column:1/-1;
+    }
+
+    .toolbar-left .control,
+    .toolbar-right .control {
+        min-width:0;
+        width:100%;
     }
 }
 </style>
@@ -677,288 +672,223 @@ select.editable{
 <main class="main">
 <div class="content">
 
-<!-- PAGE HEADING -->
+    <!-- PAGE HEADING -->
 
-<section class="heading">
+    <section class="heading">
+        <div>
+            <h1>Attendance Management</h1>
+            <p>
+                Manage previously registered and newly registered students
+                through your Cognitive Learning attendance register.
+            </p>
+        </div>
 
-    <div>
-        <h1>Attendance Management</h1>
-        <p>
-            Manage all student attendance directly through the attendance register.
-        </p>
-    </div>
+        <div class="heading-actions">
+            <button class="btn btn-primary" id="refreshBtn" type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh Students
+            </button>
+        </div>
+    </section>
 
-    <div class="heading-actions">
 
-        <button class="btn btn-primary" id="addBtn">
-            <i class="fa-solid fa-plus"></i>
-            Add Student
-        </button>
+    <!-- COURSE HEADER -->
 
-    </div>
+    <section class="course-header">
+        <div>
+            <h2 id="courseTitle">All Grades · All Subjects</h2>
+            <p>
+                Student Attendance Register · Connected to Aiven Database
+            </p>
+        </div>
 
-</section>
+        <div class="course-badge">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span id="courseDate"></span>
+        </div>
+    </section>
 
-<!-- COURSE HEADER -->
 
-<section class="course-header">
+    <!-- SUMMARY CARDS -->
 
-    <div>
-        <h2 id="courseTitle">All Grades All Subjects</h2>
-        <p>
-            Student Attendance Register · Cognitive Learning
-        </p>
-    </div>
+    <section class="summary-grid">
 
-    <div class="course-badge">
-        <i class="fa-solid fa-calendar-days"></i>
-        <span id="courseDate"></span>
-    </div>
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <small>Total Records</small>
+                <strong id="totalCount">0</strong>
+            </div>
+        </div>
 
-</section>
+        <div class="summary-card">
+            <div class="summary-icon green">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <small>Present Students</small>
+                <strong id="presentCount">0</strong>
+            </div>
+        </div>
 
-<!-- TABLE PANEL -->
+        <div class="summary-card">
+            <div class="summary-icon red">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <div>
+                <small>Absent Students</small>
+                <strong id="absentCount">0</strong>
+            </div>
+        </div>
 
-<section class="table-panel">
+        <div class="summary-card">
+            <div class="summary-icon orange">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+                <small>Registered Students</small>
+                <strong id="registeredCount">0</strong>
+            </div>
+        </div>
 
-    <!-- FILTER TOOLBAR -->
+    </section>
 
-    <div class="toolbar">
 
-        <div class="toolbar-left">
+    <!-- TABLE PANEL -->
 
-            <div class="search">
-                <i class="fa-solid fa-search"></i>
+    <section class="table-panel">
 
-                <input
-                    type="text"
-                    class="control"
-                    id="searchInput"
-                    placeholder="Search student name..."
-                >
+        <div class="toolbar">
+
+            <div class="toolbar-left">
+
+                <div class="search">
+                    <i class="fa-solid fa-search"></i>
+                    <input
+                        type="text"
+                        class="control"
+                        id="searchInput"
+                        placeholder="Search student name..."
+                    >
+                </div>
+
+                <select class="control" id="gradeFilter">
+                    <option value="">All Grades</option>
+                    <option>Cambridge IGCSE</option>
+                    <option>O-Level</option>
+                    <option>AS-Level</option>
+                    <option>A2-Level</option>
+                </select>
+
+                <select class="control" id="subjectFilter">
+                    <option value="">All Subjects</option>
+                    <option>Mathematics</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Computer Science</option>
+                    <option>Biology</option>
+                    <option>English</option>
+                </select>
+
             </div>
 
-            <select class="control" id="gradeFilter">
-                <option value="">All Grades</option>
-                <option>Cambridge IGCSE</option>
-                <option>O-Level</option>
-                <option>AS-Level</option>
-                <option>A2-Level</option>
-            </select>
+            <div class="toolbar-right">
 
-            <select class="control" id="subjectFilter">
-                <option value="">All Subjects</option>
-                <option>Mathematics</option>
-                <option>Physics</option>
-                <option>Chemistry</option>
-                <option>Computer Science</option>
-                <option>Biology</option>
-                <option>English</option>
-            </select>
+                <input
+                    type="date"
+                    class="control"
+                    id="dateFilter"
+                    aria-label="Attendance date"
+                >
 
-        </div>
+                <select class="control" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
 
-        <div class="toolbar-right">
+                <button class="btn btn-light" id="resetBtn" type="button">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </button>
 
-            <input
-                type="date"
-                class="control"
-                id="dateFilter"
-            >
-
-            <select class="control" id="statusFilter">
-                <option value="">All Status</option>
-                <option value="Present">Present</option>
-                <option value="Absent">Absent</option>
-            </select>
-
-            <button class="btn btn-light" id="resetBtn">
-                <i class="fa-solid fa-rotate-left"></i>
-                Reset
-            </button>
+            </div>
 
         </div>
 
-    </div>
 
-    <!-- TABLE INFORMATION -->
+        <div class="table-info">
+            <strong>
+                <i class="fa-solid fa-table-list"></i>
+                Student Attendance Register
+            </strong>
 
-    <div class="table-info">
+            <span id="recordCount">Loading records...</span>
+        </div>
 
-        <strong>
-            <i class="fa-solid fa-table-list"></i>
-            Student Attendance Register
-        </strong>
 
-        <span id="recordCount">0 Student Records</span>
+        <!-- ATTENDANCE TABLE -->
 
-    </div>
+        <div class="table-wrap">
 
-    <!-- ATTENDANCE TABLE -->
+            <table>
 
-    <div class="table-wrap">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Father's Name</th>
+                        <th>Grade</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>OnSite</th>
+                        <th>Online</th>
+                        <th>Status</th>
+                        <th>Student Type</th>
+                        <th>Manage</th>
+                    </tr>
+                </thead>
 
-        <table>
+                <tbody id="attendanceBody">
+                    <tr>
+                        <td colspan="11" class="empty">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Connecting to attendance server...
+                        </td>
+                    </tr>
+                </tbody>
 
-            <thead>
-                <tr>
-                    <th>Student Name</th>
-                    <th>Father's Name</th>
-                    <th>Grade</th>
-                    <th>Subject</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>OnSite</th>
-                    <th>Online</th>
-                    <th>Status</th>
-                    <th>Student Type</th>
-                    <th>Manage</th>
-                </tr>
-            </thead>
+            </table>
 
-            <tbody id="attendanceBody"></tbody>
+        </div>
 
-        </table>
+    </section>
 
-    </div>
-
-</section>
 </div>
 </main>
 
-<!-- ADD STUDENT MODAL -->
 
-<div class="modal" id="studentModal">
+<div id="notification"></div>
 
-    <div class="modal-box">
-
-        <div class="modal-header">
-
-            <h3 id="modalTitle">
-                Add Student to Attendance
-            </h3>
-
-            <button type="button" class="close-btn" id="closeModal">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-        </div>
-
-        <div class="modal-body">
-
-            <form id="studentForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label>Student Name *</label>
-                        <input
-                            id="studentName"
-                            required
-                            placeholder="Student name"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label>Father's Name</label>
-                        <input
-                            id="fatherName"
-                            placeholder="Father's name"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label>Grade *</label>
-                        <select id="studentGrade" required>
-                            <option value="">Select Grade</option>
-                            <option>Cambridge IGCSE</option>
-                            <option>O-Level</option>
-                            <option>AS-Level</option>
-                            <option>A2-Level</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Subject *</label>
-                        <select id="studentSubject" required>
-                            <option value="">Select Subject</option>
-                            <option>Mathematics</option>
-                            <option>Physics</option>
-                            <option>Chemistry</option>
-                            <option>Computer Science</option>
-                            <option>Biology</option>
-                            <option>English</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Date *</label>
-                        <input
-                            type="date"
-                            id="studentDate"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label>Time *</label>
-                        <input
-                            type="time"
-                            id="studentTime"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group full">
-                        <label>Student Type *</label>
-                        <select id="studentType" required>
-                            <option>Regular</option>
-                            <option>Private</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-
-                    <button
-                        type="button"
-                        class="btn btn-light"
-                        id="cancelBtn"
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                    >
-                        <i class="fa-solid fa-check"></i>
-                        Save Student
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-    </div>
-</div>
 
 <script>
-
 "use strict";
 
 /* =========================================================
-   COGNITIVE LEARNING — STUDENT ATTENDANCE
-   Connected to:
-   Vercel Express backend + Aiven MySQL
+   COGNITIVE LEARNING ATTENDANCE
+   CONNECTED TO YOUR EXACT EXPRESS BACKEND
 
-   Backend endpoints:
+   Backend:
    GET  /api/attendance/students
    POST /api/attendance/initialize
    GET  /api/attendance?date=YYYY-MM-DD
    POST /api/attendance
+   GET  /api/attendance/history/:studentId
+
+   Database:
+   Aiven MySQL -> students + attendance
    ========================================================= */
 
 
@@ -966,11 +896,11 @@ select.editable{
    1. SERVER CONFIGURATION
    ========================================================= */
 
-// IMPORTANT:
-// Replace this URL if your current Vercel backend has a
-// different production deployment URL.
+// Use your current working Vercel backend URL.
+// Change this only if your production backend URL is different.
 
-const API_BASE_URL = "https://cognitive-learning-backend.vercel.app";
+const API_BASE_URL =
+    "https://cognitive-learning-backend.vercel.app";
 
 const API = {
     students: `${API_BASE_URL}/api/attendance/students`,
@@ -980,20 +910,20 @@ const API = {
 
 
 /* =========================================================
-   2. ELEMENTS
+   2. ELEMENTS AND STATE
    ========================================================= */
 
 const $ = id => document.getElementById(id);
 
-const attendanceBody = $("attendanceBody");
-
 let records = [];
 let registeredStudents = [];
-let loading = false;
+
+let isLoading = false;
+let notificationTimer = null;
 
 
 /* =========================================================
-   3. DATE AND TIME HELPERS
+   3. DATE HELPERS
    ========================================================= */
 
 function getLocalDate() {
@@ -1018,12 +948,12 @@ function formatDate(dateValue) {
 
     const parts = String(dateValue).slice(0, 10).split("-");
 
-    if (parts.length !== 3) return dateValue;
+    if (parts.length !== 3) return String(dateValue);
 
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
-function formatDisplayDate(dateValue) {
+function formatLongDate(dateValue) {
     if (!dateValue) return "";
 
     const date = new Date(`${dateValue}T12:00:00`);
@@ -1039,17 +969,7 @@ function formatDisplayDate(dateValue) {
 
 
 /* =========================================================
-   4. INITIAL PAGE DATE
-   ========================================================= */
-
-const today = getLocalDate();
-
-$("dateFilter").value = today;
-$("courseDate").textContent = formatDisplayDate(today);
-
-
-/* =========================================================
-   5. SAFE HTML
+   4. SAFE HTML
    ========================================================= */
 
 function safe(value) {
@@ -1064,13 +984,32 @@ function safe(value) {
 
 
 /* =========================================================
-   6. API REQUEST HELPER
+   5. NOTIFICATIONS
+   ========================================================= */
+
+function notify(message, type = "success") {
+    const box = $("notification");
+
+    clearTimeout(notificationTimer);
+
+    box.textContent = message;
+    box.className = `show ${type}`;
+
+    notificationTimer = setTimeout(() => {
+        box.className = "";
+    }, 3500);
+}
+
+
+/* =========================================================
+   6. API REQUEST
    ========================================================= */
 
 async function apiRequest(url, options = {}) {
     const config = {
         method: options.method || "GET",
         headers: {
+            "Accept": "application/json",
             ...(options.headers || {})
         }
     };
@@ -1086,7 +1025,7 @@ async function apiRequest(url, options = {}) {
         response = await fetch(url, config);
     } catch (error) {
         throw new Error(
-            "Cannot connect to the attendance server. Check your backend URL and internet connection."
+            "Cannot connect to your backend. Check the Vercel API URL and internet connection."
         );
     }
 
@@ -1096,7 +1035,7 @@ async function apiRequest(url, options = {}) {
         result = await response.json();
     } catch {
         throw new Error(
-            `Server returned an invalid response. HTTP ${response.status}`
+            `Invalid server response. HTTP ${response.status}`
         );
     }
 
@@ -1104,7 +1043,7 @@ async function apiRequest(url, options = {}) {
         throw new Error(
             result.message ||
             result.error ||
-            `Server request failed. HTTP ${response.status}`
+            `Server error: ${response.status}`
         );
     }
 
@@ -1113,13 +1052,13 @@ async function apiRequest(url, options = {}) {
 
 
 /* =========================================================
-   7. RESPONSE ARRAY HELPER
+   7. RESPONSE ARRAY
    ========================================================= */
 
-function getArrayFromResponse(result, possibleKeys) {
+function responseArray(result, keys) {
     if (Array.isArray(result)) return result;
 
-    for (const key of possibleKeys) {
+    for (const key of keys) {
         if (Array.isArray(result?.[key])) {
             return result[key];
         }
@@ -1133,97 +1072,107 @@ function getArrayFromResponse(result, possibleKeys) {
    8. NORMALIZE REGISTERED STUDENTS
    ========================================================= */
 
+// Your backend returns:
+// {
+//   id,
+//   name,
+//   father,
+//   type,
+//   grade,
+//   subjects
+// }
+
 function normalizeStudent(student) {
     return {
-        id: Number(student.id ?? student.student_id),
+        id: Number(student.id),
 
-        name:
-            student.student_name ??
-            student.name ??
-            "",
+        name: student.name || student.student_name || "",
 
-        father:
-            student.father_name ??
-            student.father ??
-            "",
-
-        grade:
-            student.grade ??
-            "",
+        father: student.father || student.father_name || "",
 
         type:
-            student.student_type ??
-            student.candidate_type ??
-            student.candidateType ??
-            student.type ??
+            student.type ||
+            student.candidate_type ||
+            student.student_type ||
             "",
 
-        subjects:
-            student.subjects ?? []
+        grade: student.grade || "",
+
+        subjects: Array.isArray(student.subjects)
+            ? student.subjects
+            : []
     };
 }
 
 
 /* =========================================================
-   9. NORMALIZE ATTENDANCE RECORDS
+   9. NORMALIZE ATTENDANCE
    ========================================================= */
 
+// Your GET /api/attendance route returns:
+// {
+//   id,
+//   studentId,
+//   name,
+//   father,
+//   type,
+//   grade,
+//   subject,
+//   date,
+//   time,
+//   mode,
+//   status
+// }
+
 function normalizeAttendance(item) {
-    const modeValue = item.mode || "";
-
-    const validMode =
-        modeValue === "OnSite" ||
-        modeValue === "Online";
-
-    const mode = validMode ? modeValue : "";
+    const mode =
+        item.mode === "OnSite" || item.mode === "Online"
+            ? item.mode
+            : "";
 
     return {
         id: Number(item.id),
 
         studentId: Number(
-            item.student_id ??
-            item.studentId
+            item.studentId ??
+            item.student_id
         ),
 
         name:
-            item.student_name ??
             item.name ??
+            item.student_name ??
             "",
 
         father:
-            item.father_name ??
             item.father ??
+            item.father_name ??
             "",
 
-        grade:
-            item.grade ??
+        type:
+            item.type ??
+            item.student_type ??
+            item.candidate_type ??
             "",
 
-        subject:
-            item.subject ??
-            "",
+        grade: item.grade || "",
+
+        subject: item.subject || "",
 
         date: String(
-            item.attendance_date ??
             item.date ??
-            $("dateFilter").value
+            item.attendance_date ??
+            ""
         ).slice(0, 10),
 
         time: String(
-            item.attendance_time ??
             item.time ??
+            item.attendance_time ??
             ""
         ).slice(0, 5),
 
         mode,
 
-        status: mode ? "Present" : "Absent",
-
-        type:
-            item.student_type ??
-            item.candidate_type ??
-            item.type ??
-            ""
+        status: mode ? "Present" : "Absent"
     };
 }
 
@@ -1235,96 +1184,113 @@ function normalizeAttendance(item) {
 async function loadRegisteredStudents() {
     const result = await apiRequest(API.students);
 
-    registeredStudents = getArrayFromResponse(result, [
+    registeredStudents = responseArray(result, [
         "students",
         "data",
         "records"
     ]).map(normalizeStudent);
+
+    $("registeredCount").textContent =
+        registeredStudents.length;
 
     return registeredStudents;
 }
 
 
 /* =========================================================
-   11. INITIALIZE DAILY ATTENDANCE
+   11. INITIALIZE ATTENDANCE FOR DATE
    ========================================================= */
+
+// Your server creates an Absent attendance record for
+// every registered student and each of their subjects.
+//
+// Existing records are preserved using INSERT IGNORE.
 
 async function initializeAttendance(date) {
     return await apiRequest(API.initialize, {
         method: "POST",
         body: {
-            date
+            date: date
         }
     });
 }
 
 
 /* =========================================================
-   12. LOAD ATTENDANCE FOR SELECTED DATE
+   12. LOAD ATTENDANCE FROM AIVEN
    ========================================================= */
 
-async function loadAttendance() {
-    if (loading) return;
+async function loadAttendance(showMessage = false) {
+    if (isLoading) return;
 
-    const selectedDate = $("dateFilter").value || getLocalDate();
+    const selectedDate =
+        $("dateFilter").value || getLocalDate();
 
-    loading = true;
+    isLoading = true;
 
-    attendanceBody.innerHTML = `
+    $("attendanceBody").innerHTML = `
         <tr>
             <td colspan="11" class="empty">
-                <i class="fa-solid fa-spinner fa-spin"
-                   style="font-size:22px;display:block;margin-bottom:10px">
-                </i>
-                Loading attendance records...
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading registered students and attendance...
             </td>
         </tr>
     `;
 
     try {
-        // First load the actual students from registration.
+        // STEP 1: Get every registered student.
         await loadRegisteredStudents();
 
-        // Create default Absent rows for every registered
-        // student's subject for the selected date.
+        // STEP 2: Create missing attendance records for this date.
         await initializeAttendance(selectedDate);
 
-        // Then retrieve the saved attendance rows.
+        // STEP 3: Get saved attendance for this date.
         const result = await apiRequest(
             `${API.attendance}?date=${encodeURIComponent(selectedDate)}`
         );
 
-        records = getArrayFromResponse(result, [
-            "attendance",
+        records = responseArray(result, [
             "records",
+            "attendance",
             "data"
         ]).map(normalizeAttendance);
 
         $("courseDate").textContent =
-            formatDisplayDate(selectedDate);
+            formatLongDate(selectedDate);
 
         updateCourseTitle();
+
         renderTable();
+
+        if (showMessage) {
+            notify(
+                `${registeredStudents.length} registered students loaded successfully.`
+            );
+        }
 
     } catch (error) {
         console.error("Attendance loading error:", error);
 
         records = [];
 
-        attendanceBody.innerHTML = `
+        updateSummary();
+
+        $("recordCount").textContent = "Unable to load records";
+
+        $("attendanceBody").innerHTML = `
             <tr>
-                <td colspan="11" class="empty">
-                    <i class="fa-solid fa-triangle-exclamation"
-                       style="font-size:23px;display:block;margin-bottom:10px;color:#df5260">
-                    </i>
+                <td colspan="11" class="empty error-text">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
 
                     ${safe(error.message)}
 
                     <br><br>
 
-                    <button class="btn btn-primary"
-                            type="button"
-                            onclick="loadAttendance()">
+                    <button
+                        class="btn btn-primary"
+                        type="button"
+                        id="retryBtn"
+                    >
                         <i class="fa-solid fa-rotate"></i>
                         Try Again
                     </button>
@@ -1332,88 +1298,103 @@ async function loadAttendance() {
             </tr>
         `;
 
-        $("recordCount").textContent = "Unable to load records";
+        $("retryBtn").addEventListener("click", () => {
+            loadAttendance();
+        });
 
     } finally {
-        loading = false;
+        isLoading = false;
     }
 }
 
 
 /* =========================================================
-   13. FILTER ATTENDANCE
+   13. FILTER RECORDS
    ========================================================= */
 
-function getFilteredData() {
-    const search = $("searchInput").value.toLowerCase().trim();
+function getFilteredRecords() {
+    const search =
+        $("searchInput").value.toLowerCase().trim();
+
     const grade = $("gradeFilter").value;
+
     const subject = $("subjectFilter").value;
+
     const status = $("statusFilter").value;
 
     return records.filter(record => {
-        const searchable =
+        const searchText =
             `${record.name} ${record.father}`.toLowerCase();
 
         return (
-            (!search || searchable.includes(search)) &&
+            (!search || searchText.includes(search)) &&
             (!grade || record.grade === grade) &&
             (!subject || record.subject === subject) &&
             (!status || record.status === status)
-        );
-    }).sort((a, b) => {
-        return (
-            a.name.localeCompare(b.name) ||
-            a.subject.localeCompare(b.subject)
         );
     });
 }
 
 
 /* =========================================================
-   14. COURSE TITLE
+   14. UPDATE SUMMARY
+   ========================================================= */
+
+function updateSummary() {
+    const present = records.filter(
+        record => record.status === "Present"
+    ).length;
+
+    const absent = records.filter(
+        record => record.status === "Absent"
+    ).length;
+
+    $("totalCount").textContent = records.length;
+    $("presentCount").textContent = present;
+    $("absentCount").textContent = absent;
+    $("registeredCount").textContent = registeredStudents.length;
+}
+
+
+/* =========================================================
+   15. UPDATE COURSE TITLE
    ========================================================= */
 
 function updateCourseTitle() {
     const grade = $("gradeFilter").value;
     const subject = $("subjectFilter").value;
 
-    const gradeNames = {
-        "Cambridge IGCSE": "Cambridge IGCSE",
-        "O-Level": "O-Level",
-        "AS-Level": "AS-Level",
-        "A2-Level": "A2-Level"
-    };
-
-    const selectedGrade =
-        gradeNames[grade] || "All Grades";
-
-    const selectedSubject =
-        subject || "All Subjects";
+    const selectedGrade = grade || "All Grades";
+    const selectedSubject = subject || "All Subjects";
 
     $("courseTitle").textContent =
-        `${selectedGrade} ${selectedSubject}`;
+        `${selectedGrade} · ${selectedSubject}`;
 }
 
 
 /* =========================================================
-   15. RENDER ATTENDANCE TABLE
+   16. RENDER TABLE
    ========================================================= */
 
 function renderTable() {
-    const filtered = getFilteredData();
+    const filtered = getFilteredRecords();
 
     $("recordCount").textContent =
-        `${filtered.length} Student Records`;
+        `${filtered.length} Attendance Records`;
+
+    updateSummary();
 
     if (!filtered.length) {
-        attendanceBody.innerHTML = `
+        $("attendanceBody").innerHTML = `
             <tr>
                 <td colspan="11" class="empty">
-                    <i class="fa-solid fa-folder-open"
-                       style="font-size:24px;display:block;margin-bottom:9px">
-                    </i>
+                    <i class="fa-solid fa-folder-open"></i>
 
                     No attendance records found for this date.
+
+                    <br><br>
+                    Registered students with subjects will appear here
+                    automatically after registration.
                 </td>
             </tr>
         `;
@@ -1421,8 +1402,8 @@ function renderTable() {
         return;
     }
 
-    attendanceBody.innerHTML = filtered.map(record => {
-        const present = record.status === "Present";
+    $("attendanceBody").innerHTML = filtered.map(record => {
+        const isPresent = record.status === "Present";
 
         return `
             <tr data-id="${record.id}">
@@ -1450,10 +1431,9 @@ function renderTable() {
                 <td>
                     <input
                         type="time"
-                        class="editable"
+                        class="time-input"
                         value="${safe(record.time)}"
-                        data-field="time"
-                        data-id="${record.id}"
+                        data-time-id="${record.id}"
                         aria-label="Attendance time"
                     >
                 </td>
@@ -1465,7 +1445,7 @@ function renderTable() {
                         data-mode="OnSite"
                         data-id="${record.id}"
                         ${record.mode === "OnSite" ? "checked" : ""}
-                        aria-label="Mark OnSite"
+                        aria-label="OnSite attendance"
                         title="Mark Present OnSite"
                     >
                 </td>
@@ -1477,23 +1457,23 @@ function renderTable() {
                         data-mode="Online"
                         data-id="${record.id}"
                         ${record.mode === "Online" ? "checked" : ""}
-                        aria-label="Mark Online"
+                        aria-label="Online attendance"
                         title="Mark Present Online"
                     >
                 </td>
 
                 <td>
-                    <span class="status-display ${present ? "present" : "absent"}">
+                    <span class="status-display ${isPresent ? "present" : "absent"}">
                         ${
-                            present
-                                ? '<i class="fa-solid fa-circle-check"></i> Present'
-                                : '<i class="fa-solid fa-circle-xmark"></i> Absent'
+                            isPresent
+                            ? '<i class="fa-solid fa-circle-check"></i> Present'
+                            : '<i class="fa-solid fa-circle-xmark"></i> Absent'
                         }
                     </span>
                 </td>
 
                 <td>
-                    <span class="type-select">
+                    <span class="type-label">
                         ${safe(record.type)}
                     </span>
                 </td>
@@ -1502,11 +1482,11 @@ function renderTable() {
                     <button
                         type="button"
                         class="icon-btn"
-                        data-refresh="${record.id}"
-                        title="Refresh this attendance register"
-                        aria-label="Refresh attendance"
+                        data-history="${record.studentId}"
+                        title="View student attendance history"
+                        aria-label="View attendance history"
                     >
-                        <i class="fa-solid fa-rotate"></i>
+                        <i class="fa-solid fa-clock-rotate-left"></i>
                     </button>
                 </td>
 
@@ -1517,15 +1497,19 @@ function renderTable() {
 
 
 /* =========================================================
-   16. SAVE ATTENDANCE TO SERVER
+   17. SAVE ATTENDANCE TO YOUR EXACT SERVER
    ========================================================= */
+
+// IMPORTANT:
+// Your backend expects student_id, not studentId.
+// It expects date, time, mode and subject.
 
 async function saveAttendance(record, mode, time) {
     const payload = {
-        studentId: record.studentId,
+        student_id: record.studentId,
         subject: record.subject,
         date: record.date,
-        time: time || null,
+        time: time || "",
         mode: mode || null
     };
 
@@ -1537,148 +1521,217 @@ async function saveAttendance(record, mode, time) {
 
 
 /* =========================================================
-   17. ONSITE / ONLINE CHECKBOXES
+   18. ONSITE / ONLINE ATTENDANCE
    ========================================================= */
 
-attendanceBody.addEventListener("change", async function(event) {
-    const target = event.target;
+$("attendanceBody").addEventListener(
+    "change",
+    async function(event) {
+        const target = event.target;
 
-    if (!target.classList.contains("mode-check")) return;
+        if (!target.classList.contains("mode-check")) {
+            return;
+        }
 
-    const recordId = Number(target.dataset.id);
+        const id = Number(target.dataset.id);
 
-    const record = records.find(item => item.id === recordId);
-
-    if (!record) return;
-
-    const selectedMode = target.dataset.mode;
-
-    const previousMode = record.mode;
-    const previousStatus = record.status;
-
-    let newMode = "";
-
-    if (target.checked) {
-        // Selecting one mode automatically replaces the other.
-        newMode = selectedMode;
-    } else {
-        // Unchecking the currently selected mode means Absent.
-        newMode = "";
-    }
-
-    target.disabled = true;
-
-    try {
-        await saveAttendance(
-            record,
-            newMode,
-            record.time
+        const record = records.find(
+            item => item.id === id
         );
 
-        record.mode = newMode;
-        record.status = newMode ? "Present" : "Absent";
+        if (!record) return;
 
-        renderTable();
+        const selectedMode = target.dataset.mode;
 
-    } catch (error) {
-        console.error("Attendance save error:", error);
+        const oldMode = record.mode;
+        const oldStatus = record.status;
 
-        record.mode = previousMode;
-        record.status = previousStatus;
+        // Checked means Present in selected mode.
+        // Unchecked means Absent.
 
-        alert(
-            "Unable to save attendance.\n\n" +
-            error.message
-        );
+        const newMode = target.checked
+            ? selectedMode
+            : "";
 
-        renderTable();
+        target.disabled = true;
 
-    } finally {
-        target.disabled = false;
+        try {
+            await saveAttendance(
+                record,
+                newMode,
+                record.time
+            );
+
+            record.mode = newMode;
+            record.status = newMode
+                ? "Present"
+                : "Absent";
+
+            renderTable();
+
+            notify(
+                `${record.name}: ${record.status}${newMode ? " (" + newMode + ")" : ""}`
+            );
+
+        } catch (error) {
+            record.mode = oldMode;
+            record.status = oldStatus;
+
+            console.error("Attendance save error:", error);
+
+            renderTable();
+
+            notify(
+                `Attendance was not saved: ${error.message}`,
+                "error"
+            );
+        }
     }
-});
+);
 
 
 /* =========================================================
-   18. SAVE ATTENDANCE TIME
+   19. SAVE ATTENDANCE TIME
    ========================================================= */
 
-attendanceBody.addEventListener("change", async function(event) {
-    const target = event.target;
+$("attendanceBody").addEventListener(
+    "change",
+    async function(event) {
+        const target = event.target;
 
-    if (target.dataset.field !== "time") return;
+        if (!target.hasAttribute("data-time-id")) {
+            return;
+        }
 
-    const recordId = Number(target.dataset.id);
+        const id = Number(target.dataset.timeId);
 
-    const record = records.find(item => item.id === recordId);
-
-    if (!record) return;
-
-    const oldTime = record.time;
-    const newTime = target.value;
-
-    try {
-        await saveAttendance(
-            record,
-            record.mode,
-            newTime
+        const record = records.find(
+            item => item.id === id
         );
 
-        record.time = newTime;
+        if (!record) return;
 
-    } catch (error) {
-        console.error("Time update error:", error);
+        const oldTime = record.time;
+        const newTime = target.value;
 
-        record.time = oldTime;
+        try {
+            await saveAttendance(
+                record,
+                record.mode,
+                newTime
+            );
 
-        alert(
-            "Unable to update attendance time.\n\n" +
-            error.message
-        );
+            record.time = newTime;
 
-        renderTable();
+            notify("Attendance time updated.");
+
+        } catch (error) {
+            record.time = oldTime;
+
+            target.value = oldTime;
+
+            notify(
+                `Time was not saved: ${error.message}`,
+                "error"
+            );
+        }
     }
-});
+);
 
 
 /* =========================================================
-   19. ROW REFRESH BUTTON
+   20. STUDENT ATTENDANCE HISTORY
    ========================================================= */
 
-attendanceBody.addEventListener("click", function(event) {
-    const button = event.target.closest("[data-refresh]");
+$("attendanceBody").addEventListener(
+    "click",
+    async function(event) {
+        const button = event.target.closest("[data-history]");
 
-    if (!button) return;
+        if (!button) return;
 
-    loadAttendance();
-});
+        const studentId = Number(button.dataset.history);
+
+        if (!studentId) return;
+
+        const originalHTML = button.innerHTML;
+
+        button.disabled = true;
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+        try {
+            const result = await apiRequest(
+                `${API.attendance}/history/${studentId}`
+            );
+
+            const history = responseArray(result, [
+                "records",
+                "data"
+            ]);
+
+            const student = registeredStudents.find(
+                item => item.id === studentId
+            );
+
+            const studentName =
+                student?.name || "Student";
+
+            if (!history.length) {
+                alert(
+                    `No previous attendance history found for ${studentName}.`
+                );
+
+                return;
+            }
+
+            const lines = history.map(item => {
+                const date = item.date || item.attendance_date || "";
+                const subject = item.subject || "";
+                const mode = item.mode || "Not selected";
+                const status = item.status || "Absent";
+
+                return (
+                    `${formatDate(date)} | ${subject} | ${status} | ${mode}`
+                );
+            });
+
+            alert(
+                `ATTENDANCE HISTORY\n\n${studentName}\n\n` +
+                lines.join("\n")
+            );
+
+        } catch (error) {
+            notify(
+                `Could not load history: ${error.message}`,
+                "error"
+            );
+
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalHTML;
+        }
+    }
+);
 
 
 /* =========================================================
-   20. ADD STUDENT BUTTON
+   21. REFRESH REGISTERED STUDENTS
    ========================================================= */
 
-// Students must be created through the Student Registration
-// form. This button refreshes the registered student list
-// and creates any missing daily attendance rows.
-
-$("addBtn").addEventListener("click", async function() {
+$("refreshBtn").addEventListener("click", async function() {
     const button = this;
-
     const originalHTML = button.innerHTML;
 
     button.disabled = true;
+
     button.innerHTML = `
         <i class="fa-solid fa-spinner fa-spin"></i>
         Refreshing...
     `;
 
     try {
-        await loadAttendance();
-
-        alert(
-            "Registered students and attendance records have been refreshed."
-        );
+        await loadAttendance(true);
 
     } finally {
         button.disabled = false;
@@ -1688,27 +1741,47 @@ $("addBtn").addEventListener("click", async function() {
 
 
 /* =========================================================
-   21. FILTER EVENTS
+   22. SEARCH
    ========================================================= */
 
 $("searchInput").addEventListener("input", renderTable);
+
+
+/* =========================================================
+   23. GRADE FILTER
+   ========================================================= */
 
 $("gradeFilter").addEventListener("change", function() {
     updateCourseTitle();
     renderTable();
 });
 
+
+/* =========================================================
+   24. SUBJECT FILTER
+   ========================================================= */
+
 $("subjectFilter").addEventListener("change", function() {
     updateCourseTitle();
     renderTable();
 });
 
+
+/* =========================================================
+   25. STATUS FILTER
+   ========================================================= */
+
 $("statusFilter").addEventListener("change", renderTable);
 
 
 /* =========================================================
-   22. DATE CHANGE
+   26. DATE FILTER
    ========================================================= */
+
+// Selecting a previous date loads saved attendance.
+// Selecting today loads today's attendance.
+// Selecting a future date initializes future attendance
+// for the students registered at that time.
 
 $("dateFilter").addEventListener("change", function() {
     if (!this.value) {
@@ -1716,14 +1789,14 @@ $("dateFilter").addEventListener("change", function() {
     }
 
     $("courseDate").textContent =
-        formatDisplayDate(this.value);
+        formatLongDate(this.value);
 
     loadAttendance();
 });
 
 
 /* =========================================================
-   23. RESET FILTERS
+   27. RESET FILTERS
    ========================================================= */
 
 $("resetBtn").addEventListener("click", function() {
@@ -1735,7 +1808,7 @@ $("resetBtn").addEventListener("click", function() {
     $("dateFilter").value = getLocalDate();
 
     $("courseDate").textContent =
-        formatDisplayDate($("dateFilter").value);
+        formatLongDate($("dateFilter").value);
 
     updateCourseTitle();
     loadAttendance();
@@ -1743,54 +1816,23 @@ $("resetBtn").addEventListener("click", function() {
 
 
 /* =========================================================
-   24. DISABLE OLD MANUAL STUDENT MODAL
+   28. INITIALIZE PAGE
    ========================================================= */
 
-// The modal is not used to create students because student
-// identity and student type must come from the registration
-// database, not a separate attendance-only form.
+async function initializeAttendancePage() {
+    const today = getLocalDate();
 
-function closeModal() {
-    $("studentModal").classList.remove("show");
-}
-
-$("closeModal").addEventListener("click", closeModal);
-$("cancelBtn").addEventListener("click", closeModal);
-
-$("studentModal").addEventListener("click", function(event) {
-    if (event.target === $("studentModal")) {
-        closeModal();
-    }
-});
-
-$("studentForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    alert(
-        "Please register new students using the Student Registration form. " +
-        "Then click Add Student to refresh the attendance register."
-    );
-
-    closeModal();
-});
-
-
-/* =========================================================
-   25. INITIALIZE ATTENDANCE PAGE
-   ========================================================= */
-
-async function initializePage() {
     $("dateFilter").value = today;
 
     $("courseDate").textContent =
-        formatDisplayDate(today);
+        formatLongDate(today);
 
     updateCourseTitle();
 
     await loadAttendance();
 }
 
-initializePage();
+initializeAttendancePage();
 
 </script>
 
