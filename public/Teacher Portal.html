@@ -3220,6 +3220,698 @@ a {
         top: -6px;
     }
 }
+   
+/* =========================================================
+   COGNITIVE LEARNING
+   FULL SCREEN VIEWPORT LAYOUT
+   100% WIDTH | 100% HEIGHT | NO PAGE SCROLLING
+========================================================= */
+
+/* GLOBAL VIEWPORT */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden !important;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden !important;
+}
+
+/* MAIN APPLICATION */
+
+.app-shell {
+    display: flex;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0;
+
+    overflow: hidden !important;
+    align-items: stretch;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    height: 100%;
+    min-height: 0;
+
+    flex-shrink: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* MAIN CONTENT */
+
+.main-area {
+    flex: 1 1 0;
+
+    width: 0;
+    min-width: 0;
+
+    height: 100%;
+    min-height: 0;
+
+    padding: 0 14px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden !important;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    flex: 0 0 58px;
+
+    min-height: 58px;
+    height: 58px;
+
+    padding: 5px 4px;
+
+    overflow: hidden;
+}
+
+/* HERO SECTION */
+
+.hero {
+    flex: 0 0 clamp(115px, 19vh, 175px);
+
+    min-height: 0;
+    height: auto;
+
+    padding: 16px 24px;
+
+    overflow: hidden;
+}
+
+.hero-copy {
+    top: -5px;
+}
+
+/* QUICK ACCESS CARDS */
+
+.quick-cards {
+    flex: 0 0 auto;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin: 9px 0;
+}
+
+.quick-card {
+    min-height: 78px;
+    padding: 9px;
+}
+
+.quick-icon {
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.quick-card strong {
+    font-size: 11px;
+}
+
+.quick-card small {
+    font-size: 9px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+    flex: 1 1 0;
+
+    min-height: 0;
+    height: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    overflow: hidden;
+}
+
+/* PANELS */
+
+.panel {
+    min-height: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.panel-heading {
+    flex: 0 0 39px;
+
+    min-height: 39px;
+    padding: 6px 11px;
+}
+
+.panel-heading h2 {
+    font-size: 12px;
+}
+
+/* SCHEDULE */
+
+.schedule-content {
+    flex: 1;
+    min-height: 0;
+
+    padding: 8px;
+    gap: 10px;
+
+    overflow: hidden;
+}
+
+.date-tile {
+    width: 68px;
+    flex-basis: 68px;
+    min-height: 90px;
+}
+
+.date-tile strong {
+    font-size: 25px;
+}
+
+.timeline-item {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+/* ATTENDANCE */
+
+.attendance-content {
+    flex: 1;
+    min-height: 0;
+
+    padding: 8px;
+    gap: 7px;
+
+    overflow: hidden;
+}
+
+.donut {
+    width: 75px;
+    height: 75px;
+}
+
+.donut:before {
+    inset: 8px;
+}
+
+.donut strong {
+    font-size: 19px;
+}
+
+.attendance-legend p {
+    margin: 6px 0;
+    font-size: 10px;
+}
+
+/* NOTIFICATIONS */
+
+.notice-list {
+    flex: 1;
+    min-height: 0;
+
+    padding: 3px 10px;
+
+    overflow: hidden;
+}
+
+.notice {
+    padding: 6px 2px;
+    gap: 7px;
+}
+
+.notice-icon {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+}
+
+.notice b {
+    font-size: 10px;
+}
+
+.notice p {
+    font-size: 9px;
+}
+
+/* QUICK LINKS */
+
+.quick-links {
+    flex: 1;
+    min-height: 0;
+
+    padding: 7px;
+
+    gap: 6px;
+}
+
+.quick-links a {
+    min-height: 0;
+    padding: 5px 3px;
+    gap: 4px;
+}
+
+.quick-links a span {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+}
+
+.quick-links a b {
+    font-size: 9px;
+}
+
+/* FOOTER */
+
+.footer {
+    flex: 0 0 38px;
+
+    min-height: 38px;
+    height: 38px;
+
+    margin: 0 -14px;
+
+    padding: 5px 12px;
+
+    overflow: hidden;
+}
+
+.footer > b {
+    font-size: 17px;
+}
+
+.footer em {
+    font-size: 12px;
+}
+
+.footer strong {
+    font-size: 12px;
+}
+
+/* WORKSPACE PAGES */
+
+#pageWorkspace {
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 0;
+
+    padding: 10px 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* WORKSPACE PROFILE */
+
+#pageWorkspace .teacher-portfolio-container {
+    min-height: 0;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+#pageWorkspace .teacher-portfolio-frame {
+    height: 100%;
+    min-height: 0;
+}
+
+/* MODALS */
+
+#actionModal {
+    overflow: hidden;
+}
+
+#actionModal .modal {
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+/* REMOVE UNWANTED PAGE OVERFLOW */
+
+.app-shell,
+.main-area {
+    max-width: 100%;
+}
+
+/* =========================================================
+   LAPTOP HEIGHT OPTIMIZATION
+========================================================= */
+
+@media (max-height: 800px) {
+
+    .topbar {
+        flex-basis: 50px;
+        min-height: 50px;
+        height: 50px;
+    }
+
+    .hero {
+        flex-basis: 125px;
+    }
+
+    .quick-card {
+        min-height: 65px;
+        padding: 7px;
+    }
+
+    .quick-icon {
+        font-size: 20px;
+    }
+
+    .quick-cards {
+        margin: 7px 0;
+    }
+
+    .footer {
+        flex-basis: 32px;
+        min-height: 32px;
+        height: 32px;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        height: 100dvh;
+        max-height: 100dvh;
+
+        overflow-y: auto;
+    }
+
+    .main-area {
+        width: 100%;
+        height: 100%;
+        padding: 0 10px;
+    }
+
+    .quick-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        flex-basis: 125px;
+    }
+
+    .footer {
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+
+    .main-area {
+        padding: 0 8px;
+    }
+
+    .topbar {
+        flex-basis: 48px;
+        min-height: 48px;
+        height: 48px;
+    }
+
+    .hero {
+        flex-basis: 145px;
+        padding: 12px;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        margin: 5px 0;
+    }
+
+    .hero-features {
+        gap: 5px;
+        font-size: 8px;
+    }
+
+    .quick-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin: 6px 0;
+    }
+
+    .quick-card {
+        min-height: 55px;
+        padding: 5px;
+    }
+
+    .quick-icon {
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .quick-card strong {
+        font-size: 9px;
+    }
+
+    .quick-card small {
+        display: none;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .panel-heading {
+        min-height: 32px;
+        flex-basis: 32px;
+        padding: 4px 6px;
+    }
+
+    .panel-heading h2 {
+        font-size: 9px;
+    }
+
+    .schedule-content {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .date-tile {
+        width: 42px;
+        flex-basis: 42px;
+        min-height: 65px;
+    }
+
+    .date-tile strong {
+        font-size: 19px;
+    }
+
+    .date-tile span,
+    .date-tile small {
+        font-size: 9px;
+    }
+
+    .timeline-item {
+        padding: 4px 0 4px 12px;
+    }
+
+    .timeline-item div strong,
+    .timeline-item div b {
+        font-size: 8px;
+    }
+
+    .timeline-item div small {
+        font-size: 7px;
+    }
+
+    .class-tag {
+        font-size: 7px;
+        padding: 3px;
+    }
+
+    .attendance-content {
+        grid-template-columns: 1fr 1fr;
+        padding: 5px;
+        gap: 4px;
+    }
+
+    .donut {
+        width: 55px;
+        height: 55px;
+    }
+
+    .donut:before {
+        inset: 6px;
+    }
+
+    .donut strong {
+        font-size: 14px;
+    }
+
+    .attendance-legend {
+        padding: 0 4px;
+    }
+
+    .attendance-legend p {
+        font-size: 8px;
+        margin: 4px 0;
+    }
+
+    .growth {
+        display: none;
+    }
+
+    .notice-list {
+        padding: 2px 5px;
+    }
+
+    .notice {
+        padding: 4px 0;
+        gap: 4px;
+    }
+
+    .notice-icon {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+        font-size: 12px;
+    }
+
+    .notice b {
+        font-size: 8px;
+    }
+
+    .notice p {
+        font-size: 7px;
+    }
+
+    .notice time {
+        display: none;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .quick-links a span {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+
+    .quick-links a b {
+        font-size: 7px;
+    }
+
+    .footer {
+        flex-basis: 27px;
+        height: 27px;
+        min-height: 27px;
+        padding: 3px;
+        gap: 5px;
+    }
+
+    .footer > b {
+        font-size: 13px;
+    }
+
+    .footer em {
+        font-size: 9px;
+    }
+}
+
+/* =========================================================
+   VERY SHORT SCREENS
+========================================================= */
+
+@media (max-height: 600px) {
+
+    .hero {
+        flex-basis: 105px;
+    }
+
+    .hero-subtitle {
+        margin: 4px 0;
+    }
+
+    .hero-features {
+        gap: 4px 8px;
+    }
+
+    .quick-card {
+        min-height: 48px;
+    }
+
+    .quick-icon {
+        font-size: 16px;
+    }
+
+    .panel-heading {
+        min-height: 29px;
+        flex-basis: 29px;
+    }
+
+    .footer {
+        flex-basis: 25px;
+        height: 25px;
+        min-height: 25px;
+    }
+}
+
 
 </style>
 </head>
