@@ -13,656 +13,166 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-:root {
-    --navy:#071b52;
-    --navy2:#123b83;
-    --blue:#2878ef;
-    --cyan:#25bfd0;
-    --bg:#f4f7fc;
-    --white:#fff;
-    --border:#dce4ef;
-    --text:#253550;
-    --muted:#8592a8;
-    --green:#159d70;
-    --red:#df5260;
-    --orange:#d9952f;
-}
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body {
-    font-family:Inter,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
-}
-
-button,input,select {
-    font:inherit;
-}
-
-button {
-    cursor:pointer;
-}
-
-.main {
-    width:100%;
-    min-height:100vh;
-}
-
-.content {
-    width:100%;
-    max-width:1800px;
-    margin:auto;
-    padding:24px;
-}
-
-/* PAGE HEADING */
-
-.heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    margin-bottom:21px;
-}
-
-.heading h1 {
-    color:var(--navy);
-    font-size:23px;
-    font-weight:800;
-    letter-spacing:-.5px;
-}
-
-.heading p {
-    color:var(--muted);
-    font-size:11px;
-    margin-top:6px;
-    line-height:1.6;
-}
-
-.heading-actions {
-    display:flex;
-    gap:9px;
-    flex-wrap:wrap;
-}
-
-/* BUTTONS */
-
-.btn {
-    border:0;
-    border-radius:8px;
-    padding:11px 15px;
-    font-size:10px;
-    font-weight:700;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
-    transition:.2s;
-}
-
-.btn:disabled {
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-.btn-primary {
-    background:linear-gradient(100deg,var(--blue),var(--cyan));
-    color:white;
-    box-shadow:0 4px 12px #2878ef25;
-}
-
-.btn-primary:hover {
-    transform:translateY(-1px);
-}
-
-.btn-light {
-    background:white;
-    color:var(--navy);
-    border:1px solid var(--border);
-}
-
-.btn-light:hover {
-    background:#edf4ff;
-}
-
-/* COURSE HEADER */
-
-.course-header {
-    background:linear-gradient(110deg,#071b52,#123b83);
-    color:white;
-    padding:21px 23px;
-    border-radius:12px 12px 0 0;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-}
-
-.course-header h2 {
-    font-size:18px;
-    font-weight:800;
-}
-
-.course-header p {
-    font-size:10px;
-    color:#c3d6f4;
-    margin-top:7px;
-}
-
-.course-badge {
-    background:#ffffff17;
-    border:1px solid #ffffff35;
-    padding:9px 13px;
-    border-radius:8px;
-    font-size:10px;
-    white-space:nowrap;
-}
-
-/* SUMMARY */
-
-.summary-grid {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:12px;
-    margin:16px 0;
-}
-
-.summary-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:15px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    box-shadow:0 4px 15px #102e7008;
-}
-
-.summary-icon {
-    width:38px;
-    height:38px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:9px;
-    background:#edf4ff;
-    color:var(--blue);
-    font-size:15px;
-}
-
-.summary-icon.green {
-    background:#e5f7ef;
-    color:var(--green);
-}
-
-.summary-icon.red {
-    background:#ffeaed;
-    color:var(--red);
-}
-
-.summary-icon.orange {
-    background:#fff4df;
-    color:var(--orange);
-}
-
-.summary-card small {
-    display:block;
-    font-size:9px;
-    color:var(--muted);
-    margin-bottom:5px;
-}
-
-.summary-card strong {
-    font-size:19px;
-    color:var(--navy);
-    font-weight:800;
-}
-
-/* TABLE PANEL */
-
-.table-panel {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 7px 25px #102e7010;
-}
-
-/* TOOLBAR */
-
-.toolbar {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    padding:15px 17px;
-    border-bottom:1px solid var(--border);
-    flex-wrap:wrap;
-}
-
-.toolbar-left,
-.toolbar-right {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    flex-wrap:wrap;
-}
-
-.search {
-    position:relative;
-}
-
-.search i {
-    position:absolute;
-    left:11px;
-    top:12px;
-    color:#98a5b8;
-    font-size:11px;
-}
-
-.control {
-    height:36px;
-    border:1px solid var(--border);
-    border-radius:7px;
-    padding:0 10px;
-    background:#fbfcff;
-    color:var(--text);
-    font-size:10px;
-    outline:none;
-    min-width:120px;
-}
-
-.search .control {
-    width:190px;
-    padding-left:29px;
-}
-
-.control:focus {
-    border-color:var(--blue);
-    background:white;
-}
-
-/* TABLE INFORMATION */
-
-.table-info {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:13px 18px;
-    background:#fafcff;
-    border-bottom:1px solid var(--border);
-    flex-wrap:wrap;
-}
-
-.table-info strong {
-    font-size:11px;
-    color:var(--navy);
-}
-
-.table-info span {
-    font-size:9px;
-    color:var(--muted);
-}
-
-/* TABLE */
-
-.table-wrap {
-    width:100%;
-    overflow-x:auto;
-}
-
-table {
-    width:100%;
-    min-width:1100px;
-    border-collapse:collapse;
-}
-
-thead th {
-    background:#071b52;
-    color:white;
-    padding:13px 10px;
-    text-align:center;
-    font-size:10px;
-    font-weight:700;
-    white-space:nowrap;
-    border:1px solid #304576;
-}
-
-thead th:first-child,
-thead th:nth-child(2) {
-    text-align:left;
-}
-
-tbody td {
-    padding:8px 9px;
-    text-align:center;
-    font-size:10px;
-    border:1px solid #dce3ed;
-    color:#34445f;
-    height:44px;
-    background:white;
-}
-
-tbody tr:nth-child(even) td {
-    background:#f8faff;
-}
-
-tbody tr:hover td {
-    background:#edf5ff;
-}
-
-.student-name-cell {
-    min-width:155px;
-    text-align:left;
-    font-weight:700;
-    color:var(--navy);
-}
-
-.grade-cell {
-    min-width:120px;
-}
-
-.subject-cell {
-    min-width:125px;
-}
-
-.mode-cell {
-    min-width:75px;
-    text-align:center;
-}
-
-/* MODE CHECKBOX */
-
-.mode-check {
-    appearance:none;
-    -webkit-appearance:none;
-    width:19px;
-    height:19px;
-    border:1.5px solid #b9c7da;
-    border-radius:4px;
-    cursor:pointer;
-    vertical-align:middle;
-    position:relative;
-    background:white;
-    transition:.2s;
-}
-
-.mode-check:hover {
-    border-color:var(--blue);
-    box-shadow:0 0 0 3px #2878ef12;
-}
-
-.mode-check:checked {
-    background:var(--blue);
-    border-color:var(--blue);
-}
-
-.mode-check:checked:after {
-    content:"✓";
-    color:white;
-    position:absolute;
-    top:0;
-    left:3px;
-    font-size:13px;
-    font-weight:800;
-}
-
-.mode-check:disabled {
-    opacity:.5;
-    cursor:wait;
-}
-
-/* TIME INPUT */
-
-.time-input {
-    width:85px;
-    height:29px;
-    border:1px solid transparent;
-    border-radius:5px;
-    background:transparent;
-    color:var(--text);
-    text-align:center;
-    font-size:10px;
-    outline:none;
-}
-
-.time-input:hover {
-    background:#edf4ff;
-    border-color:#d7e5fb;
-}
-
-.time-input:focus {
-    background:white;
-    border-color:var(--blue);
-}
-
-/* STATUS */
-
-.status-display {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-width:85px;
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:9px;
-    font-weight:800;
-    white-space:nowrap;
-}
-
-.status-display.present {
-    color:#12865e;
-    background:#e5f7ef;
-}
-
-.status-display.absent {
-    color:#d84959;
-    background:#ffeaed;
-}
-
-.status-display i {
-    margin-right:5px;
-    font-size:9px;
-}
-
-/* STUDENT TYPE */
-
-.type-label {
-    display:inline-block;
-    min-width:75px;
-    padding:6px 9px;
-    border-radius:20px;
-    background:#edf4ff;
-    color:var(--navy);
-    font-size:9px;
-    font-weight:700;
-}
-
-/* ACTION */
-
-.row-actions {
-    white-space:nowrap;
-    min-width:60px;
-}
-
-.icon-btn {
-    width:28px;
-    height:28px;
-    border:1px solid var(--border);
-    background:white;
-    color:#64738c;
-    border-radius:6px;
-    font-size:10px;
-    margin:0 2px;
-}
-
-.icon-btn:hover {
-    background:#edf4ff;
-    color:var(--blue);
-}
-
-/* EMPTY / LOADING */
-
-.empty {
-    padding:35px;
-    color:var(--muted);
-    text-align:center;
-    font-size:11px;
-}
-
-.empty i {
-    font-size:24px;
-    display:block;
-    margin-bottom:10px;
-}
-
-.error-text {
-    color:var(--red);
-    line-height:1.8;
-}
-
-/* NOTIFICATION */
-
-#notification {
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    z-index:300;
-    max-width:360px;
-    padding:13px 17px;
-    border-radius:9px;
-    background:#071b52;
-    color:white;
-    font-size:11px;
-    box-shadow:0 8px 25px #071b5230;
-    opacity:0;
-    pointer-events:none;
-    transform:translateY(10px);
-    transition:.25s;
-}
-
-#notification.show {
-    opacity:1;
-    transform:translateY(0);
-}
-
-#notification.error {
-    background:#b93445;
-}
-
-#notification.success {
-    background:#12865e;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px) {
-    .summary-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-}
-
-@media(max-width:760px) {
-    .content {
-        padding:17px 12px;
-    }
-
-    .heading h1 {
-        font-size:20px;
-    }
-
-    .course-header {
-        padding:17px;
-    }
-
-    .course-header h2 {
-        font-size:15px;
-    }
-
-    .toolbar {
-        align-items:flex-start;
-    }
-
-    .toolbar-left,
-    .toolbar-right {
-        width:100%;
-    }
-
-    .search,
-    .search .control {
-        width:100%;
-    }
-
-    .toolbar-left .control,
-    .toolbar-right .control {
-        flex:1;
-    }
-}
-
-@media(max-width:480px) {
-    .heading {
-        align-items:flex-start;
-        flex-direction:column;
-    }
-
-    .heading-actions {
-        width:100%;
-    }
-
-    .heading-actions .btn {
-        flex:1;
-    }
-
-    .course-header {
-        align-items:flex-start;
-        flex-direction:column;
-    }
-
-    .course-badge {
-        white-space:normal;
-    }
-
-    .summary-grid {
-        gap:8px;
-    }
-
-    .summary-card {
-        padding:11px;
-        gap:8px;
-    }
-
-    .summary-card strong {
-        font-size:16px;
-    }
-
-    .summary-icon {
-        width:32px;
-        height:32px;
-        font-size:12px;
-    }
-
-    .toolbar-left,
-    .toolbar-right {
-        display:grid;
-        grid-template-columns:1fr 1fr;
-    }
-
-    .toolbar-left .search {
-        grid-column:1/-1;
-    }
-
-    .toolbar-left .control,
-    .toolbar-right .control {
-        min-width:0;
-        width:100%;
-    }
+:root{
+  --navy:#071b52;--navy2:#123b83;--blue:#2878ef;--cyan:#25bfd0;
+  --bg:#f4f7fc;--white:#fff;--border:#dce4ef;--text:#253550;
+  --muted:#8592a8;--green:#159d70;--red:#df5260;--orange:#d9952f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.main{width:100%;height:100dvh;min-height:0;overflow:hidden}
+.content{
+  width:100%;height:100%;max-width:1800px;margin:auto;
+  padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden
+}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:0 0 auto}
+.heading h1{color:var(--navy);font-size:19px;font-weight:800;letter-spacing:-.4px}
+.heading p{color:var(--muted);font-size:9px;margin-top:3px;line-height:1.35}
+.heading-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:0;border-radius:7px;padding:8px 11px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;white-space:nowrap}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white;box-shadow:0 3px 9px #2878ef20}
+.btn-light{background:white;color:var(--navy);border:1px solid var(--border)}
+.course-header{
+  background:linear-gradient(110deg,#071b52,#123b83);color:white;padding:10px 14px;
+  border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:0 0 auto
+}
+.course-header h2{font-size:14px;font-weight:800}
+.course-header p{font-size:8px;color:#c3d6f4;margin-top:3px}
+.course-badge{background:#ffffff17;border:1px solid #ffffff35;padding:6px 9px;border-radius:7px;font-size:9px;white-space:nowrap}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:0 0 auto}
+.summary-card{
+  background:white;border:1px solid var(--border);border-radius:8px;padding:8px 10px;
+  display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px #102e7008;min-width:0
+}
+.summary-icon{width:29px;height:29px;flex:0 0 29px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#edf4ff;color:var(--blue);font-size:12px}
+.summary-icon.green{background:#e5f7ef;color:var(--green)}
+.summary-icon.red{background:#ffeaed;color:var(--red)}
+.summary-icon.orange{background:#fff4df;color:var(--orange)}
+.summary-card small{display:block;font-size:8px;color:var(--muted);margin-bottom:2px}
+.summary-card strong{font-size:16px;color:var(--navy);font-weight:800}
+.table-panel{
+  background:white;border:1px solid var(--border);border-radius:9px;overflow:hidden;
+  box-shadow:0 5px 16px #102e7010;display:flex;flex:1 1 auto;min-height:0;flex-direction:column
+}
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 10px;
+  border-bottom:1px solid var(--border);flex:0 0 auto
+}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:6px;min-width:0}
+.search{position:relative}
+.search i{position:absolute;left:9px;top:9px;color:#98a5b8;font-size:9px}
+.control{
+  height:29px;border:1px solid var(--border);border-radius:6px;padding:0 8px;
+  background:#fbfcff;color:var(--text);font-size:9px;outline:none;min-width:0
+}
+.search .control{width:165px;padding-left:25px}
+.control:focus{border-color:var(--blue);background:white}
+.table-info{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;
+  background:#fafcff;border-bottom:1px solid var(--border);flex:0 0 auto
+}
+.table-info strong{font-size:9px;color:var(--navy)}
+.table-info span{font-size:8px;color:var(--muted)}
+.table-wrap{width:100%;flex:1 1 auto;min-height:0;overflow:hidden}
+table{width:100%;height:auto;table-layout:fixed;border-collapse:collapse}
+thead th{
+  background:#071b52;color:white;padding:8px 4px;text-align:center;font-size:8px;
+  font-weight:700;white-space:nowrap;border:1px solid #304576
+}
+thead th:first-child,thead th:nth-child(2){text-align:left}
+tbody td{
+  padding:4px 4px;text-align:center;font-size:8px;border:1px solid #dce3ed;
+  color:#34445f;height:31px;background:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+tbody tr:nth-child(even) td{background:#f8faff}
+tbody tr:hover td{background:#edf5ff}
+.student-name-cell{ text-align:left;font-weight:700;color:var(--navy)}
+.grade-cell,.subject-cell{white-space:normal;line-height:1.2}
+.mode-cell{text-align:center}
+.mode-check{
+  appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1.3px solid #b9c7da;
+  border-radius:3px;cursor:pointer;vertical-align:middle;position:relative;background:white
+}
+.mode-check:checked{background:var(--blue);border-color:var(--blue)}
+.mode-check:checked:after{content:"✓";color:white;position:absolute;top:-1px;left:2px;font-size:11px;font-weight:800}
+.mode-check:disabled{opacity:.5;cursor:wait}
+.time-input{width:66px;height:23px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--text);text-align:center;font-size:8px;outline:none}
+.time-input:hover,.time-input:focus{background:#edf4ff;border-color:#d7e5fb}
+.status-display{display:inline-flex;align-items:center;justify-content:center;min-width:62px;padding:4px 7px;border-radius:16px;font-size:8px;font-weight:800;white-space:nowrap}
+.status-display.present{color:#12865e;background:#e5f7ef}
+.status-display.absent{color:#d84959;background:#ffeaed}
+.status-display i{margin-right:3px;font-size:8px}
+.type-label{display:inline-block;padding:4px 7px;border-radius:15px;background:#edf4ff;color:var(--navy);font-size:8px;font-weight:700}
+.row-actions{white-space:nowrap}
+.icon-btn{width:23px;height:23px;border:1px solid var(--border);background:white;color:#64738c;border-radius:5px;font-size:9px;margin:0 1px}
+.icon-btn:hover{background:#edf4ff;color:var(--blue)}
+.empty{padding:18px;color:var(--muted);text-align:center;font-size:9px}
+.empty i{font-size:19px;display:block;margin-bottom:7px}
+.error-text{color:var(--red);line-height:1.7}
+#notification{
+  position:fixed;right:14px;bottom:14px;z-index:300;max-width:340px;padding:10px 13px;
+  border-radius:8px;background:#071b52;color:white;font-size:10px;box-shadow:0 7px 20px #071b5230;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s
+}
+#notification.show{opacity:1;transform:translateY(0)}
+#notification.error{background:#b93445}
+#notification.success{background:#12865e}
+.pagination{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 9px;
+  border-top:1px solid var(--border);background:#fff;flex:0 0 auto
+}
+.pagination button{border:1px solid var(--border);background:white;color:var(--navy);border-radius:5px;padding:4px 9px;font-size:8px;font-weight:700}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination span{font-size:8px;color:var(--muted)}
+@media(max-width:900px){
+  .content{padding:8px;gap:6px}
+  .toolbar{flex-wrap:wrap}
+  .toolbar-left,.toolbar-right{flex-wrap:wrap}
+  .summary-card{padding:7px}
+  .summary-card strong{font-size:14px}
+  thead th{font-size:7px;padding:6px 2px}
+  tbody td{font-size:7px;padding:3px 2px}
+  .student-name-cell{white-space:normal}
+}
+@media(max-width:620px){
+  body{overflow:auto}
+  .main{height:auto;min-height:100dvh;overflow:visible}
+  .content{height:auto;min-height:100dvh;overflow:visible;padding:10px}
+  .heading{align-items:flex-start}
+  .heading h1{font-size:17px}
+  .heading p{max-width:260px}
+  .heading-actions .btn{padding:7px;font-size:8px}
+  .course-header{padding:9px 10px}
+  .course-header h2{font-size:12px}
+  .course-badge{font-size:8px;padding:5px}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .summary-card{padding:7px}
+  .summary-icon{width:25px;height:25px;flex-basis:25px;font-size:10px}
+  .toolbar-left,.toolbar-right{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search,.search .control{width:100%}
+  .search{grid-column:1/-1}
+  .control{width:100%}
+  .table-panel{min-height:420px}
+  .table-wrap{overflow-x:auto}
+  table{min-width:760px;table-layout:auto}
+  thead th{font-size:8px;padding:7px 4px}
+  tbody td{font-size:8px;padding:4px;height:32px}
+}
+@media(max-height:650px) and (min-width:621px){
+  .content{padding:6px 10px;gap:5px}
+  .heading h1{font-size:16px}
+  .heading p{font-size:8px}
+  .course-header{padding:7px 11px}
+  .summary-card{padding:5px 8px}
+  .summary-icon{width:24px;height:24px;flex-basis:24px}
+  .toolbar{padding:5px 8px}
+  .table-info{padding:5px 8px}
+  thead th{padding:5px 3px}
+  tbody td{height:26px;padding:2px}
 }
 </style>
 </head>
@@ -864,6 +374,12 @@ tbody tr:hover td {
 
         </div>
 
+        <div class="pagination" id="pagination">
+            <button type="button" id="prevPageBtn">Previous</button>
+            <span id="pageInfo">Page 1 of 1</span>
+            <button type="button" id="nextPageBtn">Next</button>
+        </div>
+
     </section>
 
 </div>
@@ -920,6 +436,8 @@ let registeredStudents = [];
 
 let isLoading = false;
 let notificationTimer = null;
+let currentPage = 1;
+const PAGE_SIZE = 8;
 
 
 /* =========================================================
@@ -1378,123 +896,86 @@ function updateCourseTitle() {
 
 function renderTable() {
     const filtered = getFilteredRecords();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const visibleRecords = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
     $("recordCount").textContent =
         `${filtered.length} Attendance Records`;
 
     updateSummary();
 
-    if (!filtered.length) {
+    $("pageInfo").textContent =
+        `Page ${currentPage} of ${totalPages} · ${filtered.length} records`;
+    $("prevPageBtn").disabled = currentPage <= 1;
+    $("nextPageBtn").disabled = currentPage >= totalPages;
+
+    if (!visibleRecords.length) {
         $("attendanceBody").innerHTML = `
             <tr>
                 <td colspan="11" class="empty">
                     <i class="fa-solid fa-folder-open"></i>
-
                     No attendance records found for this date.
-
                     <br><br>
                     Registered students with subjects will appear here
                     automatically after registration.
                 </td>
             </tr>
         `;
-
         return;
     }
 
-    $("attendanceBody").innerHTML = filtered.map(record => {
+    $("attendanceBody").innerHTML = visibleRecords.map(record => {
         const isPresent = record.status === "Present";
 
         return `
             <tr data-id="${record.id}">
-
-                <td class="student-name-cell">
-                    ${safe(record.name)}
-                </td>
-
+                <td class="student-name-cell">${safe(record.name)}</td>
+                <td>${safe(record.father)}</td>
+                <td class="grade-cell">${safe(record.grade)}</td>
+                <td class="subject-cell">${safe(record.subject)}</td>
+                <td>${safe(formatDate(record.date))}</td>
                 <td>
-                    ${safe(record.father)}
-                </td>
-
-                <td class="grade-cell">
-                    ${safe(record.grade)}
-                </td>
-
-                <td class="subject-cell">
-                    ${safe(record.subject)}
-                </td>
-
-                <td>
-                    ${safe(formatDate(record.date))}
-                </td>
-
-                <td>
-                    <input
-                        type="time"
-                        class="time-input"
+                    <input type="time" class="time-input"
                         value="${safe(record.time)}"
-                        data-time-id="${record.id}"
-                        aria-label="Attendance time"
-                    >
+                        data-time-id="${record.id}" aria-label="Attendance time">
                 </td>
-
                 <td class="mode-cell">
-                    <input
-                        type="checkbox"
-                        class="mode-check"
-                        data-mode="OnSite"
-                        data-id="${record.id}"
+                    <input type="checkbox" class="mode-check"
+                        data-mode="OnSite" data-id="${record.id}"
                         ${record.mode === "OnSite" ? "checked" : ""}
-                        aria-label="OnSite attendance"
-                        title="Mark Present OnSite"
-                    >
+                        aria-label="OnSite attendance" title="Mark Present OnSite">
                 </td>
-
                 <td class="mode-cell">
-                    <input
-                        type="checkbox"
-                        class="mode-check"
-                        data-mode="Online"
-                        data-id="${record.id}"
+                    <input type="checkbox" class="mode-check"
+                        data-mode="Online" data-id="${record.id}"
                         ${record.mode === "Online" ? "checked" : ""}
-                        aria-label="Online attendance"
-                        title="Mark Present Online"
-                    >
+                        aria-label="Online attendance" title="Mark Present Online">
                 </td>
-
                 <td>
                     <span class="status-display ${isPresent ? "present" : "absent"}">
-                        ${
-                            isPresent
+                        ${isPresent
                             ? '<i class="fa-solid fa-circle-check"></i> Present'
-                            : '<i class="fa-solid fa-circle-xmark"></i> Absent'
-                        }
+                            : '<i class="fa-solid fa-circle-xmark"></i> Absent'}
                     </span>
                 </td>
-
-                <td>
-                    <span class="type-label">
-                        ${safe(record.type)}
-                    </span>
-                </td>
-
+                <td><span class="type-label">${safe(record.type)}</span></td>
                 <td class="row-actions">
-                    <button
-                        type="button"
-                        class="icon-btn"
+                    <button type="button" class="icon-btn"
                         data-history="${record.studentId}"
                         title="View student attendance history"
-                        aria-label="View attendance history"
-                    >
+                        aria-label="View attendance history">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                     </button>
                 </td>
-
             </tr>
         `;
     }).join("");
 }
-
 
 /* =========================================================
    17. SAVE ATTENDANCE TO YOUR EXACT SERVER
@@ -1741,10 +1222,30 @@ $("refreshBtn").addEventListener("click", async function() {
 
 
 /* =========================================================
+   22. PAGINATION
+   ========================================================= */
+
+$("prevPageBtn").addEventListener("click", function() {
+    if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+    }
+});
+
+$("nextPageBtn").addEventListener("click", function() {
+    const totalPages = Math.max(1, Math.ceil(getFilteredRecords().length / PAGE_SIZE));
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderTable();
+    }
+});
+
+
+/* =========================================================
    22. SEARCH
    ========================================================= */
 
-$("searchInput").addEventListener("input", renderTable);
+$("searchInput").addEventListener("input", () => { currentPage = 1; renderTable(); });
 
 
 /* =========================================================
@@ -1753,6 +1254,7 @@ $("searchInput").addEventListener("input", renderTable);
 
 $("gradeFilter").addEventListener("change", function() {
     updateCourseTitle();
+    currentPage = 1;
     renderTable();
 });
 
@@ -1763,6 +1265,7 @@ $("gradeFilter").addEventListener("change", function() {
 
 $("subjectFilter").addEventListener("change", function() {
     updateCourseTitle();
+    currentPage = 1;
     renderTable();
 });
 
@@ -1771,7 +1274,7 @@ $("subjectFilter").addEventListener("change", function() {
    25. STATUS FILTER
    ========================================================= */
 
-$("statusFilter").addEventListener("change", renderTable);
+$("statusFilter").addEventListener("change", () => { currentPage = 1; renderTable(); });
 
 
 /* =========================================================
@@ -1804,6 +1307,7 @@ $("resetBtn").addEventListener("click", function() {
     $("gradeFilter").value = "";
     $("subjectFilter").value = "";
     $("statusFilter").value = "";
+    currentPage = 1;
 
     $("dateFilter").value = getLocalDate();
 
