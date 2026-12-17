@@ -224,22 +224,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-
-```javascript
+    
 "use strict";
 
 (() => {
+    /* =========================================================
+       COGNITIVE LEARNING - MY COURSES / CLASSES
+       Backend: Vercel + Express + Aiven MySQL
+
+       IMPORTANT:
+       The backend /api/classes/students route must return:
+       - Students assigned to the requested teacher
+       - ALL subjects of those eligible students
+       - Actual teacher for each subject
+    ========================================================= */
+
     const CONFIG = {
         API_BASE_URL: "https://cognitive-learning-backend.vercel.app",
         API_TIMEOUT: 20000,
-        COURSE_STORAGE_KEY: "CLC_MY_COURSES_V3",
-        RESOURCE_LIMIT: 1500000,
 
         TEACHER_NAME: "Sir Ahemad Javed",
 
-        // Empty means all subjects assigned to this teacher.
-        // Do not add a fixed subject whitelist here.
-        SUBJECTS: [],
+        COURSE_STORAGE_KEY: "CLC_MY_COURSES_V3",
+        RESOURCE_LIMIT: 1500000,
 
         GRADES: [
             { value: "igcse", label: "IGCSE" },
@@ -254,7 +261,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             "add maths": "fa-square-root-variable",
             "computer science": "fa-laptop-code",
             chemistry: "fa-flask",
-            urdu: "fa-book-open"
+            urdu: "fa-book",
+            biology: "fa-dna",
+            english: "fa-language",
+            economics: "fa-chart-line",
+            accounting: "fa-calculator",
+            business: "fa-briefcase"
         }
     };
 
@@ -267,6 +279,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         classFilter: $("#classFilter"),
         subjectFilter: $("#subjectFilter"),
         yearFilter: $("#yearFilter"),
+        empty: $("#emptyState"),
         modal: $("#actionModal"),
         modalTitle: $("#modalTitle"),
         modalBody: $("#modalBody"),
@@ -281,9 +294,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     let toastTimer = null;
     let isLoading = false;
 
-    /* =====================================================
+    /* =========================================================
        HELPERS
-    ===================================================== */
+    ========================================================= */
 
     function localDate() {
         const d = new Date();
@@ -310,7 +323,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         const parts = String(value).split(":");
 
-        if (parts.length < 2) return value;
+        if (parts.length < 2) return String(value);
 
         let hour = Number(parts[0]);
         const minute = parts[1];
@@ -327,7 +340,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function safeParse(value, fallback = null) {
-        if (typeof value !== "string") return fallback;
+        if (value == null || value === "") return fallback;
+
+        if (typeof value !== "string") return value;
 
         try {
             return JSON.parse(value);
@@ -347,35 +362,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function normalizeText(value) {
-        return String(value ?? "")
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, " ");
+        return String(value ?? "").trim().toLowerCase();
     }
 
-    /* =====================================================
-       GRADE NORMALIZATION
-    ===================================================== */
-
     function normalizeGrade(value) {
-        const grade = normalizeText(value)
-            .replace(/[\/_-]+/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
+        const grade = normalizeText(value).replace(/[_-]/g, " ");
 
         if (grade.includes("igcse")) return "igcse";
 
-        if (/^o\s*levels?$/.test(grade) || grade === "olevel") {
-            return "olevel";
-        }
+        if (
+            grade.includes("o level") ||
+            grade === "olevel" ||
+            grade === "o levels"
+        ) return "olevel";
 
-        if (/^as\s*levels?$/.test(grade)) {
-            return "as";
-        }
+        if (
+            grade === "as" ||
+            grade.includes("as level") ||
+            grade.includes("as levels")
+        ) return "as";
 
-        if (/^a2\s*levels?$/.test(grade)) {
-            return "a2";
-        }
+        if (
+            grade.includes("a2") ||
+            grade.includes("a level") ||
+            grade.includes("a levels")
+        ) return "a2";
 
         return grade;
     }
@@ -390,10 +401,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         return match ? match.label : String(value || "Not specified");
     }
 
-    /* =====================================================
-       SUBJECT NORMALIZATION
-    ===================================================== */
-
     function normalizeSubject(value) {
         if (value && typeof value === "object") {
             value =
@@ -406,240 +413,55 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 "";
         }
 
-        const original = String(value ?? "").trim();
-        const subject = normalizeText(original)
-            .replace(/[._-]+/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
-
-        if (!subject) return "";
+        const subject = normalizeText(value);
 
         if (
             subject.includes("add maths") ||
-            subject.includes("add math") ||
-            subject.includes("additional mathematics") ||
-            subject.includes("additional maths") ||
-            subject.includes("additional math")
-        ) {
-            return "Add Maths";
-        }
+            subject.includes("additional mathematics")
+        ) return "Add Maths";
 
         if (
-            subject === "mathematics" ||
+            subject.includes("mathematics") ||
             subject === "maths" ||
             subject === "math"
-        ) {
-            return "Mathematics";
-        }
+        ) return "Mathematics";
 
-        if (
-            subject === "physics" ||
-            subject.startsWith("physics ")
-        ) {
-            return "Physics";
-        }
+        if (subject.includes("physics")) return "Physics";
 
-        if (
-            subject === "computer science" ||
-            subject === "computer studies"
-        ) {
-            return "Computer Science";
-        }
+        if (subject.includes("computer science")) return "Computer Science";
 
-        if (subject === "chemistry") return "Chemistry";
-        if (subject === "biology") return "Biology";
-        if (subject === "urdu") return "Urdu";
-        if (subject === "english") return "English";
+        if (subject.includes("chemistry")) return "Chemistry";
 
-        return original;
+        if (subject.includes("biology")) return "Biology";
+
+        return String(value || "").trim();
     }
 
     function parseSubjects(raw) {
         if (raw == null || raw === "") return [];
 
-        let value = raw;
+        let value = safeParse(raw, raw);
 
         if (typeof value === "string") {
-            const parsed = safeParse(value, null);
-
-            if (parsed !== null) {
-                value = parsed;
-            } else {
-                value = value.split(",");
-            }
+            value = value.split(",");
         }
 
         if (!Array.isArray(value)) {
-            if (typeof value === "object") {
-                value = Object.values(value);
+            if (typeof value === "object" && value !== null) {
+                value = Object.keys(value);
             } else {
                 value = [value];
             }
         }
 
-        const result = [];
-        const seen = new Set();
-
-        value.forEach(item => {
-            const subject = normalizeSubject(item);
-            const key = normalizeText(subject);
-
-            if (subject && !seen.has(key)) {
-                seen.add(key);
-                result.push(subject);
-            }
-        });
-
-        return result;
-    }
-
-    /* =====================================================
-       TEACHER ASSIGNMENT PARSING
-    ===================================================== */
-
-    function normalizeTeacherName(value) {
-        if (value && typeof value === "object") {
-            value =
-                value.teacher_name ||
-                value.teacherName ||
-                value.teacher ||
-                value.name ||
-                value.value ||
-                "";
-        }
-
-        return normalizeText(value);
-    }
-
-    function parseTeacherData(raw) {
-        if (!raw) return [];
-
-        if (typeof raw === "string") {
-            const parsed = safeParse(raw, null);
-
-            if (parsed === null) return [];
-
-            raw = parsed;
-        }
-
-        const assignments = [];
-
-        // Format 1: { "Physics": "Sir Ahemad Javed" }
-        if (
-            !Array.isArray(raw) &&
-            typeof raw === "object"
-        ) {
-            Object.entries(raw).forEach(([subject, teacher]) => {
-                const normalizedSubject = normalizeSubject(subject);
-                const normalizedTeacher = normalizeTeacherName(teacher);
-
-                if (normalizedSubject && normalizedTeacher) {
-                    assignments.push({
-                        subject: normalizedSubject,
-                        teacher: normalizedTeacher
-                    });
-                }
-            });
-        }
-
-        // Format 2: [{ subject: "Physics", teacher: "Sir Ahemad Javed" }]
-        if (Array.isArray(raw)) {
-            raw.forEach(item => {
-                if (!item || typeof item !== "object") return;
-
-                const subject = normalizeSubject(
-                    item.subject ||
-                    item.subject_name ||
-                    item.subjectName ||
-                    item.name ||
-                    item.title
-                );
-
-                const teacher = normalizeTeacherName(item);
-
-                if (subject && teacher) {
-                    assignments.push({
-                        subject,
-                        teacher
-                    });
-                }
-            });
-        }
-
-        return assignments;
-    }
-
-    /*
-       Read all possible assignment fields.
-
-       Priority:
-       1. teachers
-       2. teacherSelections
-       3. teacher_selections
-       4. teacher_summary
-
-       If two formats contain the same subject, the first
-       valid assignment is retained.
-    */
-
-    function getAllTeacherAssignments(row) {
-        const sources = [
-            row.teachers,
-            row.teacherSelections,
-            row.teacher_selections,
-            row.teacher_summary
+        return [
+            ...new Set(
+                value
+                    .map(normalizeSubject)
+                    .filter(Boolean)
+            )
         ];
-
-        const result = new Map();
-
-        sources.forEach(source => {
-            parseTeacherData(source).forEach(assignment => {
-                const key = normalizeText(assignment.subject);
-
-                if (!key) return;
-
-                if (!result.has(key)) {
-                    result.set(key, assignment);
-                }
-            });
-        });
-
-        return [...result.values()];
     }
-
-    function makeTeacherMap(assignments) {
-        const result = {};
-
-        assignments.forEach(item => {
-            result[item.subject] = item.teacher;
-        });
-
-        return result;
-    }
-
-    function isAssignedToTeacher(student, subject) {
-        const assignment = student.assignments.find(item => {
-            return (
-                normalizeText(item.subject) === normalizeText(subject) &&
-                normalizeTeacherName(item.teacher) ===
-                    normalizeTeacherName(CONFIG.TEACHER_NAME)
-            );
-        });
-
-        return Boolean(assignment);
-    }
-
-    function hasTeacherAssignment(student) {
-        const target = normalizeTeacherName(CONFIG.TEACHER_NAME);
-
-        return student.assignments.some(item => {
-            return normalizeTeacherName(item.teacher) === target;
-        });
-    }
-
-    /* =====================================================
-       UI HELPERS
-    ===================================================== */
 
     function setConnection(message, state = "") {
         if (!elements.connection) return;
@@ -650,7 +472,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function showToast(message) {
-        if (!elements.toast) return;
+        if (!elements.toast) {
+            console.log(message);
+            return;
+        }
 
         elements.toast.textContent = message;
         elements.toast.classList.add("show");
@@ -666,9 +491,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         return `${normalizeText(subject)}|${normalizeGrade(grade)}`;
     }
 
-    function attendanceKey(studentId, subject, date = attendanceDate) {
-        return `${studentId}|${normalizeText(subject)}|${date}`;
+    function attendanceKey(studentId, subject, grade, date = attendanceDate) {
+        return [
+            String(studentId),
+            normalizeGrade(grade),
+            normalizeText(subject),
+            date
+        ].join("|");
     }
+
+    /* =========================================================
+       LOCAL COURSE METADATA
+    ========================================================= */
 
     function savedCourseMetadata() {
         try {
@@ -678,7 +512,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             );
 
             return Array.isArray(saved) ? saved : [];
-        } catch {
+        } catch (error) {
+            console.error("Could not read course metadata:", error);
             return [];
         }
     }
@@ -711,9 +546,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         }
     }
 
-    /* =====================================================
-       API CONNECTION
-    ===================================================== */
+    /* =========================================================
+       API HELPERS
+    ========================================================= */
 
     async function apiRequest(path, options = {}) {
         const controller = new AbortController();
@@ -728,7 +563,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 `${CONFIG.API_BASE_URL}${path}`,
                 {
                     ...options,
+
                     signal: controller.signal,
+
                     headers: {
                         "Accept": "application/json",
 
@@ -797,9 +634,98 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         return [];
     }
 
-    /* =====================================================
+    /* =========================================================
+       TEACHER ASSIGNMENTS
+    ========================================================= */
+
+    function parseTeacherAssignments(raw) {
+        let value = safeParse(raw, raw);
+
+        if (!value) return [];
+
+        const assignments = [];
+
+        if (Array.isArray(value)) {
+            value.forEach(item => {
+                if (!item) return;
+
+                const subject = normalizeSubject(
+                    item.subject ||
+                    item.subject_name ||
+                    item.subjectName ||
+                    item.name ||
+                    ""
+                );
+
+                const teacher = String(
+                    item.teacher ||
+                    item.teacher_name ||
+                    item.teacherName ||
+                    item.name_of_teacher ||
+                    ""
+                ).trim();
+
+                if (subject) {
+                    assignments.push({
+                        subject,
+                        teacher: teacher || "Not assigned"
+                    });
+                }
+            });
+
+        } else if (typeof value === "object") {
+            Object.entries(value).forEach(([subjectName, teacherValue]) => {
+                const subject = normalizeSubject(subjectName);
+
+                const teacher = typeof teacherValue === "object"
+                    ? (
+                        teacherValue.teacher ||
+                        teacherValue.teacher_name ||
+                        teacherValue.teacherName ||
+                        "Not assigned"
+                    )
+                    : teacherValue;
+
+                if (subject) {
+                    assignments.push({
+                        subject,
+                        teacher: String(teacher || "Not assigned").trim()
+                    });
+                }
+            });
+        }
+
+        return assignments;
+    }
+
+    function buildTeacherMap(row) {
+        const assignments = [
+            ...parseTeacherAssignments(row.teachers),
+            ...parseTeacherAssignments(row.teacher_summary),
+            ...parseTeacherAssignments(row.teacherSelections)
+        ];
+
+        const map = {};
+
+        assignments.forEach(item => {
+            const key = normalizeText(item.subject);
+
+            if (!key) return;
+
+            if (
+                !map[key] ||
+                map[key] === "Not assigned"
+            ) {
+                map[key] = item.teacher;
+            }
+        });
+
+        return map;
+    }
+
+    /* =========================================================
        STUDENT DATA
-    ===================================================== */
+    ========================================================= */
 
     function normalizeStudent(row) {
         const id =
@@ -815,28 +741,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         if (id == null || !name) return null;
 
-        const assignments = getAllTeacherAssignments(row);
-
-        const subjectsFromDatabase = parseSubjects(
+        const subjects = parseSubjects(
             row.subjects || row.subject || []
         );
 
-        // Keep subjects even if an old database record has
-        // a subject without a corresponding teacher assignment.
-        const allSubjects = new Map();
+        const teachers = buildTeacherMap(row);
 
-        assignments.forEach(item => {
-            allSubjects.set(
-                normalizeText(item.subject),
-                item.subject
+        // Include subjects available in the teacher map too.
+        Object.keys(teachers).forEach(subject => {
+            const found = subjects.some(
+                item => normalizeText(item) === subject
             );
-        });
 
-        subjectsFromDatabase.forEach(subject => {
-            const key = normalizeText(subject);
+            if (!found) {
+                const original = Object.keys(teachers).find(
+                    key => normalizeText(key) === subject
+                );
 
-            if (!allSubjects.has(key)) {
-                allSubjects.set(key, subject);
+                if (original) {
+                    subjects.push(normalizeSubject(original));
+                }
             }
         });
 
@@ -869,49 +793,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             ),
 
             grade: normalizeGrade(
-                row.grade ||
-                row.class ||
-                ""
+                row.grade || row.class || ""
             ),
 
-            subjects: [...allSubjects.values()],
+            subjects,
 
-            assignments,
-
-            teacherSelections: makeTeacherMap(assignments),
-
-            profileImage: String(
-                row.profile_image ||
-                row.profileImage ||
-                ""
-            ),
+            teachers,
 
             raw: row
         };
     }
 
     async function fetchRegisteredStudents() {
+        const teacher = encodeURIComponent(CONFIG.TEACHER_NAME);
+
         const response = await apiRequest(
-            "/api/classes/students",
-            {
-                method: "GET"
-            }
+            `/api/classes/students?teacher=${teacher}`,
+            { method: "GET" }
         );
 
-        const rows = extractArray(response, [
-            "students",
-            "registeredStudents",
-            "records"
-        ]);
+        const rows = extractArray(
+            response,
+            ["students", "registeredStudents", "records"]
+        );
 
         return rows
             .map(normalizeStudent)
             .filter(Boolean);
     }
 
-    /* =====================================================
-       ATTENDANCE API
-    ===================================================== */
+    /* =========================================================
+       ATTENDANCE DATA
+    ========================================================= */
 
     async function initializeAttendance(date) {
         return apiRequest(
@@ -926,18 +839,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     async function fetchAttendance(date) {
         const response = await apiRequest(
             `/api/classes/attendance?date=${encodeURIComponent(date)}`,
-            {
-                method: "GET"
-            }
+            { method: "GET" }
         );
 
-        const records = extractArray(response, [
-            "attendance",
-            "records",
-            "rows"
-        ]);
+        const records = extractArray(
+            response,
+            ["attendance", "records", "rows"]
+        );
 
-        const newMap = new Map();
+        attendanceMap = new Map();
 
         records.forEach(record => {
             const studentId = String(
@@ -948,6 +858,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             const subject = normalizeSubject(
                 record.subject || ""
+            );
+
+            const grade = normalizeGrade(
+                record.grade || ""
             );
 
             const dateValue = String(
@@ -966,33 +880,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 Number(record.online ?? 0)
             );
 
-            newMap.set(
-                attendanceKey(studentId, subject, dateValue),
-                {
-                    onsite,
-                    online,
-                    status: onsite || online ? "Present" : "Absent",
-                    time: record.attendance_time || record.time || ""
-                }
+            const key = attendanceKey(
+                studentId,
+                subject,
+                grade,
+                dateValue
             );
-        });
 
-        attendanceMap = newMap;
+            attendanceMap.set(key, {
+                onsite,
+                online,
+
+                status: onsite || online
+                    ? "Present"
+                    : "Absent",
+
+                time:
+                    record.attendance_time ||
+                    record.time ||
+                    ""
+            });
+        });
     }
 
     async function saveAttendance(
         studentId,
         subject,
+        grade,
         onsite,
         online
     ) {
         const status = onsite || online
-            ? "Present"
-            : "Absent";
+            ? "present"
+            : "absent";
 
-        const time = status === "Present"
+        const time = status === "present"
             ? localTime()
-            : null;
+            : "";
 
         const result = await apiRequest(
             "/api/classes/attendance",
@@ -1001,10 +925,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 body: JSON.stringify({
                     student_id: Number(studentId),
+                    grade,
                     subject,
                     date: attendanceDate,
+
                     onsite: Boolean(onsite),
                     online: Boolean(online),
+
                     status,
                     time
                 })
@@ -1012,12 +939,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
 
         attendanceMap.set(
-            attendanceKey(studentId, subject),
+            attendanceKey(
+                studentId,
+                subject,
+                grade
+            ),
             {
                 onsite: Boolean(onsite),
                 online: Boolean(online),
-                status,
-                time: status === "Present"
+
+                status: status === "present"
+                    ? "Present"
+                    : "Absent",
+
+                time: status === "present"
                     ? (result.time || time)
                     : ""
             }
@@ -1026,9 +961,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         return result;
     }
 
-    /* =====================================================
-       BUILD TEACHER-SPECIFIC COURSES
-    ===================================================== */
+    /* =========================================================
+       BUILD COURSES FROM DATABASE
+       No subject whitelist: all returned subjects are included.
+    ========================================================= */
 
     function buildCourses(students) {
         const metadata = new Map(
@@ -1051,32 +987,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 return;
             }
 
-            // A student is eligible if ANY subject is assigned
-            // to Sir Ahemad Javed.
-            if (!hasTeacherAssignment(student)) {
-                return;
-            }
+            student.subjects.forEach(subjectValue => {
+                const subject = normalizeSubject(subjectValue);
 
-            // Create courses only for the subjects taught by
-            // Sir Ahemad. Other subjects remain in student data,
-            // but are not added to Ahemad's course cards.
-            student.assignments.forEach(assignment => {
-                const subject = normalizeSubject(assignment.subject);
-
-                if (!isAssignedToTeacher(student, subject)) {
-                    return;
-                }
-
-                if (
-                    CONFIG.SUBJECTS.length &&
-                    !CONFIG.SUBJECTS.some(
-                        item =>
-                            normalizeText(item) ===
-                            normalizeText(subject)
-                    )
-                ) {
-                    return;
-                }
+                if (!subject) return;
 
                 const key = courseKey(subject, grade);
 
@@ -1093,8 +1007,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         subject,
 
                         grade,
-
-                        teacher: CONFIG.TEACHER_NAME,
 
                         year: saved.year || "2026-27",
 
@@ -1141,12 +1053,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             "a2"
         ];
 
-        const subjectOrder = [
-            "Add Maths",
-            "Mathematics",
-            "Physics"
-        ];
-
         return [...grouped.values()].sort((a, b) => {
             const gradeDifference =
                 gradeOrder.indexOf(a.grade) -
@@ -1156,23 +1062,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 return gradeDifference;
             }
 
-            const aIndex = subjectOrder.indexOf(a.subject);
-            const bIndex = subjectOrder.indexOf(b.subject);
-
-            if (aIndex === -1 && bIndex === -1) {
-                return a.subject.localeCompare(b.subject);
-            }
-
-            if (aIndex === -1) return 1;
-            if (bIndex === -1) return -1;
-
-            return aIndex - bIndex;
+            return a.subject.localeCompare(b.subject);
         });
     }
 
-    /* =====================================================
-       LOAD STUDENTS
-    ===================================================== */
+    /* =========================================================
+       LOAD COURSES
+    ========================================================= */
 
     async function loadCourses() {
         if (isLoading) return;
@@ -1186,54 +1082,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         try {
             const students = await fetchRegisteredStudents();
 
+            await initializeAttendance(attendanceDate);
+
+            await fetchAttendance(attendanceDate);
+
             courses = buildCourses(students);
-
-            renderCourses();
-
-            setConnection(
-                `Students loaded · ${students.length} registered student(s)`,
-                "connected"
-            );
 
             saveCourseMetadata();
 
-            try {
-                await initializeAttendance(attendanceDate);
+            updateSubjectFilter();
 
-                await fetchAttendance(attendanceDate);
+            setConnection(
+                `Connected to Aiven database · ${students.length} registered student(s)`,
+                "connected"
+            );
 
-                renderCourses();
-
-                setConnection(
-                    `Database connected · ${students.length} registered student(s) · Attendance synced`,
-                    "connected"
-                );
-
-            } catch (attendanceError) {
-                console.error(
-                    "Attendance API error:",
-                    attendanceError
-                );
-
-                setConnection(
-                    "Students loaded · Attendance connection needs checking",
-                    "connected"
-                );
-
-                showToast(
-                    "Students loaded. Attendance service needs checking."
-                );
-            }
+            renderCourses();
 
             if (!students.length) {
                 showToast(
-                    "Connected successfully, but no registered students were returned."
-                );
-            }
-
-            if (students.length && !courses.length) {
-                showToast(
-                    `No courses assigned to ${CONFIG.TEACHER_NAME} were found.`
+                    "Connected successfully, but no eligible students were returned."
                 );
             }
 
@@ -1248,7 +1116,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             attendanceMap.clear();
 
             setConnection(
-                "Student database connection failed",
+                "Database connection failed",
                 "error"
             );
 
@@ -1260,20 +1128,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function showLoadingState() {
+        if (!elements.grid) return;
+
         elements.grid.innerHTML = `
             <div class="empty-state" style="display:block">
                 <i class="fas fa-spinner fa-spin"></i>
-
                 <h3>Loading Registered Students...</h3>
-
-                <p>
-                    Retrieving students from the database.
-                    Please wait.
-                </p>
-            </div>`;
+                <p>Retrieving courses and attendance from the database.</p>
+            </div>
+        `;
     }
 
     function showErrorState(message) {
+        if (!elements.grid) return;
+
         elements.grid.innerHTML = `
             <div class="empty-state" style="display:block">
                 <i class="fas fa-triangle-exclamation"></i>
@@ -1282,47 +1150,97 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <p>${escapeHTML(message)}</p>
 
-                <button class="modal-submit"
+                <button
+                    class="modal-submit"
                     id="retryConnection"
-                    type="button">
-
+                    type="button"
+                >
                     <i class="fas fa-rotate-right"></i>
                     Retry Database Connection
-
                 </button>
-            </div>`;
+            </div>
+        `;
 
         $("#retryConnection")?.addEventListener(
             "click",
             loadCourses
         );
 
-        elements.count.textContent = "0 COURSES";
+        if (elements.count) {
+            elements.count.textContent = "0 COURSES";
+        }
     }
 
-    /* =====================================================
+    /* =========================================================
+       DYNAMIC SUBJECT FILTER
+    ========================================================= */
+
+    function updateSubjectFilter() {
+        if (!elements.subjectFilter) return;
+
+        const currentValue = elements.subjectFilter.value || "all";
+
+        const subjects = [
+            ...new Set(
+                courses.map(course => course.subject)
+            )
+        ].sort((a, b) => a.localeCompare(b));
+
+        elements.subjectFilter.innerHTML = `
+            <option value="all">All Subjects</option>
+            ${subjects.map(subject => `
+                <option value="${escapeHTML(normalizeText(subject))}">
+                    ${escapeHTML(subject)}
+                </option>
+            `).join("")}
+        `;
+
+        const optionExists = [
+            ...elements.subjectFilter.options
+        ].some(option => option.value === currentValue);
+
+        elements.subjectFilter.value = optionExists
+            ? currentValue
+            : "all";
+    }
+
+    /* =========================================================
        FILTERS
-    ===================================================== */
+    ========================================================= */
 
     function getFilteredCourses() {
         const search = normalizeText(
-            elements.search.value
+            elements.search?.value || ""
         );
 
-        const selectedGrade = elements.classFilter.value;
+        const selectedGrade =
+            elements.classFilter?.value || "all";
 
-        const selectedSubject = elements.subjectFilter.value;
+        const selectedSubject =
+            elements.subjectFilter?.value || "all";
 
-        const selectedYear = elements.yearFilter.value;
+        const selectedYear =
+            elements.yearFilter?.value || "all";
 
         return courses.filter(course => {
-            const studentMatch = course.students.some(student =>
-                normalizeText(student.name).includes(search) ||
-                normalizeText(student.fatherName).includes(search)
-            );
+            const studentMatch = course.students.some(student => {
+                const subjectsMatch = student.subjects.some(subject =>
+                    normalizeText(subject).includes(search)
+                );
 
-            const matchesSearch =
-                !search ||
+                const teachersMatch = Object.values(student.teachers).some(teacher =>
+                    normalizeText(teacher).includes(search)
+                );
+
+                return (
+                    normalizeText(student.name).includes(search) ||
+                    normalizeText(student.fatherName).includes(search) ||
+                    subjectsMatch ||
+                    teachersMatch
+                );
+            });
+
+            const matchesSearch = !search ||
                 normalizeText(course.title).includes(search) ||
                 normalizeText(course.subject).includes(search) ||
                 normalizeText(gradeLabel(course.grade)).includes(search) ||
@@ -1330,7 +1248,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             const matchesGrade =
                 selectedGrade === "all" ||
-                course.grade === selectedGrade;
+                course.grade === normalizeGrade(selectedGrade);
 
             const matchesSubject =
                 selectedSubject === "all" ||
@@ -1349,9 +1267,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         });
     }
 
+    /* =========================================================
+       ATTENDANCE DISPLAY
+    ========================================================= */
+
     function getAttendance(student, course) {
         return attendanceMap.get(
-            attendanceKey(student.id, course.subject)
+            attendanceKey(
+                student.id,
+                course.subject,
+                course.grade
+            )
         ) || {
             onsite: false,
             online: false,
@@ -1360,61 +1286,86 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         };
     }
 
-    /* =====================================================
-       STUDENT TABLE
-    ===================================================== */
-
     function renderStudentRows(course) {
         if (!course.students.length) {
             return `
                 <tr>
-                    <td colspan="7" class="student-empty">
+                    <td colspan="6" class="student-empty">
                         No registered students found for this class.
                     </td>
-                </tr>`;
+                </tr>
+            `;
         }
 
         return course.students.map(student => {
             const record = getAttendance(student, course);
 
-            const status =
-                record.onsite || record.online
-                    ? "Present"
-                    : "Absent";
+            const status = record.onsite || record.online
+                ? "Present"
+                : "Absent";
+
+            const teacher =
+                student.teachers[normalizeText(course.subject)] ||
+                "Not assigned";
+
+            const allSubjects = student.subjects.map(subject => {
+                const actualTeacher =
+                    student.teachers[normalizeText(subject)] ||
+                    "Not assigned";
+
+                return `
+                    <span>
+                        ${escapeHTML(subject)}:
+                        ${escapeHTML(actualTeacher)}
+                    </span>
+                `;
+            }).join("<br>");
 
             return `
                 <tr data-student-id="${escapeHTML(student.id)}">
 
                     <td>
-                        ${escapeHTML(student.name)}
+                        <strong>${escapeHTML(student.name)}</strong>
 
                         ${student.fatherName
                             ? `<span class="attendance-time">
                                 Father: ${escapeHTML(student.fatherName)}
                                </span>`
                             : ""}
+
+                        <span class="attendance-time">
+                            Teacher for this subject:
+                            ${escapeHTML(teacher)}
+                        </span>
+
+                        <details class="student-subject-details">
+                            <summary>All Subjects & Teachers</summary>
+                            <div class="attendance-time">
+                                ${allSubjects}
+                            </div>
+                        </details>
                     </td>
 
                     <td>
-                        ${escapeHTML(gradeLabel(student.grade))}
-                    </td>
-
-                    <td>
-                        <input type="checkbox"
+                        <input
+                            type="checkbox"
                             class="attendance-checkbox"
                             data-mode="onsite"
                             data-student-id="${escapeHTML(student.id)}"
                             ${record.onsite ? "checked" : ""}
-                            aria-label="OnSite attendance for ${escapeHTML(student.name)}">
+                            aria-label="OnSite attendance for ${escapeHTML(student.name)}"
+                        >
                     </td>
 
                     <td>
-                        <input type="checkbox"
+                        <input
+                            type="checkbox"
                             class="attendance-checkbox"
                             data-mode="online"
                             data-student-id="${escapeHTML(student.id)}"
                             ${record.online ? "checked" : ""}
-                            aria-label="Online attendance for ${escapeHTML(student.name)}">
+                            aria-label="Online attendance for ${escapeHTML(student.name)}"
+                        >
                     </td>
 
                     <td>
@@ -1423,9 +1374,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         </span>
                     </td>
 
-                    <td>
-                        ${escapeHTML(attendanceDate)}
-                    </td>
+                    <td>${escapeHTML(attendanceDate)}</td>
 
                     <td>
                         ${record.time
@@ -1433,13 +1382,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                             : "—"}
                     </td>
 
-                </tr>`;
+                </tr>
+            `;
         }).join("");
     }
 
-    /* =====================================================
+    /* =========================================================
        COURSE CARD
-    ===================================================== */
+    ========================================================= */
 
     function createCourseCard(course) {
         const card = document.createElement("article");
@@ -1447,7 +1397,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         card.className = "course-card";
 
         card.dataset.courseId = course.id;
-
         card.dataset.class = course.grade;
 
         card.tabIndex = 0;
@@ -1456,6 +1405,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             "aria-label",
             `${course.subject}, ${gradeLabel(course.grade)} course`
         );
+
+        const teachers = [
+            ...new Set(
+                course.students.map(student =>
+                    student.teachers[normalizeText(course.subject)] ||
+                    "Not assigned"
+                )
+            )
+        ];
+
+        const teacherLabel = teachers.length === 1
+            ? teachers[0]
+            : "Multiple Teachers";
 
         card.innerHTML = `
             <div class="course-preview">
@@ -1477,7 +1439,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                     <p class="course-grade">
                         Teacher:
-                        <strong>${escapeHTML(course.teacher)}</strong>
+                        <strong>${escapeHTML(teacherLabel)}</strong>
                     </p>
 
                     <p class="course-grade">
@@ -1511,7 +1473,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                             <thead>
 
                                 <tr>
-                                    <th colspan="7" class="class-table-title">
+                                    <th colspan="6" class="class-table-title">
                                         ${escapeHTML(gradeLabel(course.grade))}
                                         · ${escapeHTML(course.subject)}
                                         · Attendance: ${escapeHTML(attendanceDate)}
@@ -1520,7 +1482,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                                 <tr>
                                     <th>Student Name</th>
-                                    <th>Grade</th>
                                     <th>OnSite</th>
                                     <th>Online</th>
                                     <th>Status</th>
@@ -1540,44 +1501,56 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                     <div class="course-actions">
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="upload-resources">
+                            data-action="upload-resources"
+                        >
                             <i class="fas fa-folder-upload"></i>
                             Upload Resources
                         </button>
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="create-quiz">
+                            data-action="create-quiz"
+                        >
                             <i class="fas fa-file-circle-question"></i>
                             Create Quiz
                         </button>
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="announcement">
+                            data-action="announcement"
+                        >
                             <i class="fas fa-bullhorn"></i>
                             Announcement
                         </button>
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="upload-assignments">
+                            data-action="upload-assignments"
+                        >
                             <i class="fas fa-file-upload"></i>
                             Upload Assignments
                         </button>
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="attendance-summary">
+                            data-action="attendance-summary"
+                        >
                             <i class="fas fa-clipboard-check"></i>
                             Attendance Summary
                         </button>
 
-                        <button class="action-btn"
+                        <button
+                            class="action-btn"
                             type="button"
-                            data-action="export-attendance">
+                            data-action="export-attendance"
+                        >
                             <i class="fas fa-file-csv"></i>
                             Export Attendance
                         </button>
@@ -1586,16 +1559,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 </div>
 
-            </div>`;
+            </div>
+        `;
 
         return card;
     }
 
     function renderCourses() {
+        if (!elements.grid) return;
+
         const filtered = getFilteredCourses();
 
-        elements.count.textContent =
-            `${filtered.length} COURSE${filtered.length !== 1 ? "S" : ""}`;
+        if (elements.count) {
+            elements.count.textContent =
+                `${filtered.length} COURSE${filtered.length !== 1 ? "S" : ""}`;
+        }
 
         elements.grid.innerHTML = "";
 
@@ -1608,11 +1586,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <h3>No Courses Found</h3>
 
                     <p>
-                        No students assigned to ${escapeHTML(CONFIG.TEACHER_NAME)}
-                        match the selected grade, subject or search.
+                        No registered students match the selected
+                        grade, subject or search.
                     </p>
 
-                </div>`;
+                </div>
+            `;
 
             return;
         }
@@ -1627,19 +1606,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     function toggleCourse(card) {
         const wasExpanded = card.classList.contains("expanded");
 
-        document.querySelectorAll(".course-card.expanded")
-            .forEach(item => {
-                item.classList.remove("expanded");
-            });
+        document
+            .querySelectorAll(".course-card.expanded")
+            .forEach(item => item.classList.remove("expanded"));
 
         if (!wasExpanded) {
             card.classList.add("expanded");
         }
     }
 
-    /* =====================================================
-       ATTENDANCE
-    ===================================================== */
+    /* =========================================================
+       ATTENDANCE UI
+    ========================================================= */
 
     async function markAttendance(
         courseId,
@@ -1676,6 +1654,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             await saveAttendance(
                 student.id,
                 course.subject,
+                course.grade,
                 onsite,
                 online
             );
@@ -1711,9 +1690,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             );
 
             await refreshAttendanceOnly();
-
-        } finally {
-            if (checkbox) checkbox.disabled = false;
         }
     }
 
@@ -1764,11 +1740,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 </p>
 
                 <p>
-                    Teacher:
-                    <strong>${escapeHTML(course.teacher)}</strong>
-                </p>
-
-                <p>
                     Attendance date:
                     <strong>${escapeHTML(attendanceDate)}</strong>
                 </p>
@@ -1798,18 +1769,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <small>${onlineCount} student(s)</small>
                 </div>
 
-                <button class="modal-submit"
+                <button
+                    class="modal-submit"
                     id="refreshAttendanceButton"
-                    type="button">
-
+                    type="button"
+                >
                     <i class="fas fa-sync"></i>
                     Refresh From Database
-
                 </button>
             `
         );
 
-        $("#refreshAttendanceButton").addEventListener(
+        $("#refreshAttendanceButton")?.addEventListener(
             "click",
             async () => {
                 await refreshAttendanceOnly();
@@ -1818,11 +1789,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
-       MODALS
-    ===================================================== */
+    /* =========================================================
+       MODAL HELPERS
+    ========================================================= */
 
     function openModal(title, content) {
+        if (!elements.modal) return;
+
         elements.modalTitle.textContent = title;
 
         elements.modalBody.innerHTML = content;
@@ -1838,6 +1811,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function closeModal() {
+        if (!elements.modal) return;
+
         elements.modal.classList.remove("show");
 
         elements.modal.setAttribute(
@@ -1848,29 +1823,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         document.body.style.overflow = "";
     }
 
-    elements.closeModal?.addEventListener(
-        "click",
-        closeModal
-    );
-
-    elements.modal?.addEventListener(
-        "click",
-        event => {
-            if (event.target === elements.modal) {
-                closeModal();
-            }
-        }
-    );
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            closeModal();
-        }
-    });
-
-    /* =====================================================
+    /* =========================================================
        LOCAL COURSE MATERIALS
-    ===================================================== */
+       Resources, quizzes, announcements and assignments
+       are stored in browser localStorage only.
+    ========================================================= */
 
     function readFileAsDataURL(file) {
         return new Promise((resolve, reject) => {
@@ -1878,9 +1835,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             reader.onload = () => resolve(reader.result);
 
-            reader.onerror = () => reject(
-                new Error("Unable to read the selected file.")
-            );
+            reader.onerror = () => {
+                reject(
+                    new Error("Unable to read the selected file.")
+                );
+            };
 
             reader.readAsDataURL(file);
         });
@@ -1912,13 +1871,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             const item = {
                 id: makeId(category),
+
                 title: title || file.name,
+
                 description: description || "",
+
                 fileName: file.name,
+
                 fileType: file.type || "application/octet-stream",
+
                 fileSize: file.size,
+
                 dataURL,
+
                 createdAt: new Date().toLocaleString(),
+
                 ...extra
             };
 
@@ -1968,19 +1935,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 </small>
 
                 ${item.dataURL
-                    ? `<a href="${item.dataURL}"
-                         download="${escapeHTML(item.fileName || item.title)}">
-                         ${escapeHTML(downloadLabel || "Download")}
-                       </a>`
-                    : ""}
+                    ? `
+                        <a
+                            href="${item.dataURL}"
+                            download="${escapeHTML(item.fileName || item.title)}"
+                        >
+                            ${escapeHTML(downloadLabel || "Download")}
+                        </a>
+                    `
+                    : ""
+                }
 
             </div>
         `).join("");
     }
 
-    /* =====================================================
+    /* =========================================================
        RESOURCES
-    ===================================================== */
+    ========================================================= */
 
     function openResources(course) {
         openModal(
@@ -2000,29 +1972,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         Resource Title
                     </label>
 
-                    <input id="resourceTitle"
+                    <input
+                        id="resourceTitle"
                         name="title"
                         type="text"
-                        placeholder="Enter resource title">
+                        placeholder="Enter resource title"
+                    >
 
                     <label for="resourceDescription">
                         Description
                     </label>
 
-                    <textarea id="resourceDescription"
+                    <textarea
+                        id="resourceDescription"
                         name="description"
-                        placeholder="Describe this resource"></textarea>
+                        placeholder="Describe this resource"
+                    ></textarea>
 
                     <label for="resourceFile">
                         Select Resource File *
                     </label>
 
-                    <input id="resourceFile"
+                    <input
+                        id="resourceFile"
                         name="file"
                         type="file"
-                        required>
+                        required
+                    >
 
-                    <button class="modal-submit" type="submit">
+                    <button
+                        class="modal-submit"
+                        type="submit"
+                    >
                         <i class="fas fa-cloud-arrow-up"></i>
                         Save Resource
                     </button>
@@ -2041,7 +2022,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             `
         );
 
-        $("#resourceForm").addEventListener(
+        $("#resourceForm")?.addEventListener(
             "submit",
             async event => {
                 event.preventDefault();
@@ -2051,7 +2032,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 const saved = await saveUploadedFile(
                     course,
                     "resources",
-                    $("#resourceFile").files[0],
+                    $("#resourceFile")?.files[0],
                     String(form.get("title") || "").trim(),
                     String(form.get("description") || "").trim()
                 );
@@ -2063,9 +2044,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
+    /* =========================================================
        QUIZZES
-    ===================================================== */
+    ========================================================= */
 
     function openQuiz(course) {
         openModal(
@@ -2082,39 +2063,50 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         Quiz Title *
                     </label>
 
-                    <input id="quizTitle"
+                    <input
+                        id="quizTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter quiz title">
+                        placeholder="Enter quiz title"
+                    >
 
                     <label for="quizDescription">
                         Quiz Instructions
                     </label>
 
-                    <textarea id="quizDescription"
+                    <textarea
+                        id="quizDescription"
                         name="description"
-                        placeholder="Write quiz instructions"></textarea>
+                        placeholder="Write quiz instructions"
+                    ></textarea>
 
                     <label for="quizDate">
                         Quiz Date
                     </label>
 
-                    <input id="quizDate"
+                    <input
+                        id="quizDate"
                         name="date"
-                        type="date">
+                        type="date"
+                    >
 
                     <label for="quizDuration">
                         Duration (minutes)
                     </label>
 
-                    <input id="quizDuration"
+                    <input
+                        id="quizDuration"
                         name="duration"
                         type="number"
                         min="1"
-                        placeholder="e.g. 30">
+                        placeholder="e.g. 30"
+                    >
 
-                    <button class="modal-submit" type="submit">
+                    <button
+                        class="modal-submit"
+                        type="submit"
+                    >
                         <i class="fas fa-plus-circle"></i>
                         Create Quiz
                     </button>
@@ -2146,7 +2138,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             `
         );
 
-        $("#quizForm").addEventListener(
+        $("#quizForm")?.addEventListener(
             "submit",
             event => {
                 event.preventDefault();
@@ -2163,15 +2155,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 course.quizzes.push({
                     id: makeId("quiz"),
+
                     title,
 
                     description: String(
                         form.get("description") || ""
                     ).trim(),
 
-                    date: String(
-                        form.get("date") || ""
-                    ),
+                    date: String(form.get("date") || ""),
 
                     duration: String(
                         form.get("duration") || ""
@@ -2189,9 +2180,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
+    /* =========================================================
        ANNOUNCEMENTS
-    ===================================================== */
+    ========================================================= */
 
     function openAnnouncement(course) {
         openModal(
@@ -2208,22 +2199,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         Announcement Title *
                     </label>
 
-                    <input id="announcementTitle"
+                    <input
+                        id="announcementTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter announcement title">
+                        placeholder="Enter announcement title"
+                    >
 
                     <label for="announcementMessage">
                         Message *
                     </label>
 
-                    <textarea id="announcementMessage"
+                    <textarea
+                        id="announcementMessage"
                         name="message"
                         required
-                        placeholder="Write your announcement..."></textarea>
+                        placeholder="Write your announcement..."
+                    ></textarea>
 
-                    <button class="modal-submit" type="submit">
+                    <button
+                        class="modal-submit"
+                        type="submit"
+                    >
                         <i class="fas fa-bullhorn"></i>
                         Publish Announcement
                     </button>
@@ -2250,7 +2248,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             `
         );
 
-        $("#announcementForm").addEventListener(
+        $("#announcementForm")?.addEventListener(
             "submit",
             event => {
                 event.preventDefault();
@@ -2273,8 +2271,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 course.announcements.push({
                     id: makeId("announcement"),
+
                     title,
+
                     message,
+
                     createdAt: new Date().toLocaleString()
                 });
 
@@ -2289,9 +2290,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
+    /* =========================================================
        ASSIGNMENTS
-    ===================================================== */
+    ========================================================= */
 
     function openAssignments(course) {
         openModal(
@@ -2308,38 +2309,49 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         Assignment Title *
                     </label>
 
-                    <input id="assignmentTitle"
+                    <input
+                        id="assignmentTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter assignment title">
+                        placeholder="Enter assignment title"
+                    >
 
                     <label for="assignmentDescription">
                         Instructions
                     </label>
 
-                    <textarea id="assignmentDescription"
+                    <textarea
+                        id="assignmentDescription"
                         name="description"
-                        placeholder="Write assignment instructions"></textarea>
+                        placeholder="Write assignment instructions"
+                    ></textarea>
 
                     <label for="assignmentDeadline">
                         Submission Deadline
                     </label>
 
-                    <input id="assignmentDeadline"
+                    <input
+                        id="assignmentDeadline"
                         name="deadline"
-                        type="date">
+                        type="date"
+                    >
 
                     <label for="assignmentFile">
                         Select Assignment File *
                     </label>
 
-                    <input id="assignmentFile"
+                    <input
+                        id="assignmentFile"
                         name="file"
                         type="file"
-                        required>
+                        required
+                    >
 
-                    <button class="modal-submit" type="submit">
+                    <button
+                        class="modal-submit"
+                        type="submit"
+                    >
                         <i class="fas fa-file-upload"></i>
                         Upload Assignment
                     </button>
@@ -2356,7 +2368,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             `
         );
 
-        $("#assignmentForm").addEventListener(
+        $("#assignmentForm")?.addEventListener(
             "submit",
             async event => {
                 event.preventDefault();
@@ -2378,7 +2390,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 const saved = await saveUploadedFile(
                     course,
                     "assignments",
-                    $("#assignmentFile").files[0],
+                    $("#assignmentFile")?.files[0],
                     title,
                     description,
                     { deadline }
@@ -2391,9 +2403,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
+    /* =========================================================
        CSV EXPORT
-    ===================================================== */
+    ========================================================= */
 
     function exportCourse(course) {
         const rows = [[
@@ -2404,6 +2416,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             "Contact",
             "Grade",
             "Subject",
+            "Teacher",
             "Date",
             "OnSite",
             "Online",
@@ -2414,10 +2427,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         course.students.forEach(student => {
             const record = getAttendance(student, course);
 
-            const status =
-                record.onsite || record.online
-                    ? "Present"
-                    : "Absent";
+            const status = record.onsite || record.online
+                ? "Present"
+                : "Absent";
+
+            const teacher =
+                student.teachers[normalizeText(course.subject)] ||
+                "Not assigned";
 
             rows.push([
                 student.id,
@@ -2427,6 +2443,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 student.phone,
                 gradeLabel(course.grade),
                 course.subject,
+                teacher,
                 attendanceDate,
                 record.onsite ? "Present" : "Absent",
                 record.online ? "Present" : "Absent",
@@ -2443,9 +2460,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         const blob = new Blob(
             ["\uFEFF" + csv],
-            {
-                type: "text/csv;charset=utf-8;"
-            }
+            { type: "text/csv;charset=utf-8;" }
         );
 
         const url = URL.createObjectURL(blob);
@@ -2464,17 +2479,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         link.remove();
 
-        setTimeout(
-            () => URL.revokeObjectURL(url),
-            1000
-        );
+        URL.revokeObjectURL(url);
 
         showToast("Attendance CSV exported.");
     }
 
-    /* =====================================================
+    /* =========================================================
        COURSE ACTIONS
-    ===================================================== */
+    ========================================================= */
 
     function handleCourseAction(action, course) {
         switch (action) {
@@ -2503,36 +2515,56 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 break;
 
             default:
-                console.warn(
-                    "Unknown course action:",
-                    action
-                );
+                console.warn("Unknown course action:", action);
         }
     }
 
-    /* =====================================================
+    /* =========================================================
        EVENTS
-    ===================================================== */
+    ========================================================= */
 
     function initializeEvents() {
-        elements.search.addEventListener(
+        elements.search?.addEventListener(
             "input",
             renderCourses
         );
 
-        elements.classFilter.addEventListener(
+        elements.classFilter?.addEventListener(
             "change",
             renderCourses
         );
 
-        elements.subjectFilter.addEventListener(
+        elements.subjectFilter?.addEventListener(
             "change",
             renderCourses
         );
 
-        elements.yearFilter.addEventListener(
+        elements.yearFilter?.addEventListener(
             "change",
             renderCourses
+        );
+
+        elements.closeModal?.addEventListener(
+            "click",
+            closeModal
+        );
+
+        elements.modal?.addEventListener(
+            "click",
+            event => {
+                if (event.target === elements.modal) {
+                    closeModal();
+                }
+            }
+        );
+
+        document.addEventListener(
+            "keydown",
+            event => {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            }
         );
 
         elements.grid.addEventListener(
@@ -2548,9 +2580,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 if (!course) return;
 
-                const actionButton = event.target.closest(
-                    "[data-action]"
-                );
+                const actionButton = event.target.closest("[data-action]");
 
                 if (actionButton) {
                     event.stopPropagation();
@@ -2565,7 +2595,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 if (
                     event.target.closest(
-                        "input,button,a,select,textarea"
+                        "input,button,a,select,textarea,summary,details"
                     )
                 ) {
                     return;
@@ -2610,10 +2640,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 const card = event.target.closest(".course-card");
 
+                if (!card) return;
+
                 if (
-                    !card ||
                     event.target.closest(
-                        "button,input,a,select,textarea"
+                        "button,input,a,select,textarea,summary,details"
                     )
                 ) {
                     return;
@@ -2626,19 +2657,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         );
     }
 
-    /* =====================================================
+    /* =========================================================
        PUBLIC API
-    ===================================================== */
+    ========================================================= */
 
     window.CLCClasses = {
         getCourses() {
-            return JSON.parse(
-                JSON.stringify(courses)
-            );
+            return JSON.parse(JSON.stringify(courses));
         },
 
         async refresh() {
             await loadCourses();
+
+            showToast(
+                "Courses and attendance refreshed from database."
+            );
         },
 
         async refreshAttendance() {
@@ -2670,20 +2703,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         showToast
     };
 
-    /* =====================================================
+    /* =========================================================
        INITIALIZE
-    ===================================================== */
+    ========================================================= */
 
     async function initialize() {
-        if (
-            !elements.grid ||
-            !elements.modal ||
-            !elements.search ||
-            !elements.classFilter ||
-            !elements.subjectFilter ||
-            !elements.yearFilter ||
-            !elements.count
-        ) {
+        if (!elements.grid || !elements.modal) {
             console.error(
                 "CLC My Courses: required page elements were not found."
             );
@@ -2697,20 +2722,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         console.log("CLC My Courses initialized.");
 
-        console.log(
-            "Teacher:",
-            CONFIG.TEACHER_NAME
-        );
+        console.log("API:", CONFIG.API_BASE_URL);
 
-        console.log(
-            "API:",
-            CONFIG.API_BASE_URL
-        );
+        console.log("Teacher:", CONFIG.TEACHER_NAME);
 
-        console.log(
-            "Courses loaded:",
-            courses.length
-        );
+        console.log("Courses loaded:", courses.length);
     }
 
     if (document.readyState === "loading") {
@@ -2723,7 +2739,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
 })();
-```
+`
 </script>
 </body>
 </html>
