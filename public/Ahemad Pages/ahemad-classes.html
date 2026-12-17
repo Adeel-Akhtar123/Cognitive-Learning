@@ -225,6 +225,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <script>
 
+```javascript
 "use strict";
 
 (() => {
@@ -234,10 +235,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         COURSE_STORAGE_KEY: "CLC_MY_COURSES_V3",
         RESOURCE_LIMIT: 1500000,
 
-        // Only show students assigned to this teacher.
         TEACHER_NAME: "Sir Ahemad Javed",
 
-        SUBJECTS: ["Mathematics", "Physics", "Add Maths"],
+        // Empty means all subjects assigned to this teacher.
+        // Do not add a fixed subject whitelist here.
+        SUBJECTS: [],
 
         GRADES: [
             { value: "igcse", label: "IGCSE" },
@@ -249,7 +251,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         ICONS: {
             mathematics: "fa-calculator",
             physics: "fa-atom",
-            "add maths": "fa-square-root-variable"
+            "add maths": "fa-square-root-variable",
+            "computer science": "fa-laptop-code",
+            chemistry: "fa-flask",
+            urdu: "fa-book-open"
         }
     };
 
@@ -342,7 +347,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
     function normalizeText(value) {
-        return String(value ?? "").trim().toLowerCase();
+        return String(value ?? "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
     }
 
     /* =====================================================
@@ -390,18 +398,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         if (value && typeof value === "object") {
             value =
                 value.subject ||
+                value.subject_name ||
+                value.subjectName ||
                 value.name ||
                 value.title ||
                 value.value ||
                 "";
         }
 
-        const subject = normalizeText(value)
+        const original = String(value ?? "").trim();
+        const subject = normalizeText(original)
             .replace(/[._-]+/g, " ")
             .replace(/\s+/g, " ")
             .trim();
 
-        // Check Add Maths before Mathematics.
+        if (!subject) return "";
+
         if (
             subject.includes("add maths") ||
             subject.includes("add math") ||
@@ -427,7 +439,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             return "Physics";
         }
 
-        return String(value || "").trim();
+        if (
+            subject === "computer science" ||
+            subject === "computer studies"
+        ) {
+            return "Computer Science";
+        }
+
+        if (subject === "chemistry") return "Chemistry";
+        if (subject === "biology") return "Biology";
+        if (subject === "urdu") return "Urdu";
+        if (subject === "english") return "English";
+
+        return original;
     }
 
     function parseSubjects(raw) {
@@ -453,30 +477,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             }
         }
 
-        return [
-            ...new Set(
-                value.map(normalizeSubject).filter(Boolean)
-            )
-        ];
+        const result = [];
+        const seen = new Set();
+
+        value.forEach(item => {
+            const subject = normalizeSubject(item);
+            const key = normalizeText(subject);
+
+            if (subject && !seen.has(key)) {
+                seen.add(key);
+                result.push(subject);
+            }
+        });
+
+        return result;
     }
 
     /* =====================================================
-       TEACHER SELECTION PARSING
+       TEACHER ASSIGNMENT PARSING
     ===================================================== */
-
-    function parseTeacherSelections(raw) {
-        if (!raw) return {};
-
-        if (typeof raw === "string") {
-            const parsed = safeParse(raw, null);
-
-            if (parsed === null) return {};
-
-            raw = parsed;
-        }
-
-        return raw;
-    }
 
     function normalizeTeacherName(value) {
         if (value && typeof value === "object") {
@@ -489,97 +508,133 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 "";
         }
 
-        return normalizeText(value).replace(/\s+/g, " ");
+        return normalizeText(value);
     }
 
-    /*
-       Supported format 1:
+    function parseTeacherData(raw) {
+        if (!raw) return [];
 
-       {
-           "Add Maths": "Sir Ahemad Javed",
-           "Physics": "Sir Shariq Rafiq"
-       }
+        if (typeof raw === "string") {
+            const parsed = safeParse(raw, null);
 
-       Supported format 2:
+            if (parsed === null) return [];
 
-       [
-           {
-               "subject": "Add Maths",
-               "teacher": "Sir Ahemad Javed"
-           }
-       ]
-
-       Supported format 3:
-
-       {
-           "Add Maths": {
-               "teacher_name": "Sir Ahemad Javed"
-           }
-       }
-    */
-
-    function getTeacherForSubject(teacherData, subject) {
-        if (!teacherData) return "";
-
-        const targetSubject = normalizeText(
-            normalizeSubject(subject)
-        );
-
-        // Object format.
-        if (
-            !Array.isArray(teacherData) &&
-            typeof teacherData === "object"
-        ) {
-            const matchingKey = Object.keys(teacherData).find(key => {
-                return normalizeText(
-                    normalizeSubject(key)
-                ) === targetSubject;
-            });
-
-            if (matchingKey) {
-                return normalizeTeacherName(
-                    teacherData[matchingKey]
-                );
-            }
+            raw = parsed;
         }
 
-        // Array format.
-        if (Array.isArray(teacherData)) {
-            const matchingRecord = teacherData.find(item => {
-                if (!item || typeof item !== "object") {
-                    return false;
-                }
+        const assignments = [];
 
-                const recordSubject =
+        // Format 1: { "Physics": "Sir Ahemad Javed" }
+        if (
+            !Array.isArray(raw) &&
+            typeof raw === "object"
+        ) {
+            Object.entries(raw).forEach(([subject, teacher]) => {
+                const normalizedSubject = normalizeSubject(subject);
+                const normalizedTeacher = normalizeTeacherName(teacher);
+
+                if (normalizedSubject && normalizedTeacher) {
+                    assignments.push({
+                        subject: normalizedSubject,
+                        teacher: normalizedTeacher
+                    });
+                }
+            });
+        }
+
+        // Format 2: [{ subject: "Physics", teacher: "Sir Ahemad Javed" }]
+        if (Array.isArray(raw)) {
+            raw.forEach(item => {
+                if (!item || typeof item !== "object") return;
+
+                const subject = normalizeSubject(
                     item.subject ||
                     item.subject_name ||
                     item.subjectName ||
                     item.name ||
-                    item.title ||
-                    "";
+                    item.title
+                );
 
-                return normalizeText(
-                    normalizeSubject(recordSubject)
-                ) === targetSubject;
+                const teacher = normalizeTeacherName(item);
+
+                if (subject && teacher) {
+                    assignments.push({
+                        subject,
+                        teacher
+                    });
+                }
             });
-
-            if (matchingRecord) {
-                return normalizeTeacherName(matchingRecord);
-            }
         }
 
-        return "";
+        return assignments;
+    }
+
+    /*
+       Read all possible assignment fields.
+
+       Priority:
+       1. teachers
+       2. teacherSelections
+       3. teacher_selections
+       4. teacher_summary
+
+       If two formats contain the same subject, the first
+       valid assignment is retained.
+    */
+
+    function getAllTeacherAssignments(row) {
+        const sources = [
+            row.teachers,
+            row.teacherSelections,
+            row.teacher_selections,
+            row.teacher_summary
+        ];
+
+        const result = new Map();
+
+        sources.forEach(source => {
+            parseTeacherData(source).forEach(assignment => {
+                const key = normalizeText(assignment.subject);
+
+                if (!key) return;
+
+                if (!result.has(key)) {
+                    result.set(key, assignment);
+                }
+            });
+        });
+
+        return [...result.values()];
+    }
+
+    function makeTeacherMap(assignments) {
+        const result = {};
+
+        assignments.forEach(item => {
+            result[item.subject] = item.teacher;
+        });
+
+        return result;
     }
 
     function isAssignedToTeacher(student, subject) {
-        const selectedTeacher = getTeacherForSubject(
-            student.teacherSelections,
-            subject
-        );
+        const assignment = student.assignments.find(item => {
+            return (
+                normalizeText(item.subject) === normalizeText(subject) &&
+                normalizeTeacherName(item.teacher) ===
+                    normalizeTeacherName(CONFIG.TEACHER_NAME)
+            );
+        });
 
-        return selectedTeacher === normalizeTeacherName(
-            CONFIG.TEACHER_NAME
-        );
+        return Boolean(assignment);
+    }
+
+    function hasTeacherAssignment(student) {
+        const target = normalizeTeacherName(CONFIG.TEACHER_NAME);
+
+        return student.assignments.some(item => {
+            return normalizeTeacherName(item.teacher) === target;
+        });
     }
 
     /* =====================================================
@@ -760,12 +815,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         if (id == null || !name) return null;
 
-        const teacherData =
-            row.teachers ??
-            row.teacher_selections ??
-            row.teacherSelections ??
-            row.teacher_summary ??
-            {};
+        const assignments = getAllTeacherAssignments(row);
+
+        const subjectsFromDatabase = parseSubjects(
+            row.subjects || row.subject || []
+        );
+
+        // Keep subjects even if an old database record has
+        // a subject without a corresponding teacher assignment.
+        const allSubjects = new Map();
+
+        assignments.forEach(item => {
+            allSubjects.set(
+                normalizeText(item.subject),
+                item.subject
+            );
+        });
+
+        subjectsFromDatabase.forEach(subject => {
+            const key = normalizeText(subject);
+
+            if (!allSubjects.has(key)) {
+                allSubjects.set(key, subject);
+            }
+        });
 
         return {
             id: String(id),
@@ -801,14 +874,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 ""
             ),
 
-            subjects: parseSubjects(
-                row.subjects ||
-                row.subject ||
-                []
-            ),
+            subjects: [...allSubjects.values()],
 
-            teacherSelections: parseTeacherSelections(
-                teacherData
+            assignments,
+
+            teacherSelections: makeTeacherMap(assignments),
+
+            profileImage: String(
+                row.profile_image ||
+                row.profileImage ||
+                ""
             ),
 
             raw: row
@@ -976,27 +1051,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 return;
             }
 
-            student.subjects.forEach(subjectValue => {
-                const subject = normalizeSubject(subjectValue);
+            // A student is eligible if ANY subject is assigned
+            // to Sir Ahemad Javed.
+            if (!hasTeacherAssignment(student)) {
+                return;
+            }
 
-                // Only configured subjects.
+            // Create courses only for the subjects taught by
+            // Sir Ahemad. Other subjects remain in student data,
+            // but are not added to Ahemad's course cards.
+            student.assignments.forEach(assignment => {
+                const subject = normalizeSubject(assignment.subject);
+
+                if (!isAssignedToTeacher(student, subject)) {
+                    return;
+                }
+
                 if (
+                    CONFIG.SUBJECTS.length &&
                     !CONFIG.SUBJECTS.some(
                         item =>
                             normalizeText(item) ===
                             normalizeText(subject)
                     )
                 ) {
-                    return;
-                }
-
-                /*
-                   IMPORTANT:
-                   Only include the student if this teacher
-                   was selected for THIS particular subject.
-                */
-
-                if (!isAssignedToTeacher(student, subject)) {
                     return;
                 }
 
@@ -1078,10 +1156,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 return gradeDifference;
             }
 
-            return (
-                subjectOrder.indexOf(a.subject) -
-                subjectOrder.indexOf(b.subject)
-            );
+            const aIndex = subjectOrder.indexOf(a.subject);
+            const bIndex = subjectOrder.indexOf(b.subject);
+
+            if (aIndex === -1 && bIndex === -1) {
+                return a.subject.localeCompare(b.subject);
+            }
+
+            if (aIndex === -1) return 1;
+            if (bIndex === -1) return -1;
+
+            return aIndex - bIndex;
         });
     }
 
@@ -1101,7 +1186,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         try {
             const students = await fetchRegisteredStudents();
 
-            // Filter students by teacher and subject.
             courses = buildCourses(students);
 
             renderCourses();
@@ -1113,7 +1197,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             saveCourseMetadata();
 
-            // Attendance is a separate connection.
             try {
                 await initializeAttendance(attendanceDate);
 
@@ -1150,7 +1233,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             if (students.length && !courses.length) {
                 showToast(
-                    `No students assigned to ${CONFIG.TEACHER_NAME} were found for the configured subjects.`
+                    `No courses assigned to ${CONFIG.TEACHER_NAME} were found.`
                 );
             }
 
@@ -1251,7 +1334,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             const matchesSubject =
                 selectedSubject === "all" ||
-                normalizeText(course.subject) === selectedSubject;
+                normalizeText(course.subject) === normalizeText(selectedSubject);
 
             const matchesYear =
                 selectedYear === "all" ||
@@ -1628,6 +1711,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             );
 
             await refreshAttendanceOnly();
+
+        } finally {
+            if (checkbox) checkbox.disabled = false;
         }
     }
 
@@ -2637,7 +2723,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
 })();
-
+```
 </script>
 </body>
 </html>
