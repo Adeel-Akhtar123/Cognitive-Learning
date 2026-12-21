@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,6 +97,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .status-pill.absent{color:#b91c1c;background:#fee2e2}
 .attendance-time{display:block;color:#73869c;font-size:9px;line-height:1.4;margin-top:3px}
 .student-empty{padding:18px!important;color:var(--muted)!important;text-align:center!important;white-space:normal!important}
+.student-subject-details{margin-top:5px;font-size:9px;color:var(--primary-light)}
+.student-subject-details summary{cursor:pointer;font-weight:700}
 .course-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
 .action-btn{min-width:0;min-height:39px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;color:var(--primary);background:#f0f7fd;border:1px solid #dcebf7;border-radius:8px;font-size:11px;font-weight:700;transition:.2s}
 .action-btn:hover{color:#fff;background:var(--primary);border-color:var(--primary);transform:translateY(-1px)}
@@ -167,8 +168,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <section class="content-area">
         <div class="section-heading">
             <div>
-                <h2><i class="fas fa-book-open"></i> Assigned Courses</h2>
-                <p>Registered students are loaded directly from the Cognitive Learning database.</p>
+                <h2><i class="fas fa-book-open"></i> Courses Assigned to Sir Ahemad Javed</h2>
+                <p>Only students assigned to Sir Ahemad Javed for the relevant subject are displayed.</p>
                 <div class="connection-status" id="connectionStatus" role="status">Connecting to database...</div>
             </div>
             <div class="course-count" id="courseCount">0 COURSES</div>
@@ -179,6 +180,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <i class="fas fa-search"></i>
                 <input type="text" id="courseSearch" placeholder="Search courses or students..." autocomplete="off">
             </div>
+
             <select class="filter-select" id="classFilter" aria-label="Filter by grade">
                 <option value="all">All Grades</option>
                 <option value="igcse">IGCSE</option>
@@ -186,12 +188,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <option value="as">AS Level</option>
                 <option value="a2">A2 Level</option>
             </select>
+
             <select class="filter-select" id="subjectFilter" aria-label="Filter by subject">
                 <option value="all">All Subjects</option>
-                <option value="mathematics">Mathematics</option>
-                <option value="physics">Physics</option>
-                <option value="add maths">Add Maths</option>
             </select>
+
             <select class="filter-select" id="yearFilter" aria-label="Filter by academic year">
                 <option value="all">All Years</option>
                 <option value="2024-25">2024-25</option>
@@ -221,10 +222,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div class="modal-body" id="modalBody"></div>
     </div>
 </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-    
 "use strict";
 
 (() => {
@@ -233,10 +234,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
        Backend: Vercel + Express + Aiven MySQL
 
        IMPORTANT:
-       The backend /api/classes/students route must return:
-       - Students assigned to the requested teacher
-       - ALL subjects of those eligible students
-       - Actual teacher for each subject
+       A student is displayed in a course only when that
+       particular subject is assigned to the current teacher.
     ========================================================= */
 
     const CONFIG = {
@@ -244,6 +243,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         API_TIMEOUT: 20000,
 
         TEACHER_NAME: "Sir Ahemad Javed",
+
+        // Accepted variations of the same teacher name.
+        TEACHER_ALIASES: [
+            "Sir Ahemad Javed",
+            "Ahemad Javed",
+            "Sir Ahemad",
+            "Ahemad"
+        ],
 
         COURSE_STORAGE_KEY: "CLC_MY_COURSES_V3",
         RESOURCE_LIMIT: 1500000,
@@ -279,7 +286,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         classFilter: $("#classFilter"),
         subjectFilter: $("#subjectFilter"),
         yearFilter: $("#yearFilter"),
-        empty: $("#emptyState"),
         modal: $("#actionModal"),
         modalTitle: $("#modalTitle"),
         modalBody: $("#modalBody"),
@@ -327,7 +333,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         let hour = Number(parts[0]);
         const minute = parts[1];
-
         const suffix = hour >= 12 ? "PM" : "AM";
 
         hour = hour % 12 || 12;
@@ -361,8 +366,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         })[char]);
     }
 
+    // Collapse repeated spaces so teacher and subject names
+    // can be compared consistently.
     function normalizeText(value) {
-        return String(value ?? "").trim().toLowerCase();
+        return String(value ?? "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+    }
+
+    function normalizeTeacherName(value) {
+        return normalizeText(value)
+            .replace(/[.,]/g, "")
+            .replace(/\s+/g, " ");
+    }
+
+    function isCurrentTeacher(assignedTeacher) {
+        const assigned = normalizeTeacherName(assignedTeacher);
+
+        if (!assigned || assigned === "not assigned") {
+            return false;
+        }
+
+        const aliases = CONFIG.TEACHER_ALIASES.map(
+            normalizeTeacherName
+        );
+
+        const current = normalizeTeacherName(CONFIG.TEACHER_NAME);
+
+        return (
+            assigned === current ||
+            aliases.includes(assigned)
+        );
     }
 
     function normalizeGrade(value) {
@@ -754,13 +789,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             );
 
             if (!found) {
-                const original = Object.keys(teachers).find(
-                    key => normalizeText(key) === subject
-                );
-
-                if (original) {
-                    subjects.push(normalizeSubject(original));
-                }
+                subjects.push(normalizeSubject(subject));
             }
         });
 
@@ -963,7 +992,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
     /* =========================================================
        BUILD COURSES FROM DATABASE
-       No subject whitelist: all returned subjects are included.
+
+       IMPORTANT FILTER:
+       A student is added to a subject card ONLY if the
+       teacher assigned to that exact subject matches
+       CONFIG.TEACHER_NAME or one of its aliases.
+
+       Example:
+       Mathematics -> Sir Ahemad Javed: SHOW
+       Physics -> Sir Shariq Rafiq: DO NOT SHOW
+
+       The same student can appear in multiple cards when
+       Sir Ahemad Javed is assigned to multiple subjects.
     ========================================================= */
 
     function buildCourses(students) {
@@ -992,6 +1032,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 if (!subject) return;
 
+                // Find the teacher assigned to THIS subject.
+                const subjectKey = normalizeText(subject);
+
+                const assignedTeacher =
+                    student.teachers?.[subjectKey] || "";
+
+                // Do not add this student if another teacher
+                // is assigned to this subject.
+                if (!isCurrentTeacher(assignedTeacher)) {
+                    return;
+                }
+
+                // Group by subject AND grade.
                 const key = courseKey(subject, grade);
 
                 if (!grouped.has(key)) {
@@ -1093,7 +1146,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             updateSubjectFilter();
 
             setConnection(
-                `Connected to Aiven database · ${students.length} registered student(s)`,
+                `Connected to Aiven database · ${students.length} registered student(s) · ${courses.length} assigned course(s)`,
                 "connected"
             );
 
@@ -1102,6 +1155,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             if (!students.length) {
                 showToast(
                     "Connected successfully, but no eligible students were returned."
+                );
+            } else if (!courses.length) {
+                showToast(
+                    "No students have subjects assigned to Sir Ahemad Javed."
                 );
             }
 
@@ -1134,7 +1191,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div class="empty-state" style="display:block">
                 <i class="fas fa-spinner fa-spin"></i>
                 <h3>Loading Registered Students...</h3>
-                <p>Retrieving courses and attendance from the database.</p>
+                <p>Retrieving your assigned courses and attendance from the database.</p>
             </div>
         `;
     }
@@ -1224,19 +1281,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         return courses.filter(course => {
             const studentMatch = course.students.some(student => {
-                const subjectsMatch = student.subjects.some(subject =>
-                    normalizeText(subject).includes(search)
-                );
-
-                const teachersMatch = Object.values(student.teachers).some(teacher =>
-                    normalizeText(teacher).includes(search)
-                );
-
                 return (
                     normalizeText(student.name).includes(search) ||
                     normalizeText(student.fatherName).includes(search) ||
-                    subjectsMatch ||
-                    teachersMatch
+                    normalizeText(student.email).includes(search) ||
+                    normalizeText(student.phone).includes(search)
                 );
             });
 
@@ -1308,6 +1357,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 student.teachers[normalizeText(course.subject)] ||
                 "Not assigned";
 
+            // Show all of the student's subject-teacher choices
+            // for information, but attendance is only for this card.
             const allSubjects = student.subjects.map(subject => {
                 const actualTeacher =
                     student.teachers[normalizeText(subject)] ||
@@ -1406,19 +1457,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             `${course.subject}, ${gradeLabel(course.grade)} course`
         );
 
-        const teachers = [
-            ...new Set(
-                course.students.map(student =>
-                    student.teachers[normalizeText(course.subject)] ||
-                    "Not assigned"
-                )
-            )
-        ];
-
-        const teacherLabel = teachers.length === 1
-            ? teachers[0]
-            : "Multiple Teachers";
-
         card.innerHTML = `
             <div class="course-preview">
 
@@ -1439,7 +1477,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                     <p class="course-grade">
                         Teacher:
-                        <strong>${escapeHTML(teacherLabel)}</strong>
+                        <strong>${escapeHTML(CONFIG.TEACHER_NAME)}</strong>
                     </p>
 
                     <p class="course-grade">
@@ -1501,56 +1539,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                     <div class="course-actions">
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="upload-resources"
-                        >
+                        <button class="action-btn" type="button" data-action="upload-resources">
                             <i class="fas fa-folder-upload"></i>
                             Upload Resources
                         </button>
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="create-quiz"
-                        >
+                        <button class="action-btn" type="button" data-action="create-quiz">
                             <i class="fas fa-file-circle-question"></i>
                             Create Quiz
                         </button>
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="announcement"
-                        >
+                        <button class="action-btn" type="button" data-action="announcement">
                             <i class="fas fa-bullhorn"></i>
                             Announcement
                         </button>
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="upload-assignments"
-                        >
+                        <button class="action-btn" type="button" data-action="upload-assignments">
                             <i class="fas fa-file-upload"></i>
                             Upload Assignments
                         </button>
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="attendance-summary"
-                        >
+                        <button class="action-btn" type="button" data-action="attendance-summary">
                             <i class="fas fa-clipboard-check"></i>
                             Attendance Summary
                         </button>
 
-                        <button
-                            class="action-btn"
-                            type="button"
-                            data-action="export-attendance"
-                        >
+                        <button class="action-btn" type="button" data-action="export-attendance">
                             <i class="fas fa-file-csv"></i>
                             Export Attendance
                         </button>
@@ -1583,11 +1597,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                     <i class="fas fa-folder-open"></i>
 
-                    <h3>No Courses Found</h3>
+                    <h3>No Assigned Courses Found</h3>
 
                     <p>
-                        No registered students match the selected
-                        grade, subject or search.
+                        No students have been assigned to Sir Ahemad Javed
+                        for the selected subject and grade.
                     </p>
 
                 </div>
@@ -1769,11 +1783,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <small>${onlineCount} student(s)</small>
                 </div>
 
-                <button
-                    class="modal-submit"
-                    id="refreshAttendanceButton"
-                    type="button"
-                >
+                <button class="modal-submit" id="refreshAttendanceButton" type="button">
                     <i class="fas fa-sync"></i>
                     Refresh From Database
                 </button>
@@ -1968,9 +1978,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <form id="resourceForm">
 
-                    <label for="resourceTitle">
-                        Resource Title
-                    </label>
+                    <label for="resourceTitle">Resource Title</label>
 
                     <input
                         id="resourceTitle"
@@ -1979,9 +1987,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Enter resource title"
                     >
 
-                    <label for="resourceDescription">
-                        Description
-                    </label>
+                    <label for="resourceDescription">Description</label>
 
                     <textarea
                         id="resourceDescription"
@@ -1989,9 +1995,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Describe this resource"
                     ></textarea>
 
-                    <label for="resourceFile">
-                        Select Resource File *
-                    </label>
+                    <label for="resourceFile">Select Resource File *</label>
 
                     <input
                         id="resourceFile"
@@ -2000,10 +2004,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         required
                     >
 
-                    <button
-                        class="modal-submit"
-                        type="submit"
-                    >
+                    <button class="modal-submit" type="submit">
                         <i class="fas fa-cloud-arrow-up"></i>
                         Save Resource
                     </button>
@@ -2012,9 +2013,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <hr class="course-divider">
 
-                <h3>
-                    Saved Resources (${course.resources.length})
-                </h3>
+                <h3>Saved Resources (${course.resources.length})</h3>
 
                 <div>
                     ${renderSavedItems(course.resources, "Download Resource")}
@@ -2059,9 +2058,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <form id="quizForm">
 
-                    <label for="quizTitle">
-                        Quiz Title *
-                    </label>
+                    <label for="quizTitle">Quiz Title *</label>
 
                     <input
                         id="quizTitle"
@@ -2071,9 +2068,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Enter quiz title"
                     >
 
-                    <label for="quizDescription">
-                        Quiz Instructions
-                    </label>
+                    <label for="quizDescription">Quiz Instructions</label>
 
                     <textarea
                         id="quizDescription"
@@ -2081,9 +2076,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Write quiz instructions"
                     ></textarea>
 
-                    <label for="quizDate">
-                        Quiz Date
-                    </label>
+                    <label for="quizDate">Quiz Date</label>
 
                     <input
                         id="quizDate"
@@ -2091,9 +2084,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         type="date"
                     >
 
-                    <label for="quizDuration">
-                        Duration (minutes)
-                    </label>
+                    <label for="quizDuration">Duration (minutes)</label>
 
                     <input
                         id="quizDuration"
@@ -2103,10 +2094,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="e.g. 30"
                     >
 
-                    <button
-                        class="modal-submit"
-                        type="submit"
-                    >
+                    <button class="modal-submit" type="submit">
                         <i class="fas fa-plus-circle"></i>
                         Create Quiz
                     </button>
@@ -2115,24 +2103,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <hr class="course-divider">
 
-                <h3>
-                    Created Quizzes (${course.quizzes.length})
-                </h3>
+                <h3>Created Quizzes (${course.quizzes.length})</h3>
 
                 ${course.quizzes.map(item => `
                     <div class="saved-item">
-
                         <strong>${escapeHTML(item.title)}</strong>
-
-                        <small>
-                            ${escapeHTML(item.description)}
-                        </small>
-
+                        <small>${escapeHTML(item.description)}</small>
                         <small>
                             Date: ${escapeHTML(item.date || "Not set")}
                             · ${escapeHTML(item.duration || "—")} minutes
                         </small>
-
                     </div>
                 `).join("") || "<p>No quizzes created yet.</p>"}
             `
@@ -2155,7 +2135,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 course.quizzes.push({
                     id: makeId("quiz"),
-
                     title,
 
                     description: String(
@@ -2195,9 +2174,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <form id="announcementForm">
 
-                    <label for="announcementTitle">
-                        Announcement Title *
-                    </label>
+                    <label for="announcementTitle">Announcement Title *</label>
 
                     <input
                         id="announcementTitle"
@@ -2207,9 +2184,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Enter announcement title"
                     >
 
-                    <label for="announcementMessage">
-                        Message *
-                    </label>
+                    <label for="announcementMessage">Message *</label>
 
                     <textarea
                         id="announcementMessage"
@@ -2218,10 +2193,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Write your announcement..."
                     ></textarea>
 
-                    <button
-                        class="modal-submit"
-                        type="submit"
-                    >
+                    <button class="modal-submit" type="submit">
                         <i class="fas fa-bullhorn"></i>
                         Publish Announcement
                     </button>
@@ -2230,19 +2202,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <hr class="course-divider">
 
-                <h3>
-                    Published Announcements (${course.announcements.length})
-                </h3>
+                <h3>Published Announcements (${course.announcements.length})</h3>
 
                 ${course.announcements.map(item => `
                     <div class="saved-item">
-
                         <strong>${escapeHTML(item.title)}</strong>
-
                         <small>${escapeHTML(item.message)}</small>
-
                         <small>${escapeHTML(item.createdAt)}</small>
-
                     </div>
                 `).join("") || "<p>No announcements published yet.</p>"}
             `
@@ -2271,11 +2237,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 course.announcements.push({
                     id: makeId("announcement"),
-
                     title,
-
                     message,
-
                     createdAt: new Date().toLocaleString()
                 });
 
@@ -2305,9 +2268,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <form id="assignmentForm">
 
-                    <label for="assignmentTitle">
-                        Assignment Title *
-                    </label>
+                    <label for="assignmentTitle">Assignment Title *</label>
 
                     <input
                         id="assignmentTitle"
@@ -2317,9 +2278,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Enter assignment title"
                     >
 
-                    <label for="assignmentDescription">
-                        Instructions
-                    </label>
+                    <label for="assignmentDescription">Instructions</label>
 
                     <textarea
                         id="assignmentDescription"
@@ -2327,9 +2286,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         placeholder="Write assignment instructions"
                     ></textarea>
 
-                    <label for="assignmentDeadline">
-                        Submission Deadline
-                    </label>
+                    <label for="assignmentDeadline">Submission Deadline</label>
 
                     <input
                         id="assignmentDeadline"
@@ -2337,9 +2294,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         type="date"
                     >
 
-                    <label for="assignmentFile">
-                        Select Assignment File *
-                    </label>
+                    <label for="assignmentFile">Select Assignment File *</label>
 
                     <input
                         id="assignmentFile"
@@ -2348,10 +2303,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                         required
                     >
 
-                    <button
-                        class="modal-submit"
-                        type="submit"
-                    >
+                    <button class="modal-submit" type="submit">
                         <i class="fas fa-file-upload"></i>
                         Upload Assignment
                     </button>
@@ -2360,9 +2312,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 <hr class="course-divider">
 
-                <h3>
-                    Uploaded Assignments (${course.assignments.length})
-                </h3>
+                <h3>Uploaded Assignments (${course.assignments.length})</h3>
 
                 ${renderSavedItems(course.assignments, "Download Assignment")}
             `
@@ -2433,7 +2383,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             const teacher =
                 student.teachers[normalizeText(course.subject)] ||
-                "Not assigned";
+                CONFIG.TEACHER_NAME;
 
             rows.push([
                 student.id,
@@ -2721,11 +2671,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         await loadCourses();
 
         console.log("CLC My Courses initialized.");
-
         console.log("API:", CONFIG.API_BASE_URL);
-
         console.log("Teacher:", CONFIG.TEACHER_NAME);
-
         console.log("Courses loaded:", courses.length);
     }
 
@@ -2739,7 +2686,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     }
 
 })();
-`
 </script>
 </body>
 </html>
