@@ -226,34 +226,69 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+
 "use strict";
 
-(() => {
-    /* =========================================================
-       COGNITIVE LEARNING - MY COURSES / CLASSES
-       Backend: Vercel + Express + Aiven MySQL
+/* ============================================================
+   COGNITIVE LEARNING — MY COURSES
+   DATABASE CONNECTED FRONTEND
 
-       IMPORTANT:
-       A student is displayed in a course only when that
-       particular subject is assigned to the current teacher.
-    ========================================================= */
+   FEATURES:
+   1. Load registered students from Aiven MySQL API
+   2. Show ONLY Sir Ahemad's students
+   3. Multi-subject teacher selection support
+   4. Automatically generate cards by subject + grade
+   5. No empty course cards
+   6. Online / OnSite attendance
+   7. Attendance saved through backend API
+   8. Default attendance = Absent
+   9. Attendance summary
+   10. CSV attendance export
+   11. Search and filters
+   12. Resources
+   13. Quizzes
+   14. Announcements
+   15. Assignments
+   16. Course materials saved in localStorage
+
+   REQUIRED HTML IDs:
+   coursesGrid, courseCount, courseSearch,
+   classFilter, subjectFilter, yearFilter,
+   emptyState, actionModal, modalTitle,
+   modalBody, closeModalButton, toast
+
+   REQUIRED BACKEND ROUTES:
+   GET  /api/students
+   GET  /api/attendance
+   POST /api/attendance
+============================================================ */
+
+(() => {
+
+    /* ========================================================
+       1. CONFIGURATION
+    ======================================================== */
 
     const CONFIG = {
-        API_BASE_URL: "https://cognitive-learning-backend.vercel.app",
-        API_TIMEOUT: 20000,
 
-        TEACHER_NAME: "Sir Ahemad Javed",
+        API_BASE_URL:
+            "https://cognitive-learning-backend.vercel.app",
 
-        // Accepted variations of the same teacher name.
-        TEACHER_ALIASES: [
-            "Sir Ahemad Javed",
-            "Ahemad Javed",
-            "Sir Ahemad",
-            "Ahemad"
-        ],
+        TEACHER_NAME: "Sir Ahemad",
 
-        COURSE_STORAGE_KEY: "CLC_MY_COURSES_V3",
+        STORAGE_KEY: "CLC_MY_COURSES_V3",
+
         RESOURCE_LIMIT: 1500000,
+
+        REQUEST_TIMEOUT: 30000,
+
+        ACADEMIC_YEAR: "2026-27",
+
+        SUBJECTS: [
+            "Add Maths",
+            "Mathematics",
+            "Physics"
+        ],
 
         GRADES: [
             { value: "igcse", label: "IGCSE" },
@@ -263,850 +298,973 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         ],
 
         ICONS: {
-            mathematics: "fa-calculator",
-            physics: "fa-atom",
-            "add maths": "fa-square-root-variable",
-            "computer science": "fa-laptop-code",
-            chemistry: "fa-flask",
-            urdu: "fa-book",
-            biology: "fa-dna",
-            english: "fa-language",
-            economics: "fa-chart-line",
-            accounting: "fa-calculator",
-            business: "fa-briefcase"
+            "Add Maths": "fa-square-root-variable",
+            "Mathematics": "fa-calculator",
+            "Physics": "fa-atom"
         }
+
     };
 
-    const $ = selector => document.querySelector(selector);
+    const $ = selector =>
+        document.querySelector(selector);
 
     const elements = {
+
         grid: $("#coursesGrid"),
+
         count: $("#courseCount"),
+
         search: $("#courseSearch"),
+
         classFilter: $("#classFilter"),
+
         subjectFilter: $("#subjectFilter"),
+
         yearFilter: $("#yearFilter"),
+
+        empty: $("#emptyState"),
+
         modal: $("#actionModal"),
+
         modalTitle: $("#modalTitle"),
+
         modalBody: $("#modalBody"),
+
         closeModal: $("#closeModalButton"),
-        toast: $("#toast"),
-        connection: $("#connectionStatus")
+
+        toast: $("#toast")
+
     };
 
     let courses = [];
-    let attendanceDate = localDate();
-    let attendanceMap = new Map();
+
+    let attendanceRecords = [];
+
     let toastTimer = null;
-    let isLoading = false;
 
-    /* =========================================================
-       HELPERS
-    ========================================================= */
+    let loadingStudents = false;
 
-    function localDate() {
-        const d = new Date();
 
-        return [
-            d.getFullYear(),
-            String(d.getMonth() + 1).padStart(2, "0"),
-            String(d.getDate()).padStart(2, "0")
-        ].join("-");
-    }
-
-    function localTime() {
-        const d = new Date();
-
-        return [
-            String(d.getHours()).padStart(2, "0"),
-            String(d.getMinutes()).padStart(2, "0"),
-            String(d.getSeconds()).padStart(2, "0")
-        ].join(":");
-    }
-
-    function displayTime(value) {
-        if (!value) return "—";
-
-        const parts = String(value).split(":");
-
-        if (parts.length < 2) return String(value);
-
-        let hour = Number(parts[0]);
-        const minute = parts[1];
-        const suffix = hour >= 12 ? "PM" : "AM";
-
-        hour = hour % 12 || 12;
-
-        return `${hour}:${minute} ${suffix}`;
-    }
+    /* ========================================================
+       2. GENERAL HELPERS
+    ======================================================== */
 
     function makeId(prefix = "clc") {
-        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
+        return prefix + "_" +
+            Date.now().toString(36) + "_" +
+            Math.random().toString(36).slice(2, 8);
+
     }
 
     function safeParse(value, fallback = null) {
-        if (value == null || value === "") return fallback;
 
-        if (typeof value !== "string") return value;
+        if (typeof value === "object" && value !== null) {
+            return value;
+        }
 
         try {
+
             return JSON.parse(value);
+
         } catch {
+
             return fallback;
+
         }
+
     }
 
     function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[char]);
+
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]
+        );
+
     }
 
-    // Collapse repeated spaces so teacher and subject names
-    // can be compared consistently.
     function normalizeText(value) {
+
         return String(value ?? "")
-            .replace(/\s+/g, " ")
             .trim()
-            .toLowerCase();
-    }
-
-    function normalizeTeacherName(value) {
-        return normalizeText(value)
-            .replace(/[.,]/g, "")
+            .toLowerCase()
             .replace(/\s+/g, " ");
-    }
 
-    function isCurrentTeacher(assignedTeacher) {
-        const assigned = normalizeTeacherName(assignedTeacher);
-
-        if (!assigned || assigned === "not assigned") {
-            return false;
-        }
-
-        const aliases = CONFIG.TEACHER_ALIASES.map(
-            normalizeTeacherName
-        );
-
-        const current = normalizeTeacherName(CONFIG.TEACHER_NAME);
-
-        return (
-            assigned === current ||
-            aliases.includes(assigned)
-        );
     }
 
     function normalizeGrade(value) {
-        const grade = normalizeText(value).replace(/[_-]/g, " ");
 
-        if (grade.includes("igcse")) return "igcse";
+        const grade = normalizeText(value);
+
+        if (grade.includes("igcse")) {
+            return "igcse";
+        }
 
         if (
             grade.includes("o level") ||
             grade === "olevel" ||
-            grade === "o levels"
-        ) return "olevel";
+            grade === "o-level"
+        ) {
+            return "olevel";
+        }
 
         if (
             grade === "as" ||
-            grade.includes("as level") ||
-            grade.includes("as levels")
-        ) return "as";
+            grade.includes("as level")
+        ) {
+            return "as";
+        }
 
         if (
-            grade.includes("a2") ||
-            grade.includes("a level") ||
-            grade.includes("a levels")
-        ) return "a2";
+            grade === "a2" ||
+            grade.includes("a2 level")
+        ) {
+            return "a2";
+        }
 
         return grade;
+
     }
 
     function gradeLabel(value) {
-        const normalized = normalizeGrade(value);
 
-        const match = CONFIG.GRADES.find(
-            item => item.value === normalized
+        const grade = CONFIG.GRADES.find(
+            item => item.value === normalizeGrade(value)
         );
 
-        return match ? match.label : String(value || "Not specified");
+        return grade
+            ? grade.label
+            : String(value || "Not specified");
+
     }
 
     function normalizeSubject(value) {
-        if (value && typeof value === "object") {
-            value =
-                value.subject ||
-                value.subject_name ||
-                value.subjectName ||
-                value.name ||
-                value.title ||
-                value.value ||
-                "";
-        }
 
         const subject = normalizeText(value);
 
-        if (
-            subject.includes("add maths") ||
-            subject.includes("additional mathematics")
-        ) return "Add Maths";
+        const aliases = {
 
-        if (
-            subject.includes("mathematics") ||
-            subject === "maths" ||
-            subject === "math"
-        ) return "Mathematics";
+            "add maths": "Add Maths",
 
-        if (subject.includes("physics")) return "Physics";
+            "add math": "Add Maths",
 
-        if (subject.includes("computer science")) return "Computer Science";
+            "add mathematics": "Add Maths",
 
-        if (subject.includes("chemistry")) return "Chemistry";
+            "additional maths": "Add Maths",
 
-        if (subject.includes("biology")) return "Biology";
+            "additional mathematics": "Add Maths",
 
-        return String(value || "").trim();
+            "math": "Mathematics",
+
+            "maths": "Mathematics",
+
+            "mathematics": "Mathematics",
+
+            "physics": "Physics"
+
+        };
+
+        return aliases[subject] ||
+            CONFIG.SUBJECTS.find(
+                item => normalizeText(item) === subject
+            ) ||
+            String(value || "").trim();
+
     }
 
-    function parseSubjects(raw) {
-        if (raw == null || raw === "") return [];
+    function getLocalDate() {
 
-        let value = safeParse(raw, raw);
-
-        if (typeof value === "string") {
-            value = value.split(",");
-        }
-
-        if (!Array.isArray(value)) {
-            if (typeof value === "object" && value !== null) {
-                value = Object.keys(value);
-            } else {
-                value = [value];
-            }
-        }
+        const date = new Date();
 
         return [
-            ...new Set(
-                value
-                    .map(normalizeSubject)
-                    .filter(Boolean)
-            )
-        ];
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
     }
 
-    function setConnection(message, state = "") {
-        if (!elements.connection) return;
+    function getDateTime() {
 
-        elements.connection.textContent = message;
-        elements.connection.className =
-            `connection-status ${state}`.trim();
+        return new Date().toLocaleString();
+
+    }
+
+    function getTime() {
+
+        return new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
     }
 
     function showToast(message) {
+
         if (!elements.toast) {
             console.log(message);
             return;
         }
 
         elements.toast.textContent = message;
+
         elements.toast.classList.add("show");
 
         clearTimeout(toastTimer);
 
         toastTimer = setTimeout(() => {
+
             elements.toast.classList.remove("show");
-        }, 3200);
+
+        }, 3000);
+
     }
 
-    function courseKey(subject, grade) {
-        return `${normalizeText(subject)}|${normalizeGrade(grade)}`;
+    function apiURL(path) {
+
+        return CONFIG.API_BASE_URL.replace(/\/$/, "") + path;
+
     }
 
-    function attendanceKey(studentId, subject, grade, date = attendanceDate) {
-        return [
-            String(studentId),
-            normalizeGrade(grade),
-            normalizeText(subject),
-            date
-        ].join("|");
-    }
 
-    /* =========================================================
-       LOCAL COURSE METADATA
-    ========================================================= */
-
-    function savedCourseMetadata() {
-        try {
-            const saved = safeParse(
-                localStorage.getItem(CONFIG.COURSE_STORAGE_KEY),
-                []
-            );
-
-            return Array.isArray(saved) ? saved : [];
-        } catch (error) {
-            console.error("Could not read course metadata:", error);
-            return [];
-        }
-    }
-
-    function saveCourseMetadata() {
-        try {
-            const metadata = courses.map(course => ({
-                key: courseKey(course.subject, course.grade),
-                year: course.year || "2026-27",
-                resources: course.resources || [],
-                quizzes: course.quizzes || [],
-                announcements: course.announcements || [],
-                assignments: course.assignments || []
-            }));
-
-            localStorage.setItem(
-                CONFIG.COURSE_STORAGE_KEY,
-                JSON.stringify(metadata)
-            );
-
-            return true;
-        } catch (error) {
-            console.error("Could not save course materials:", error);
-
-            showToast(
-                "Browser storage is full. Database attendance is unaffected."
-            );
-
-            return false;
-        }
-    }
-
-    /* =========================================================
-       API HELPERS
-    ========================================================= */
+    /* ========================================================
+       3. API REQUEST HELPER
+    ======================================================== */
 
     async function apiRequest(path, options = {}) {
+
         const controller = new AbortController();
 
         const timeout = setTimeout(
             () => controller.abort(),
-            CONFIG.API_TIMEOUT
+            CONFIG.REQUEST_TIMEOUT
         );
 
         try {
-            const response = await fetch(
-                `${CONFIG.API_BASE_URL}${path}`,
-                {
-                    ...options,
 
-                    signal: controller.signal,
+            const response = await fetch(apiURL(path), {
 
-                    headers: {
-                        "Accept": "application/json",
+                ...options,
 
-                        ...(options.body
-                            ? { "Content-Type": "application/json" }
-                            : {}),
+                signal: controller.signal,
 
-                        ...(options.headers || {})
-                    }
+                credentials: "include",
+
+                headers: {
+
+                    ...(options.body instanceof FormData
+                        ? {}
+                        : { "Content-Type": "application/json" }),
+
+                    ...(options.headers || {})
+
                 }
-            );
 
-            const text = await response.text();
+            });
 
-            let data = {};
+            const result = await response.json().catch(() => ({}));
 
-            try {
-                data = text ? JSON.parse(text) : {};
-            } catch {
+            if (!response.ok) {
+
                 throw new Error(
-                    `Server returned an invalid response (${response.status}).`
+                    result.message ||
+                    `Server error: ${response.status}`
                 );
+
             }
 
-            if (!response.ok || data.success === false) {
-                throw new Error(
-                    data.message ||
-                    data.error ||
-                    `Request failed (${response.status}).`
-                );
-            }
-
-            return data;
+            return result;
 
         } catch (error) {
+
             if (error.name === "AbortError") {
+
                 throw new Error(
-                    "The server request timed out. Please try again."
+                    "Server request timed out. Please try again."
                 );
+
             }
 
             throw error;
 
         } finally {
+
             clearTimeout(timeout);
+
         }
+
     }
 
-    function extractArray(response, possibleKeys) {
-        if (Array.isArray(response)) return response;
 
-        for (const key of possibleKeys) {
-            if (Array.isArray(response?.[key])) {
-                return response[key];
-            }
+    /* ========================================================
+       4. SAVE COURSE MATERIALS
+       Students and attendance are NOT saved here.
+       They come from the database.
+    ======================================================== */
 
-            if (Array.isArray(response?.data?.[key])) {
-                return response.data[key];
-            }
-        }
+    function loadSavedMaterials() {
 
-        if (Array.isArray(response?.data)) {
-            return response.data;
-        }
+        const saved = safeParse(
+            localStorage.getItem(CONFIG.STORAGE_KEY),
+            {}
+        );
 
-        return [];
+        return saved && typeof saved === "object"
+            ? saved
+            : {};
+
     }
 
-    /* =========================================================
-       TEACHER ASSIGNMENTS
-    ========================================================= */
+    function saveMaterials() {
 
-    function parseTeacherAssignments(raw) {
-        let value = safeParse(raw, raw);
+        const data = {};
 
-        if (!value) return [];
+        courses.forEach(course => {
+
+            data[course.key] = {
+
+                resources: course.resources || [],
+
+                quizzes: course.quizzes || [],
+
+                announcements: course.announcements || [],
+
+                assignments: course.assignments || []
+
+            };
+
+        });
+
+        try {
+
+            localStorage.setItem(
+                CONFIG.STORAGE_KEY,
+                JSON.stringify(data)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Material storage error:", error);
+
+            showToast(
+                "Browser storage is full. Some materials could not be saved."
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    /* ========================================================
+       5. STUDENT SUBJECT EXTRACTION
+    ======================================================== */
+
+    function extractSubjects(student) {
+
+        let subjects =
+
+            student.subjects ??
+
+            student.subject ??
+
+            student.selectedSubjects ??
+
+            student.subjectName ??
+
+            student.selectedSubject ??
+
+            [];
+
+        subjects = safeParse(subjects, subjects);
+
+        if (!Array.isArray(subjects)) {
+
+            if (typeof subjects === "string") {
+
+                subjects = subjects
+                    .split(",")
+                    .map(item => item.trim());
+
+            } else if (subjects) {
+
+                subjects = [subjects];
+
+            } else {
+
+                subjects = [];
+
+            }
+
+        }
+
+        return [...new Set(
+
+            subjects
+                .map(item => {
+
+                    if (typeof item === "object" && item !== null) {
+
+                        return normalizeSubject(
+                            item.subject ||
+                            item.name ||
+                            item.value ||
+                            ""
+                        );
+
+                    }
+
+                    return normalizeSubject(item);
+
+                })
+                .filter(subject =>
+                    CONFIG.SUBJECTS.includes(subject)
+                )
+
+        )];
+
+    }
+
+
+    /* ========================================================
+       6. TEACHER-SUBJECT MAPPING
+
+       Supports:
+
+       [
+         { subject: "Add Maths", teacher: "Sir Ahemad" },
+         { subject: "Physics", teacher: "Sir Ahemad" }
+       ]
+
+       Also supports:
+       { "Add Maths": "Sir Ahemad" }
+
+       Also supports simple teacherName:
+       "Sir Ahemad"
+
+       If only one teacher name is supplied and there
+       is no subject mapping, that teacher is assigned
+       to all selected subjects.
+    ======================================================== */
+
+    function normalizeTeacherName(value) {
+
+        return normalizeText(value)
+            .replace(/[._-]/g, " ")
+            .replace(/\s+/g, " ");
+
+    }
+
+    function isSirAhemad(value) {
+
+        const teacher = normalizeTeacherName(value);
+
+        return (
+            teacher === "sir ahemad" ||
+            teacher === "ahemad" ||
+            teacher === "sir ahemad javed" ||
+            teacher.includes("sir ahemad")
+        );
+
+    }
+
+    function extractTeacherAssignments(student, subjects) {
+
+        let raw =
+
+            student.teachers ??
+
+            student.teacher ??
+
+            student.selectedTeachers ??
+
+            [];
+
+        raw = safeParse(raw, raw);
 
         const assignments = [];
 
-        if (Array.isArray(value)) {
-            value.forEach(item => {
-                if (!item) return;
+        /* Object mapping */
 
-                const subject = normalizeSubject(
-                    item.subject ||
-                    item.subject_name ||
-                    item.subjectName ||
-                    item.name ||
-                    ""
+        if (
+            raw &&
+            typeof raw === "object" &&
+            !Array.isArray(raw)
+        ) {
+
+            Object.entries(raw).forEach(([subject, teacher]) => {
+
+                if (
+                    teacher &&
+                    typeof teacher === "object"
+                ) {
+
+                    teacher =
+                        teacher.teacher ||
+                        teacher.teacherName ||
+                        teacher.name ||
+                        "";
+
+                }
+
+                assignments.push({
+
+                    subject: normalizeSubject(subject),
+
+                    teacher: String(teacher || "")
+
+                });
+
+            });
+
+        }
+
+        /* Array mapping */
+
+        else if (Array.isArray(raw)) {
+
+            raw.forEach(item => {
+
+                if (
+                    item &&
+                    typeof item === "object"
+                ) {
+
+                    assignments.push({
+
+                        subject: normalizeSubject(
+                            item.subject ||
+                            item.subjectName ||
+                            item.name ||
+                            ""
+                        ),
+
+                        teacher: String(
+                            item.teacher ||
+                            item.teacherName ||
+                            item.full_name ||
+                            item.name ||
+                            ""
+                        )
+
+                    });
+
+                }
+
+            });
+
+        }
+
+        /*
+           Some older forms save teacherName as a single
+           teacher for every selected subject.
+        */
+
+        const simpleTeacher = String(
+
+            student.teacherName ||
+
+            student.teacher_name ||
+
+            ""
+
+        ).trim();
+
+        if (
+            !assignments.length &&
+            simpleTeacher
+        ) {
+
+            subjects.forEach(subject => {
+
+                assignments.push({
+
+                    subject,
+
+                    teacher: simpleTeacher
+
+                });
+
+            });
+
+        }
+
+        /*
+           Some records may contain teacherSummary.
+           Only use it as a fallback if it contains
+           subject/teacher objects.
+        */
+
+        if (!assignments.length) {
+
+            let summary = safeParse(
+                student.teacherSummary ||
+                student.teacher_summary,
+                null
+            );
+
+            if (Array.isArray(summary)) {
+
+                summary.forEach(item => {
+
+                    if (item && typeof item === "object") {
+
+                        assignments.push({
+
+                            subject: normalizeSubject(
+                                item.subject || ""
+                            ),
+
+                            teacher: String(
+                                item.teacher ||
+                                item.teacherName ||
+                                ""
+                            )
+
+                        });
+
+                    }
+
+                });
+
+            } else if (
+                summary &&
+                typeof summary === "object"
+            ) {
+
+                Object.entries(summary).forEach(
+                    ([subject, teacher]) => {
+
+                        assignments.push({
+
+                            subject: normalizeSubject(subject),
+
+                            teacher: String(teacher || "")
+
+                        });
+
+                    }
                 );
 
-                const teacher = String(
-                    item.teacher ||
-                    item.teacher_name ||
-                    item.teacherName ||
-                    item.name_of_teacher ||
-                    ""
-                ).trim();
+            }
 
-                if (subject) {
-                    assignments.push({
-                        subject,
-                        teacher: teacher || "Not assigned"
-                    });
-                }
-            });
-
-        } else if (typeof value === "object") {
-            Object.entries(value).forEach(([subjectName, teacherValue]) => {
-                const subject = normalizeSubject(subjectName);
-
-                const teacher = typeof teacherValue === "object"
-                    ? (
-                        teacherValue.teacher ||
-                        teacherValue.teacher_name ||
-                        teacherValue.teacherName ||
-                        "Not assigned"
-                    )
-                    : teacherValue;
-
-                if (subject) {
-                    assignments.push({
-                        subject,
-                        teacher: String(teacher || "Not assigned").trim()
-                    });
-                }
-            });
         }
 
         return assignments;
+
     }
 
-    function buildTeacherMap(row) {
-        const assignments = [
-            ...parseTeacherAssignments(row.teachers),
-            ...parseTeacherAssignments(row.teacher_summary),
-            ...parseTeacherAssignments(row.teacherSelections)
-        ];
 
-        const map = {};
+    /* ========================================================
+       7. CHECK IF STUDENT SELECTED SIR AHEMAD
+    ======================================================== */
 
-        assignments.forEach(item => {
-            const key = normalizeText(item.subject);
+    function getSirAhemadSubjects(student) {
 
-            if (!key) return;
+        const subjects = extractSubjects(student);
 
-            if (
-                !map[key] ||
-                map[key] === "Not assigned"
-            ) {
-                map[key] = item.teacher;
-            }
-        });
-
-        return map;
-    }
-
-    /* =========================================================
-       STUDENT DATA
-    ========================================================= */
-
-    function normalizeStudent(row) {
-        const id =
-            row.id ??
-            row.student_id ??
-            row.studentId;
-
-        const name =
-            row.student_name ||
-            row.studentName ||
-            row.name ||
-            row.full_name;
-
-        if (id == null || !name) return null;
-
-        const subjects = parseSubjects(
-            row.subjects || row.subject || []
+        const assignments = extractTeacherAssignments(
+            student,
+            subjects
         );
 
-        const teachers = buildTeacherMap(row);
+        const result = assignments
 
-        // Include subjects available in the teacher map too.
-        Object.keys(teachers).forEach(subject => {
-            const found = subjects.some(
-                item => normalizeText(item) === subject
-            );
+            .filter(item => {
 
-            if (!found) {
-                subjects.push(normalizeSubject(subject));
-            }
-        });
+                return (
+                    subjects.includes(item.subject) &&
+                    isSirAhemad(item.teacher)
+                );
+
+            })
+
+            .map(item => item.subject);
+
+        return [...new Set(result)];
+
+    }
+
+
+    /* ========================================================
+       8. NORMALIZE STUDENT FROM DATABASE
+    ======================================================== */
+
+    function normalizeStudent(student) {
+
+        const name =
+
+            student.studentName ||
+
+            student.student_name ||
+
+            student.full_name ||
+
+            student.name ||
+
+            "";
+
+        const id =
+
+            student.id ??
+
+            student.studentId ??
+
+            student.student_id;
+
+        if (!name || id === undefined || id === null) {
+            return null;
+        }
+
+        const grade = normalizeGrade(
+
+            student.grade ||
+
+            student.class ||
+
+            student.level ||
+
+            ""
+
+        );
+
+        const subjects = extractSubjects(student);
+
+        const sirAhemadSubjects =
+            getSirAhemadSubjects(student);
 
         return {
+
             id: String(id),
 
             name: String(name),
 
-            fatherName: String(
-                row.father_name ||
-                row.fatherName ||
+            email: String(
+                student.email ||
+                student.studentEmail ||
                 ""
             ),
-
-            email: String(row.email || ""),
 
             phone: String(
-                row.whatsapp ||
-                row.contact_number ||
-                row.contactNumber ||
-                row.phone ||
+
+                student.whatsapp ||
+
+                student.contactNumber ||
+
+                student.contact_number ||
+
+                student.contact ||
+
+                student.phone ||
+
                 ""
+
             ),
 
-            type: String(
-                row.candidate_type ||
-                row.student_type ||
-                row.studentType ||
-                ""
-            ),
-
-            grade: normalizeGrade(
-                row.grade || row.class || ""
-            ),
+            grade,
 
             subjects,
 
-            teachers,
+            sirAhemadSubjects,
 
-            raw: row
+            attendance: {},
+
+            imported: true,
+
+            original: student
+
         };
+
     }
+
+
+    /* ========================================================
+       9. LOAD STUDENTS FROM AIVEN MYSQL
+    ======================================================== */
 
     async function fetchRegisteredStudents() {
-        const teacher = encodeURIComponent(CONFIG.TEACHER_NAME);
 
-        const response = await apiRequest(
-            `/api/classes/students?teacher=${teacher}`,
-            { method: "GET" }
-        );
+        const result = await apiRequest("/api/students");
 
-        const rows = extractArray(
-            response,
-            ["students", "registeredStudents", "records"]
-        );
+        if (!result.success) {
 
-        return rows
+            throw new Error(
+                result.message || "Unable to load students."
+            );
+
+        }
+
+        if (!Array.isArray(result.students)) {
+
+            throw new Error(
+                "Student API did not return a students array."
+            );
+
+        }
+
+        return result.students
+
             .map(normalizeStudent)
+
             .filter(Boolean);
+
     }
 
-    /* =========================================================
-       ATTENDANCE DATA
-    ========================================================= */
 
-    async function initializeAttendance(date) {
-        return apiRequest(
-            "/api/classes/attendance/initialize",
-            {
-                method: "POST",
-                body: JSON.stringify({ date })
-            }
+    /* ========================================================
+       10. GENERATE COURSES AUTOMATICALLY
+
+       ONLY Sir Ahemad students.
+
+       A student can appear in multiple cards if
+       multiple subjects are assigned to Sir Ahemad.
+
+       Each card = one subject + one grade.
+    ======================================================== */
+
+    function makeCourseKey(subject, grade) {
+
+        return (
+            normalizeText(subject) +
+            "|" +
+            normalizeGrade(grade)
         );
+
     }
 
-    async function fetchAttendance(date) {
-        const response = await apiRequest(
-            `/api/classes/attendance?date=${encodeURIComponent(date)}`,
-            { method: "GET" }
-        );
+    function createCourse(subject, grade, materials) {
 
-        const records = extractArray(
-            response,
-            ["attendance", "records", "rows"]
-        );
+        const key = makeCourseKey(subject, grade);
 
-        attendanceMap = new Map();
+        const saved = materials[key] || {};
 
-        records.forEach(record => {
-            const studentId = String(
-                record.student_id ??
-                record.studentId ??
-                ""
-            );
+        return {
 
-            const subject = normalizeSubject(
-                record.subject || ""
-            );
+            id: "course_" + key.replace(/[^a-z0-9]+/g, "_"),
 
-            const grade = normalizeGrade(
-                record.grade || ""
-            );
+            key,
 
-            const dateValue = String(
-                record.attendance_date ||
-                record.date ||
-                date
-            ).slice(0, 10);
+            title: subject,
 
-            if (!studentId || !subject) return;
+            subject,
 
-            const onsite = Boolean(
-                Number(record.onsite ?? record.onSite ?? 0)
-            );
+            grade,
 
-            const online = Boolean(
-                Number(record.online ?? 0)
-            );
+            year: CONFIG.ACADEMIC_YEAR,
 
-            const key = attendanceKey(
-                studentId,
-                subject,
-                grade,
-                dateValue
-            );
+            icon: CONFIG.ICONS[subject] || "fa-book",
 
-            attendanceMap.set(key, {
-                onsite,
-                online,
+            students: [],
 
-                status: onsite || online
-                    ? "Present"
-                    : "Absent",
+            resources: Array.isArray(saved.resources)
+                ? saved.resources
+                : [],
 
-                time:
-                    record.attendance_time ||
-                    record.time ||
-                    ""
-            });
-        });
+            quizzes: Array.isArray(saved.quizzes)
+                ? saved.quizzes
+                : [],
+
+            announcements: Array.isArray(saved.announcements)
+                ? saved.announcements
+                : [],
+
+            assignments: Array.isArray(saved.assignments)
+                ? saved.assignments
+                : [],
+
+            createdAt: getDateTime()
+
+        };
+
     }
 
-    async function saveAttendance(
-        studentId,
-        subject,
-        grade,
-        onsite,
-        online
-    ) {
-        const status = onsite || online
-            ? "present"
-            : "absent";
+    function generateCourses(students) {
 
-        const time = status === "present"
-            ? localTime()
-            : "";
+        const materials = loadSavedMaterials();
 
-        const result = await apiRequest(
-            "/api/classes/attendance",
-            {
-                method: "PUT",
-
-                body: JSON.stringify({
-                    student_id: Number(studentId),
-                    grade,
-                    subject,
-                    date: attendanceDate,
-
-                    onsite: Boolean(onsite),
-                    online: Boolean(online),
-
-                    status,
-                    time
-                })
-            }
-        );
-
-        attendanceMap.set(
-            attendanceKey(
-                studentId,
-                subject,
-                grade
-            ),
-            {
-                onsite: Boolean(onsite),
-                online: Boolean(online),
-
-                status: status === "present"
-                    ? "Present"
-                    : "Absent",
-
-                time: status === "present"
-                    ? (result.time || time)
-                    : ""
-            }
-        );
-
-        return result;
-    }
-
-    /* =========================================================
-       BUILD COURSES FROM DATABASE
-
-       IMPORTANT FILTER:
-       A student is added to a subject card ONLY if the
-       teacher assigned to that exact subject matches
-       CONFIG.TEACHER_NAME or one of its aliases.
-
-       Example:
-       Mathematics -> Sir Ahemad Javed: SHOW
-       Physics -> Sir Shariq Rafiq: DO NOT SHOW
-
-       The same student can appear in multiple cards when
-       Sir Ahemad Javed is assigned to multiple subjects.
-    ========================================================= */
-
-    function buildCourses(students) {
-        const metadata = new Map(
-            savedCourseMetadata().map(item => [
-                item.key,
-                item
-            ])
-        );
-
-        const grouped = new Map();
+        const courseMap = new Map();
 
         students.forEach(student => {
-            const grade = normalizeGrade(student.grade);
 
-            if (
-                !CONFIG.GRADES.some(
-                    item => item.value === grade
-                )
-            ) {
+            if (!student.sirAhemadSubjects.length) {
                 return;
             }
 
-            student.subjects.forEach(subjectValue => {
-                const subject = normalizeSubject(subjectValue);
+            student.sirAhemadSubjects.forEach(subject => {
 
-                if (!subject) return;
-
-                // Find the teacher assigned to THIS subject.
-                const subjectKey = normalizeText(subject);
-
-                const assignedTeacher =
-                    student.teachers?.[subjectKey] || "";
-
-                // Do not add this student if another teacher
-                // is assigned to this subject.
-                if (!isCurrentTeacher(assignedTeacher)) {
-                    return;
-                }
-
-                // Group by subject AND grade.
-                const key = courseKey(subject, grade);
-
-                if (!grouped.has(key)) {
-                    const saved = metadata.get(key) || {};
-
-                    grouped.set(key, {
-                        id: `course_${key.replace(/[^a-z0-9]+/g, "_")}`,
-
-                        key,
-
-                        title: subject,
-
-                        subject,
-
-                        grade,
-
-                        year: saved.year || "2026-27",
-
-                        icon:
-                            CONFIG.ICONS[normalizeText(subject)] ||
-                            "fa-book",
-
-                        students: [],
-
-                        resources: Array.isArray(saved.resources)
-                            ? saved.resources
-                            : [],
-
-                        quizzes: Array.isArray(saved.quizzes)
-                            ? saved.quizzes
-                            : [],
-
-                        announcements: Array.isArray(saved.announcements)
-                            ? saved.announcements
-                            : [],
-
-                        assignments: Array.isArray(saved.assignments)
-                            ? saved.assignments
-                            : []
-                    });
-                }
-
-                const course = grouped.get(key);
+                const grade = normalizeGrade(student.grade);
 
                 if (
-                    !course.students.some(
-                        item => item.id === student.id
+                    !CONFIG.GRADES.some(
+                        item => item.value === grade
                     )
                 ) {
-                    course.students.push(student);
+
+                    console.warn(
+                        "Student has unsupported grade:",
+                        student.name,
+                        student.grade
+                    );
+
+                    return;
+
                 }
+
+                const key = makeCourseKey(subject, grade);
+
+                if (!courseMap.has(key)) {
+
+                    courseMap.set(
+                        key,
+                        createCourse(subject, grade, materials)
+                    );
+
+                }
+
+                const course = courseMap.get(key);
+
+                const alreadyAdded = course.students.some(
+                    item => item.id === student.id
+                );
+
+                if (!alreadyAdded) {
+
+                    course.students.push({
+
+                        ...student,
+
+                        attendance: {}
+
+                    });
+
+                }
+
             });
+
         });
 
-        const gradeOrder = [
-            "igcse",
-            "olevel",
-            "as",
-            "a2"
-        ];
+        courses = Array.from(courseMap.values());
 
-        return [...grouped.values()].sort((a, b) => {
+        courses.sort((a, b) => {
+
+            const gradeOrder = [
+                "igcse",
+                "olevel",
+                "as",
+                "a2"
+            ];
+
             const gradeDifference =
                 gradeOrder.indexOf(a.grade) -
                 gradeOrder.indexOf(b.grade);
@@ -1116,158 +1274,269 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             }
 
             return a.subject.localeCompare(b.subject);
+
         });
+
+        saveMaterials();
+
+        return courses;
+
     }
 
-    /* =========================================================
-       LOAD COURSES
-    ========================================================= */
 
-    async function loadCourses() {
-        if (isLoading) return;
+    /* ========================================================
+       11. ATTENDANCE API
+    ======================================================== */
 
-        isLoading = true;
+    function findAttendanceRecord(
+        studentId,
+        subject,
+        grade,
+        date
+    ) {
 
-        setConnection("Connecting to database...");
+        return attendanceRecords.find(record => {
 
-        showLoadingState();
+            return (
+
+                String(
+                    record.student_id ??
+                    record.studentId
+                ) === String(studentId) &&
+
+                normalizeText(record.subject) ===
+                normalizeText(subject) &&
+
+                normalizeGrade(record.grade) ===
+                normalizeGrade(grade) &&
+
+                String(
+                    record.attendance_date ??
+                    record.attendanceDate ??
+                    ""
+                ).slice(0, 10) === date
+
+            );
+
+        });
+
+    }
+
+    async function fetchAttendance() {
+
+        const date = getLocalDate();
+
+        const query = new URLSearchParams({
+
+            teacherName: CONFIG.TEACHER_NAME,
+
+            date
+
+        });
+
+        const result = await apiRequest(
+            "/api/attendance?" + query.toString()
+        );
+
+        if (!result.success) {
+
+            throw new Error(
+                result.message || "Unable to load attendance."
+            );
+
+        }
+
+        attendanceRecords = Array.isArray(result.records)
+            ? result.records
+            : [];
+
+        return attendanceRecords;
+
+    }
+
+    function getStudentAttendance(
+        student,
+        course,
+        date = getLocalDate()
+    ) {
+
+        const record = findAttendanceRecord(
+
+            student.id,
+
+            course.subject,
+
+            course.grade,
+
+            date
+
+        );
+
+        if (!record) {
+
+            return {
+
+                status: "Absent",
+
+                mode: "",
+
+                time: ""
+
+            };
+
+        }
+
+        return {
+
+            status:
+                record.attendance_status ||
+                record.attendanceStatus ||
+                "Absent",
+
+            mode:
+                record.attendance_mode ||
+                record.attendanceMode ||
+                "",
+
+            time:
+                record.attendance_time ||
+                record.attendanceTime ||
+                ""
+
+        };
+
+    }
+
+
+    /* ========================================================
+       12. SAVE ATTENDANCE TO BACKEND
+    ======================================================== */
+
+    async function markAttendance(
+        course,
+        student,
+        mode
+    ) {
+
+        if (!course || !student) {
+            return;
+        }
+
+        if (
+            mode !== "Online" &&
+            mode !== "OnSite"
+        ) {
+            return;
+        }
+
+        const date = getLocalDate();
+
+        const existing = getStudentAttendance(
+            student,
+            course,
+            date
+        );
+
+        /*
+           Clicking an already selected mode removes
+           attendance and returns student to Absent.
+        */
+
+        const newStatus =
+            existing.status === "Present" &&
+            existing.mode === mode
+                ? "Absent"
+                : "Present";
+
+        const newMode =
+            newStatus === "Present"
+                ? mode
+                : null;
+
+        const payload = {
+
+            studentId: Number(student.id),
+
+            teacherName: CONFIG.TEACHER_NAME,
+
+            subject: course.subject,
+
+            grade: gradeLabel(course.grade),
+
+            attendanceDate: date,
+
+            attendanceMode: newMode,
+
+            attendanceStatus: newStatus
+
+        };
 
         try {
-            const students = await fetchRegisteredStudents();
 
-            await initializeAttendance(attendanceDate);
+            showToast("Saving attendance...");
 
-            await fetchAttendance(attendanceDate);
+            const result = await apiRequest(
+                "/api/attendance",
+                {
 
-            courses = buildCourses(students);
+                    method: "POST",
 
-            saveCourseMetadata();
+                    body: JSON.stringify(payload)
 
-            updateSubjectFilter();
-
-            setConnection(
-                `Connected to Aiven database · ${students.length} registered student(s) · ${courses.length} assigned course(s)`,
-                "connected"
+                }
             );
+
+            if (!result.success) {
+
+                throw new Error(
+                    result.message || "Attendance could not be saved."
+                );
+
+            }
+
+            await fetchAttendance();
 
             renderCourses();
 
-            if (!students.length) {
-                showToast(
-                    "Connected successfully, but no eligible students were returned."
-                );
-            } else if (!courses.length) {
-                showToast(
-                    "No students have subjects assigned to Sir Ahemad Javed."
-                );
+            const card = document.querySelector(
+                `[data-course-id="${course.id}"]`
+            );
+
+            if (card) {
+                card.classList.add("expanded");
             }
 
+            showToast(
+
+                newStatus === "Present"
+                    ? `${student.name}: ${mode} attendance marked Present.`
+                    : `${student.name}: attendance marked Absent.`
+
+            );
+
         } catch (error) {
-            console.error(
-                "CLC database loading error:",
-                error
-            );
 
-            courses = [];
+            console.error("Attendance save error:", error);
 
-            attendanceMap.clear();
+            showToast(error.message);
 
-            setConnection(
-                "Database connection failed",
-                "error"
-            );
+            await fetchAttendance().catch(console.error);
 
-            showErrorState(error.message);
+            renderCourses();
 
-        } finally {
-            isLoading = false;
         }
+
     }
 
-    function showLoadingState() {
-        if (!elements.grid) return;
 
-        elements.grid.innerHTML = `
-            <div class="empty-state" style="display:block">
-                <i class="fas fa-spinner fa-spin"></i>
-                <h3>Loading Registered Students...</h3>
-                <p>Retrieving your assigned courses and attendance from the database.</p>
-            </div>
-        `;
-    }
-
-    function showErrorState(message) {
-        if (!elements.grid) return;
-
-        elements.grid.innerHTML = `
-            <div class="empty-state" style="display:block">
-                <i class="fas fa-triangle-exclamation"></i>
-
-                <h3>Unable to Load Courses</h3>
-
-                <p>${escapeHTML(message)}</p>
-
-                <button
-                    class="modal-submit"
-                    id="retryConnection"
-                    type="button"
-                >
-                    <i class="fas fa-rotate-right"></i>
-                    Retry Database Connection
-                </button>
-            </div>
-        `;
-
-        $("#retryConnection")?.addEventListener(
-            "click",
-            loadCourses
-        );
-
-        if (elements.count) {
-            elements.count.textContent = "0 COURSES";
-        }
-    }
-
-    /* =========================================================
-       DYNAMIC SUBJECT FILTER
-    ========================================================= */
-
-    function updateSubjectFilter() {
-        if (!elements.subjectFilter) return;
-
-        const currentValue = elements.subjectFilter.value || "all";
-
-        const subjects = [
-            ...new Set(
-                courses.map(course => course.subject)
-            )
-        ].sort((a, b) => a.localeCompare(b));
-
-        elements.subjectFilter.innerHTML = `
-            <option value="all">All Subjects</option>
-            ${subjects.map(subject => `
-                <option value="${escapeHTML(normalizeText(subject))}">
-                    ${escapeHTML(subject)}
-                </option>
-            `).join("")}
-        `;
-
-        const optionExists = [
-            ...elements.subjectFilter.options
-        ].some(option => option.value === currentValue);
-
-        elements.subjectFilter.value = optionExists
-            ? currentValue
-            : "all";
-    }
-
-    /* =========================================================
-       FILTERS
-    ========================================================= */
+    /* ========================================================
+       13. FILTER COURSES
+    ======================================================== */
 
     function getFilteredCourses() {
+
         const search = normalizeText(
-            elements.search?.value || ""
+            elements.search?.value
         );
 
         const selectedGrade =
@@ -1280,216 +1549,229 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             elements.yearFilter?.value || "all";
 
         return courses.filter(course => {
-            const studentMatch = course.students.some(student => {
-                return (
-                    normalizeText(student.name).includes(search) ||
-                    normalizeText(student.fatherName).includes(search) ||
-                    normalizeText(student.email).includes(search) ||
-                    normalizeText(student.phone).includes(search)
-                );
-            });
 
-            const matchesSearch = !search ||
+            const matchesSearch =
+
+                !search ||
+
                 normalizeText(course.title).includes(search) ||
+
                 normalizeText(course.subject).includes(search) ||
-                normalizeText(gradeLabel(course.grade)).includes(search) ||
-                studentMatch;
+
+                normalizeText(
+                    gradeLabel(course.grade)
+                ).includes(search);
 
             const matchesGrade =
+
                 selectedGrade === "all" ||
-                course.grade === normalizeGrade(selectedGrade);
+
+                normalizeGrade(course.grade) ===
+                normalizeGrade(selectedGrade);
 
             const matchesSubject =
+
                 selectedSubject === "all" ||
-                normalizeText(course.subject) === normalizeText(selectedSubject);
+
+                normalizeText(course.subject) ===
+                normalizeText(selectedSubject);
 
             const matchesYear =
+
                 selectedYear === "all" ||
+
                 course.year === selectedYear;
 
             return (
+
                 matchesSearch &&
+
                 matchesGrade &&
+
                 matchesSubject &&
+
                 matchesYear
+
             );
+
         });
+
     }
 
-    /* =========================================================
-       ATTENDANCE DISPLAY
-    ========================================================= */
 
-    function getAttendance(student, course) {
-        return attendanceMap.get(
-            attendanceKey(
-                student.id,
-                course.subject,
-                course.grade
-            )
-        ) || {
-            onsite: false,
-            online: false,
-            status: "Absent",
-            time: ""
-        };
-    }
+    /* ========================================================
+       14. RENDER STUDENT ROWS
+    ======================================================== */
 
     function renderStudentRows(course) {
+
+        const today = getLocalDate();
+
         if (!course.students.length) {
+
             return `
                 <tr>
-                    <td colspan="6" class="student-empty">
-                        No registered students found for this class.
+                    <td colspan="4">
+                        No registered students found.
                     </td>
                 </tr>
             `;
+
         }
 
         return course.students.map(student => {
-            const record = getAttendance(student, course);
 
-            const status = record.onsite || record.online
-                ? "Present"
-                : "Absent";
+            const attendance = getStudentAttendance(
+                student,
+                course,
+                today
+            );
 
-            const teacher =
-                student.teachers[normalizeText(course.subject)] ||
-                "Not assigned";
+            const isOnSite =
+                attendance.status === "Present" &&
+                attendance.mode === "OnSite";
 
-            // Show all of the student's subject-teacher choices
-            // for information, but attendance is only for this card.
-            const allSubjects = student.subjects.map(subject => {
-                const actualTeacher =
-                    student.teachers[normalizeText(subject)] ||
-                    "Not assigned";
+            const isOnline =
+                attendance.status === "Present" &&
+                attendance.mode === "Online";
 
-                return `
-                    <span>
-                        ${escapeHTML(subject)}:
-                        ${escapeHTML(actualTeacher)}
-                    </span>
-                `;
-            }).join("<br>");
+            const statusClass =
+                attendance.status === "Present"
+                    ? "present"
+                    : "absent";
 
             return `
-                <tr data-student-id="${escapeHTML(student.id)}">
+
+                <tr
+                    data-student-id="${escapeHTML(student.id)}">
 
                     <td>
-                        <strong>${escapeHTML(student.name)}</strong>
+                        <strong>
+                            ${escapeHTML(student.name)}
+                        </strong>
 
-                        ${student.fatherName
-                            ? `<span class="attendance-time">
-                                Father: ${escapeHTML(student.fatherName)}
-                               </span>`
-                            : ""}
+                        <small class="student-contact">
+                            ${escapeHTML(student.email || "")}
+                        </small>
+                    </td>
 
-                        <span class="attendance-time">
-                            Teacher for this subject:
-                            ${escapeHTML(teacher)}
+                    <td>
+
+                        <label class="attendance-option">
+
+                            <input
+                                type="checkbox"
+                                class="attendance-checkbox"
+                                data-mode="OnSite"
+                                data-student-id="${escapeHTML(student.id)}"
+                                ${isOnSite ? "checked" : ""}>
+
+                            <span>OnSite</span>
+
+                        </label>
+
+                    </td>
+
+                    <td>
+
+                        <label class="attendance-option">
+
+                            <input
+                                type="checkbox"
+                                class="attendance-checkbox"
+                                data-mode="Online"
+                                data-student-id="${escapeHTML(student.id)}"
+                                ${isOnline ? "checked" : ""}>
+
+                            <span>Online</span>
+
+                        </label>
+
+                    </td>
+
+                    <td>
+
+                        <span class="attendance-status ${statusClass}">
+                            ${escapeHTML(attendance.status)}
                         </span>
 
-                        <details class="student-subject-details">
-                            <summary>All Subjects & Teachers</summary>
-                            <div class="attendance-time">
-                                ${allSubjects}
-                            </div>
-                        </details>
-                    </td>
+                        ${
+                            attendance.time
+                                ? `
+                                    <small class="attendance-time">
+                                        ${escapeHTML(attendance.time)}
+                                    </small>
+                                `
+                                : ""
+                        }
 
-                    <td>
-                        <input
-                            type="checkbox"
-                            class="attendance-checkbox"
-                            data-mode="onsite"
-                            data-student-id="${escapeHTML(student.id)}"
-                            ${record.onsite ? "checked" : ""}
-                            aria-label="OnSite attendance for ${escapeHTML(student.name)}"
-                        >
-                    </td>
-
-                    <td>
-                        <input
-                            type="checkbox"
-                            class="attendance-checkbox"
-                            data-mode="online"
-                            data-student-id="${escapeHTML(student.id)}"
-                            ${record.online ? "checked" : ""}
-                            aria-label="Online attendance for ${escapeHTML(student.name)}"
-                        >
-                    </td>
-
-                    <td>
-                        <span class="status-pill ${status.toLowerCase()}">
-                            ${status}
-                        </span>
-                    </td>
-
-                    <td>${escapeHTML(attendanceDate)}</td>
-
-                    <td>
-                        ${record.time
-                            ? escapeHTML(displayTime(record.time))
-                            : "—"}
                     </td>
 
                 </tr>
+
             `;
+
         }).join("");
+
     }
 
-    /* =========================================================
-       COURSE CARD
-    ========================================================= */
+
+    /* ========================================================
+       15. CREATE COURSE CARD
+    ======================================================== */
 
     function createCourseCard(course) {
+
         const card = document.createElement("article");
 
         card.className = "course-card";
 
         card.dataset.courseId = course.id;
+
         card.dataset.class = course.grade;
 
-        card.tabIndex = 0;
-
-        card.setAttribute(
-            "aria-label",
-            `${course.subject}, ${gradeLabel(course.grade)} course`
-        );
+        const students = course.students || [];
 
         card.innerHTML = `
-            <div class="course-preview">
+
+            <div class="course-preview" tabindex="0">
 
                 <div class="course-icon">
+
                     <i class="fas ${escapeHTML(course.icon)}"></i>
+
                 </div>
 
                 <div class="course-preview-info">
 
                     <h3 class="course-title">
-                        ${escapeHTML(course.title)}
+                        ${escapeHTML(course.subject)}
                     </h3>
 
                     <p class="course-grade">
-                        <strong>${escapeHTML(gradeLabel(course.grade))}</strong>
-                        · ${escapeHTML(course.subject)}
+
+                        <strong>
+                            ${escapeHTML(gradeLabel(course.grade))}
+                        </strong>
+
                     </p>
 
                     <p class="course-grade">
-                        Teacher:
-                        <strong>${escapeHTML(CONFIG.TEACHER_NAME)}</strong>
-                    </p>
 
-                    <p class="course-grade">
                         Academic Year:
+
                         <span class="course-year">
                             ${escapeHTML(course.year)}
                         </span>
+
                     </p>
 
                     <p class="course-grade">
-                        <strong>${course.students.length}</strong>
-                        Registered Student(s)
+
+                        <strong>${students.length}</strong>
+
+                        Registered Students
+
                     </p>
 
                 </div>
@@ -1498,11 +1780,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
             </div>
 
+
             <div class="course-details">
 
                 <div class="course-details-inner">
 
                     <hr class="course-divider">
+
+                    <div class="attendance-heading">
+
+                        <h4>
+                            Student Attendance
+                        </h4>
+
+                        <small>
+                            ${escapeHTML(getLocalDate())}
+                        </small>
+
+                    </div>
 
                     <div class="student-table-wrapper">
 
@@ -1511,62 +1806,110 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                             <thead>
 
                                 <tr>
-                                    <th colspan="6" class="class-table-title">
+
+                                    <th colspan="4" class="class-table-title">
+
+                                        ${escapeHTML(course.subject)}
+
+                                        —
+
                                         ${escapeHTML(gradeLabel(course.grade))}
-                                        · ${escapeHTML(course.subject)}
-                                        · Attendance: ${escapeHTML(attendanceDate)}
+
                                     </th>
+
                                 </tr>
 
                                 <tr>
+
                                     <th>Student Name</th>
+
                                     <th>OnSite</th>
+
                                     <th>Online</th>
+
                                     <th>Status</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
+
                                 </tr>
 
                             </thead>
 
-                            <tbody>
+                            <tbody class="student-table-body">
+
                                 ${renderStudentRows(course)}
+
                             </tbody>
 
                         </table>
 
                     </div>
 
+
                     <div class="course-actions">
 
-                        <button class="action-btn" type="button" data-action="upload-resources">
-                            <i class="fas fa-folder-upload"></i>
-                            Upload Resources
-                        </button>
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="attendance-summary">
 
-                        <button class="action-btn" type="button" data-action="create-quiz">
-                            <i class="fas fa-file-circle-question"></i>
-                            Create Quiz
-                        </button>
-
-                        <button class="action-btn" type="button" data-action="announcement">
-                            <i class="fas fa-bullhorn"></i>
-                            Announcement
-                        </button>
-
-                        <button class="action-btn" type="button" data-action="upload-assignments">
-                            <i class="fas fa-file-upload"></i>
-                            Upload Assignments
-                        </button>
-
-                        <button class="action-btn" type="button" data-action="attendance-summary">
                             <i class="fas fa-clipboard-check"></i>
+
                             Attendance Summary
+
                         </button>
 
-                        <button class="action-btn" type="button" data-action="export-attendance">
-                            <i class="fas fa-file-csv"></i>
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="export-attendance">
+
+                            <i class="fas fa-file-export"></i>
+
                             Export Attendance
+
+                        </button>
+
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="upload-resources">
+
+                            <i class="fas fa-folder-upload"></i>
+
+                            Upload Resources
+
+                        </button>
+
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="create-quiz">
+
+                            <i class="fas fa-file-circle-question"></i>
+
+                            Create Quiz
+
+                        </button>
+
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="announcement">
+
+                            <i class="fas fa-bullhorn"></i>
+
+                            Announcement
+
+                        </button>
+
+                        <button
+                            class="action-btn"
+                            type="button"
+                            data-action="upload-assignments">
+
+                            <i class="fas fa-file-upload"></i>
+
+                            Upload Assignments
+
                         </button>
 
                     </div>
@@ -1574,237 +1917,114 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 </div>
 
             </div>
+
         `;
 
         return card;
+
     }
 
+
+    /* ========================================================
+       16. RENDER COURSES
+    ======================================================== */
+
     function renderCourses() {
-        if (!elements.grid) return;
 
-        const filtered = getFilteredCourses();
-
-        if (elements.count) {
-            elements.count.textContent =
-                `${filtered.length} COURSE${filtered.length !== 1 ? "S" : ""}`;
-        }
-
-        elements.grid.innerHTML = "";
-
-        if (!filtered.length) {
-            elements.grid.innerHTML = `
-                <div class="empty-state" style="display:block">
-
-                    <i class="fas fa-folder-open"></i>
-
-                    <h3>No Assigned Courses Found</h3>
-
-                    <p>
-                        No students have been assigned to Sir Ahemad Javed
-                        for the selected subject and grade.
-                    </p>
-
-                </div>
-            `;
-
+        if (
+            !elements.grid ||
+            !elements.count ||
+            !elements.empty
+        ) {
             return;
         }
 
+        const filtered = getFilteredCourses();
+
+        elements.count.textContent =
+
+            `${filtered.length} COURSE` +
+
+            (filtered.length === 1 ? "" : "S");
+
+        elements.grid
+            .querySelectorAll(".course-card")
+            .forEach(card => card.remove());
+
+        if (!filtered.length) {
+
+            elements.empty.style.display = "block";
+
+            elements.empty.innerHTML = `
+
+                <i class="fas fa-folder-open"></i>
+
+                <h3>No Courses Found</h3>
+
+                <p>
+                    No registered students were found for
+                    Sir Ahemad under the selected subject
+                    and grade filters.
+                </p>
+
+            `;
+
+            return;
+
+        }
+
+        elements.empty.style.display = "none";
+
         filtered.forEach(course => {
+
             elements.grid.appendChild(
                 createCourseCard(course)
             );
+
         });
+
     }
 
+
+    /* ========================================================
+       17. EXPAND / COLLAPSE
+    ======================================================== */
+
     function toggleCourse(card) {
-        const wasExpanded = card.classList.contains("expanded");
+
+        const isExpanded =
+            card.classList.contains("expanded");
 
         document
             .querySelectorAll(".course-card.expanded")
-            .forEach(item => item.classList.remove("expanded"));
+            .forEach(item => {
 
-        if (!wasExpanded) {
+                item.classList.remove("expanded");
+
+            });
+
+        if (!isExpanded) {
+
             card.classList.add("expanded");
-        }
-    }
 
-    /* =========================================================
-       ATTENDANCE UI
-    ========================================================= */
-
-    async function markAttendance(
-        courseId,
-        studentId,
-        mode,
-        checked,
-        checkbox
-    ) {
-        const course = courses.find(
-            item => item.id === courseId
-        );
-
-        const student = course?.students.find(
-            item => item.id === studentId
-        );
-
-        if (!course || !student) return;
-
-        const oldRecord = getAttendance(student, course);
-
-        const onsite = mode === "onsite"
-            ? checked
-            : oldRecord.onsite;
-
-        const online = mode === "online"
-            ? checked
-            : oldRecord.online;
-
-        if (checkbox) {
-            checkbox.disabled = true;
         }
 
-        try {
-            await saveAttendance(
-                student.id,
-                course.subject,
-                course.grade,
-                onsite,
-                online
-            );
-
-            renderCourses();
-
-            const card = [
-                ...document.querySelectorAll(".course-card")
-            ].find(
-                item => item.dataset.courseId === courseId
-            );
-
-            if (card) {
-                card.classList.add("expanded");
-            }
-
-            const status = onsite || online
-                ? "Present"
-                : "Absent";
-
-            showToast(
-                `${student.name}: attendance saved as ${status}.`
-            );
-
-        } catch (error) {
-            console.error(
-                "Attendance save failed:",
-                error
-            );
-
-            showToast(
-                `Attendance was not saved: ${error.message}`
-            );
-
-            await refreshAttendanceOnly();
-        }
     }
 
-    async function refreshAttendanceOnly() {
-        try {
-            await fetchAttendance(attendanceDate);
 
-            renderCourses();
-
-        } catch (error) {
-            console.error(error);
-
-            showToast(
-                "Could not refresh attendance from the database."
-            );
-        }
-    }
-
-    function openAttendanceSummary(course) {
-        let present = 0;
-        let absent = 0;
-        let onsiteCount = 0;
-        let onlineCount = 0;
-
-        course.students.forEach(student => {
-            const record = getAttendance(student, course);
-
-            if (record.onsite || record.online) {
-                present++;
-            } else {
-                absent++;
-            }
-
-            if (record.onsite) onsiteCount++;
-
-            if (record.online) onlineCount++;
-        });
-
-        openModal(
-            "Class Attendance Summary",
-            `
-                <p>
-                    Attendance summary for
-                    <strong>
-                        ${escapeHTML(course.title)}
-                        · ${escapeHTML(gradeLabel(course.grade))}
-                    </strong>.
-                </p>
-
-                <p>
-                    Attendance date:
-                    <strong>${escapeHTML(attendanceDate)}</strong>
-                </p>
-
-                <div class="saved-item">
-                    <strong>Total Registered Students</strong>
-                    <small>${course.students.length}</small>
-                </div>
-
-                <div class="saved-item">
-                    <strong>Present</strong>
-                    <small>${present} student(s)</small>
-                </div>
-
-                <div class="saved-item">
-                    <strong>Absent</strong>
-                    <small>${absent} student(s)</small>
-                </div>
-
-                <div class="saved-item">
-                    <strong>OnSite</strong>
-                    <small>${onsiteCount} student(s)</small>
-                </div>
-
-                <div class="saved-item">
-                    <strong>Online</strong>
-                    <small>${onlineCount} student(s)</small>
-                </div>
-
-                <button class="modal-submit" id="refreshAttendanceButton" type="button">
-                    <i class="fas fa-sync"></i>
-                    Refresh From Database
-                </button>
-            `
-        );
-
-        $("#refreshAttendanceButton")?.addEventListener(
-            "click",
-            async () => {
-                await refreshAttendanceOnly();
-                closeModal();
-            }
-        );
-    }
-
-    /* =========================================================
-       MODAL HELPERS
-    ========================================================= */
+    /* ========================================================
+       18. MODAL
+    ======================================================== */
 
     function openModal(title, content) {
-        if (!elements.modal) return;
+
+        if (
+            !elements.modal ||
+            !elements.modalTitle ||
+            !elements.modalBody
+        ) {
+            return;
+        }
 
         elements.modalTitle.textContent = title;
 
@@ -1812,74 +2032,226 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         elements.modal.classList.add("show");
 
-        elements.modal.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
         document.body.style.overflow = "hidden";
+
     }
 
     function closeModal() {
+
         if (!elements.modal) return;
 
         elements.modal.classList.remove("show");
 
-        elements.modal.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
         document.body.style.overflow = "";
+
     }
 
-    /* =========================================================
-       LOCAL COURSE MATERIALS
-       Resources, quizzes, announcements and assignments
-       are stored in browser localStorage only.
-    ========================================================= */
+
+    /* ========================================================
+       19. ATTENDANCE SUMMARY
+    ======================================================== */
+
+    async function openAttendanceSummary(course) {
+
+        try {
+
+            await fetchAttendance();
+
+        } catch (error) {
+
+            showToast(error.message);
+
+        }
+
+        const today = getLocalDate();
+
+        let onsitePresent = 0;
+
+        let onlinePresent = 0;
+
+        let absent = 0;
+
+        course.students.forEach(student => {
+
+            const record = getStudentAttendance(
+                student,
+                course,
+                today
+            );
+
+            if (
+                record.status === "Present" &&
+                record.mode === "OnSite"
+            ) {
+
+                onsitePresent++;
+
+            } else if (
+                record.status === "Present" &&
+                record.mode === "Online"
+            ) {
+
+                onlinePresent++;
+
+            } else {
+
+                absent++;
+
+            }
+
+        });
+
+        openModal(
+            "Class Attendance Summary",
+            `
+
+                <p>
+                    Course:
+                    <strong>
+                        ${escapeHTML(course.subject)}
+                        — ${escapeHTML(gradeLabel(course.grade))}
+                    </strong>
+                </p>
+
+                <p>
+                    Date:
+                    <strong>${escapeHTML(today)}</strong>
+                </p>
+
+                <p>
+                    Total registered students:
+                    <strong>${course.students.length}</strong>
+                </p>
+
+                <div class="saved-item">
+
+                    <strong>OnSite Present</strong>
+
+                    <small>${onsitePresent} students</small>
+
+                </div>
+
+                <div class="saved-item">
+
+                    <strong>Online Present</strong>
+
+                    <small>${onlinePresent} students</small>
+
+                </div>
+
+                <div class="saved-item">
+
+                    <strong>Absent</strong>
+
+                    <small>${absent} students</small>
+
+                </div>
+
+                <button
+                    class="modal-submit"
+                    id="attendanceRefresh">
+
+                    <i class="fas fa-sync"></i>
+
+                    Refresh Attendance
+
+                </button>
+
+                <button
+                    class="modal-submit"
+                    id="attendanceExport">
+
+                    <i class="fas fa-file-export"></i>
+
+                    Export Attendance CSV
+
+                </button>
+
+            `
+        );
+
+        $("#attendanceRefresh")?.addEventListener(
+            "click",
+            async () => {
+
+                await fetchAttendance();
+
+                closeModal();
+
+                renderCourses();
+
+                showToast("Attendance refreshed.");
+
+            }
+        );
+
+        $("#attendanceExport")?.addEventListener(
+            "click",
+            () => exportCourse(course)
+        );
+
+    }
+
+
+    /* ========================================================
+       20. FILE READER
+    ======================================================== */
 
     function readFileAsDataURL(file) {
+
         return new Promise((resolve, reject) => {
+
             const reader = new FileReader();
 
             reader.onload = () => resolve(reader.result);
 
-            reader.onerror = () => {
-                reject(
-                    new Error("Unable to read the selected file.")
-                );
-            };
+            reader.onerror = () => reject(
+                new Error("Unable to read selected file.")
+            );
 
             reader.readAsDataURL(file);
+
         });
+
     }
+
+
+    /* ========================================================
+       21. SAVE COURSE FILE
+    ======================================================== */
 
     async function saveUploadedFile(
         course,
         category,
         file,
         title,
-        description,
-        extra = {}
+        description
     ) {
+
         if (!file) {
+
             showToast("Please select a file.");
+
             return false;
+
         }
 
         if (file.size > CONFIG.RESOURCE_LIMIT) {
+
             showToast(
-                "File is larger than 1.5 MB. Please use a smaller file."
+                "File is larger than 1.5 MB."
             );
 
             return false;
+
         }
 
         try {
+
             const dataURL = await readFileAsDataURL(file);
 
             const item = {
+
                 id: makeId(category),
 
                 title: title || file.name,
@@ -1888,239 +2260,278 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 fileName: file.name,
 
-                fileType: file.type || "application/octet-stream",
+                fileType:
+                    file.type || "application/octet-stream",
 
                 fileSize: file.size,
 
                 dataURL,
 
-                createdAt: new Date().toLocaleString(),
+                createdAt: getDateTime()
 
-                ...extra
             };
 
             if (!Array.isArray(course[category])) {
+
                 course[category] = [];
+
             }
 
             course[category].push(item);
 
-            saveCourseMetadata();
+            if (!saveMaterials()) {
 
-            showToast(
-                "Saved in this browser. This is not an Aiven upload."
-            );
+                course[category].pop();
+
+                return false;
+
+            }
+
+            showToast("File saved successfully.");
 
             return true;
 
         } catch (error) {
+
             console.error(error);
 
-            showToast(
-                error.message || "Could not save the file."
-            );
+            showToast(error.message);
 
             return false;
-        }
-    }
 
-    function renderSavedItems(items, downloadLabel) {
-        if (!items?.length) {
-            return "<p>No items added yet.</p>";
         }
 
-        return items.map(item => `
-            <div class="saved-item">
-
-                <strong>
-                    ${escapeHTML(item.title)}
-                </strong>
-
-                <small>
-                    ${escapeHTML(item.description || item.fileName || "")}
-                </small>
-
-                <small>
-                    ${escapeHTML(item.createdAt || "")}
-                </small>
-
-                ${item.dataURL
-                    ? `
-                        <a
-                            href="${item.dataURL}"
-                            download="${escapeHTML(item.fileName || item.title)}"
-                        >
-                            ${escapeHTML(downloadLabel || "Download")}
-                        </a>
-                    `
-                    : ""
-                }
-
-            </div>
-        `).join("");
     }
 
-    /* =========================================================
-       RESOURCES
-    ========================================================= */
+
+    /* ========================================================
+       22. UPLOAD RESOURCES
+    ======================================================== */
 
     function openResources(course) {
+
+        const resources = course.resources || [];
+
         openModal(
             "Upload Resources",
             `
+
                 <p>
-                    Learning resources for
-                    <strong>
-                        ${escapeHTML(course.title)}
-                        · ${escapeHTML(gradeLabel(course.grade))}
-                    </strong>.
+                    Upload learning materials for
+                    <strong>${escapeHTML(course.subject)}</strong>.
                 </p>
 
                 <form id="resourceForm">
 
-                    <label for="resourceTitle">Resource Title</label>
+                    <label>Resource Title</label>
 
                     <input
-                        id="resourceTitle"
                         name="title"
                         type="text"
-                        placeholder="Enter resource title"
-                    >
+                        placeholder="Enter resource title">
 
-                    <label for="resourceDescription">Description</label>
+                    <label>Description</label>
 
                     <textarea
-                        id="resourceDescription"
                         name="description"
-                        placeholder="Describe this resource"
-                    ></textarea>
+                        placeholder="Describe this resource"></textarea>
 
-                    <label for="resourceFile">Select Resource File *</label>
+                    <label>Select Resource File *</label>
 
                     <input
                         id="resourceFile"
-                        name="file"
                         type="file"
-                        required
-                    >
+                        required>
 
                     <button class="modal-submit" type="submit">
+
                         <i class="fas fa-cloud-arrow-up"></i>
+
                         Save Resource
+
                     </button>
 
                 </form>
 
                 <hr class="course-divider">
 
-                <h3>Saved Resources (${course.resources.length})</h3>
+                <h3>Saved Resources (${resources.length})</h3>
 
                 <div>
-                    ${renderSavedItems(course.resources, "Download Resource")}
+
+                    ${
+                        resources.length
+                            ? resources.map(item => `
+
+                                <div class="saved-item">
+
+                                    <strong>
+                                        ${escapeHTML(item.title)}
+                                    </strong>
+
+                                    <small>
+                                        ${escapeHTML(item.fileName)}
+                                    </small>
+
+                                    <small>
+                                        ${escapeHTML(item.createdAt)}
+                                    </small>
+
+                                    <a
+                                        href="${escapeHTML(item.dataURL)}"
+                                        download="${escapeHTML(item.fileName)}">
+
+                                        Download Resource
+
+                                    </a>
+
+                                </div>
+
+                            `).join("")
+                            : "<p>No resources uploaded yet.</p>"
+                    }
+
                 </div>
+
             `
         );
 
         $("#resourceForm")?.addEventListener(
             "submit",
             async event => {
+
                 event.preventDefault();
 
                 const form = new FormData(event.currentTarget);
 
                 const saved = await saveUploadedFile(
+
                     course,
+
                     "resources",
-                    $("#resourceFile")?.files[0],
+
+                    $("#resourceFile").files[0],
+
                     String(form.get("title") || "").trim(),
+
                     String(form.get("description") || "").trim()
+
                 );
 
                 if (saved) {
+
                     openResources(course);
+
                 }
+
             }
         );
+
     }
 
-    /* =========================================================
-       QUIZZES
-    ========================================================= */
+
+    /* ========================================================
+       23. CREATE QUIZ
+    ======================================================== */
 
     function openQuiz(course) {
+
+        const quizzes = course.quizzes || [];
+
         openModal(
             "Create Quiz",
             `
+
                 <p>
                     Create a quiz for
-                    <strong>${escapeHTML(course.title)}</strong>.
+                    <strong>${escapeHTML(course.subject)}</strong>.
                 </p>
 
                 <form id="quizForm">
 
-                    <label for="quizTitle">Quiz Title *</label>
+                    <label>Quiz Title *</label>
 
                     <input
-                        id="quizTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter quiz title"
-                    >
+                        placeholder="Enter quiz title">
 
-                    <label for="quizDescription">Quiz Instructions</label>
+                    <label>Quiz Instructions</label>
 
                     <textarea
-                        id="quizDescription"
                         name="description"
-                        placeholder="Write quiz instructions"
-                    ></textarea>
+                        placeholder="Write quiz instructions"></textarea>
 
-                    <label for="quizDate">Quiz Date</label>
+                    <label>Quiz Date</label>
 
                     <input
-                        id="quizDate"
                         name="date"
-                        type="date"
-                    >
+                        type="date">
 
-                    <label for="quizDuration">Duration (minutes)</label>
+                    <label>Duration (minutes)</label>
 
                     <input
-                        id="quizDuration"
                         name="duration"
                         type="number"
-                        min="1"
-                        placeholder="e.g. 30"
-                    >
+                        min="1">
 
                     <button class="modal-submit" type="submit">
+
                         <i class="fas fa-plus-circle"></i>
+
                         Create Quiz
+
                     </button>
 
                 </form>
 
                 <hr class="course-divider">
 
-                <h3>Created Quizzes (${course.quizzes.length})</h3>
+                <h3>Created Quizzes (${quizzes.length})</h3>
 
-                ${course.quizzes.map(item => `
-                    <div class="saved-item">
-                        <strong>${escapeHTML(item.title)}</strong>
-                        <small>${escapeHTML(item.description)}</small>
-                        <small>
-                            Date: ${escapeHTML(item.date || "Not set")}
-                            · ${escapeHTML(item.duration || "—")} minutes
-                        </small>
-                    </div>
-                `).join("") || "<p>No quizzes created yet.</p>"}
+                <div>
+
+                    ${
+                        quizzes.length
+                            ? quizzes.map(quiz => `
+
+                                <div class="saved-item">
+
+                                    <strong>
+                                        ${escapeHTML(quiz.title)}
+                                    </strong>
+
+                                    <small>
+                                        ${escapeHTML(quiz.description)}
+                                    </small>
+
+                                    <small>
+                                        Date:
+                                        ${escapeHTML(quiz.date || "Not set")}
+                                    </small>
+
+                                    <small>
+                                        Duration:
+                                        ${escapeHTML(quiz.duration || "Not set")}
+                                        minutes
+                                    </small>
+
+                                </div>
+
+                            `).join("")
+                            : "<p>No quizzes created yet.</p>"
+                    }
+
+                </div>
+
             `
         );
 
         $("#quizForm")?.addEventListener(
             "submit",
             event => {
+
                 event.preventDefault();
 
                 const form = new FormData(event.currentTarget);
@@ -2130,93 +2541,134 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 ).trim();
 
                 if (!title) {
-                    return showToast("Enter a quiz title.");
+
+                    showToast("Enter a quiz title.");
+
+                    return;
+
                 }
 
                 course.quizzes.push({
+
                     id: makeId("quiz"),
+
                     title,
 
                     description: String(
                         form.get("description") || ""
                     ).trim(),
 
-                    date: String(form.get("date") || ""),
+                    date: String(
+                        form.get("date") || ""
+                    ),
 
                     duration: String(
                         form.get("duration") || ""
                     ),
 
-                    createdAt: new Date().toLocaleString()
+                    createdAt: getDateTime()
+
                 });
 
-                saveCourseMetadata();
+                if (saveMaterials()) {
 
-                openQuiz(course);
+                    showToast("Quiz created successfully.");
 
-                showToast("Quiz created.");
+                    openQuiz(course);
+
+                }
+
             }
         );
+
     }
 
-    /* =========================================================
-       ANNOUNCEMENTS
-    ========================================================= */
+
+    /* ========================================================
+       24. ANNOUNCEMENTS
+    ======================================================== */
 
     function openAnnouncement(course) {
+
+        const announcements = course.announcements || [];
+
         openModal(
             "Course Announcement",
             `
+
                 <p>
                     Publish an announcement for
-                    <strong>${escapeHTML(course.title)}</strong>.
+                    <strong>${escapeHTML(course.subject)}</strong>.
                 </p>
 
                 <form id="announcementForm">
 
-                    <label for="announcementTitle">Announcement Title *</label>
+                    <label>Announcement Title *</label>
 
                     <input
-                        id="announcementTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter announcement title"
-                    >
+                        placeholder="Enter announcement title">
 
-                    <label for="announcementMessage">Message *</label>
+                    <label>Message *</label>
 
                     <textarea
-                        id="announcementMessage"
                         name="message"
                         required
-                        placeholder="Write your announcement..."
-                    ></textarea>
+                        placeholder="Write your announcement"></textarea>
 
                     <button class="modal-submit" type="submit">
+
                         <i class="fas fa-bullhorn"></i>
+
                         Publish Announcement
+
                     </button>
 
                 </form>
 
                 <hr class="course-divider">
 
-                <h3>Published Announcements (${course.announcements.length})</h3>
+                <h3>
+                    Published Announcements (${announcements.length})
+                </h3>
 
-                ${course.announcements.map(item => `
-                    <div class="saved-item">
-                        <strong>${escapeHTML(item.title)}</strong>
-                        <small>${escapeHTML(item.message)}</small>
-                        <small>${escapeHTML(item.createdAt)}</small>
-                    </div>
-                `).join("") || "<p>No announcements published yet.</p>"}
+                <div>
+
+                    ${
+                        announcements.length
+                            ? announcements.map(item => `
+
+                                <div class="saved-item">
+
+                                    <strong>
+                                        ${escapeHTML(item.title)}
+                                    </strong>
+
+                                    <small>
+                                        ${escapeHTML(item.message)}
+                                    </small>
+
+                                    <small>
+                                        ${escapeHTML(item.createdAt)}
+                                    </small>
+
+                                </div>
+
+                            `).join("")
+                            : "<p>No announcements published yet.</p>"
+                    }
+
+                </div>
+
             `
         );
 
         $("#announcementForm")?.addEventListener(
             "submit",
             event => {
+
                 event.preventDefault();
 
                 const form = new FormData(event.currentTarget);
@@ -2230,97 +2682,149 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 ).trim();
 
                 if (!title || !message) {
-                    return showToast(
-                        "Complete both announcement fields."
-                    );
+
+                    showToast("Complete all announcement fields.");
+
+                    return;
+
                 }
 
                 course.announcements.push({
+
                     id: makeId("announcement"),
+
                     title,
+
                     message,
-                    createdAt: new Date().toLocaleString()
+
+                    createdAt: getDateTime()
+
                 });
 
-                saveCourseMetadata();
+                if (saveMaterials()) {
 
-                openAnnouncement(course);
+                    showToast("Announcement published.");
 
-                showToast(
-                    "Announcement saved in this browser."
-                );
+                    openAnnouncement(course);
+
+                }
+
             }
         );
+
     }
 
-    /* =========================================================
-       ASSIGNMENTS
-    ========================================================= */
+
+    /* ========================================================
+       25. UPLOAD ASSIGNMENTS
+    ======================================================== */
 
     function openAssignments(course) {
+
+        const assignments = course.assignments || [];
+
         openModal(
             "Upload Assignments",
             `
+
                 <p>
                     Upload an assignment for
-                    <strong>${escapeHTML(course.title)}</strong>.
+                    <strong>${escapeHTML(course.subject)}</strong>.
                 </p>
 
                 <form id="assignmentForm">
 
-                    <label for="assignmentTitle">Assignment Title *</label>
+                    <label>Assignment Title *</label>
 
                     <input
-                        id="assignmentTitle"
                         name="title"
                         type="text"
                         required
-                        placeholder="Enter assignment title"
-                    >
+                        placeholder="Enter assignment title">
 
-                    <label for="assignmentDescription">Instructions</label>
+                    <label>Instructions</label>
 
                     <textarea
-                        id="assignmentDescription"
                         name="description"
-                        placeholder="Write assignment instructions"
-                    ></textarea>
+                        placeholder="Write assignment instructions"></textarea>
 
-                    <label for="assignmentDeadline">Submission Deadline</label>
+                    <label>Submission Deadline</label>
 
                     <input
-                        id="assignmentDeadline"
                         name="deadline"
-                        type="date"
-                    >
+                        type="date">
 
-                    <label for="assignmentFile">Select Assignment File *</label>
+                    <label>Select Assignment File *</label>
 
                     <input
                         id="assignmentFile"
-                        name="file"
                         type="file"
-                        required
-                    >
+                        required>
 
                     <button class="modal-submit" type="submit">
+
                         <i class="fas fa-file-upload"></i>
+
                         Upload Assignment
+
                     </button>
 
                 </form>
 
                 <hr class="course-divider">
 
-                <h3>Uploaded Assignments (${course.assignments.length})</h3>
+                <h3>
+                    Uploaded Assignments (${assignments.length})
+                </h3>
 
-                ${renderSavedItems(course.assignments, "Download Assignment")}
+                <div>
+
+                    ${
+                        assignments.length
+                            ? assignments.map(item => `
+
+                                <div class="saved-item">
+
+                                    <strong>
+                                        ${escapeHTML(item.title)}
+                                    </strong>
+
+                                    <small>
+                                        ${escapeHTML(item.fileName)}
+                                    </small>
+
+                                    <small>
+                                        ${escapeHTML(item.description)}
+                                    </small>
+
+                                    <small>
+                                        Deadline:
+                                        ${escapeHTML(item.deadline || "Not set")}
+                                    </small>
+
+                                    <a
+                                        href="${escapeHTML(item.dataURL)}"
+                                        download="${escapeHTML(item.fileName)}">
+
+                                        Download Assignment
+
+                                    </a>
+
+                                </div>
+
+                            `).join("")
+                            : "<p>No assignments uploaded yet.</p>"
+                    }
+
+                </div>
+
             `
         );
 
         $("#assignmentForm")?.addEventListener(
             "submit",
             async event => {
+
                 event.preventDefault();
 
                 const form = new FormData(event.currentTarget);
@@ -2337,80 +2841,199 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     form.get("deadline") || ""
                 );
 
+                if (!title) {
+
+                    showToast("Enter an assignment title.");
+
+                    return;
+
+                }
+
                 const saved = await saveUploadedFile(
+
                     course,
+
                     "assignments",
-                    $("#assignmentFile")?.files[0],
+
+                    $("#assignmentFile").files[0],
+
                     title,
-                    description,
-                    { deadline }
+
+                    description
+
                 );
 
                 if (saved) {
+
+                    const last =
+                        course.assignments[
+                            course.assignments.length - 1
+                        ];
+
+                    last.deadline = deadline;
+
+                    saveMaterials();
+
                     openAssignments(course);
+
                 }
+
             }
         );
+
     }
 
-    /* =========================================================
-       CSV EXPORT
-    ========================================================= */
+
+    /* ========================================================
+       26. COURSE ACTION ROUTER
+    ======================================================== */
+
+    function handleCourseAction(action, course) {
+
+        if (!course) return;
+
+        switch (action) {
+
+            case "attendance-summary":
+
+                openAttendanceSummary(course);
+
+                break;
+
+            case "export-attendance":
+
+                exportCourse(course);
+
+                break;
+
+            case "upload-resources":
+
+                openResources(course);
+
+                break;
+
+            case "create-quiz":
+
+                openQuiz(course);
+
+                break;
+
+            case "announcement":
+
+                openAnnouncement(course);
+
+                break;
+
+            case "upload-assignments":
+
+                openAssignments(course);
+
+                break;
+
+            default:
+
+                console.warn(
+                    "Unknown course action:",
+                    action
+                );
+
+        }
+
+    }
+
+
+    /* ========================================================
+       27. CSV EXPORT
+    ======================================================== */
 
     function exportCourse(course) {
+
+        const date = getLocalDate();
+
         const rows = [[
+
             "Student ID",
+
             "Student Name",
-            "Father Name",
+
             "Email",
+
             "Contact",
-            "Grade",
-            "Subject",
+
             "Teacher",
+
+            "Grade",
+
+            "Subject",
+
             "Date",
-            "OnSite",
-            "Online",
-            "Status",
-            "Time"
+
+            "Attendance Status",
+
+            "Attendance Mode",
+
+            "Attendance Time"
+
         ]];
 
         course.students.forEach(student => {
-            const record = getAttendance(student, course);
 
-            const status = record.onsite || record.online
-                ? "Present"
-                : "Absent";
+            const attendance = getStudentAttendance(
 
-            const teacher =
-                student.teachers[normalizeText(course.subject)] ||
-                CONFIG.TEACHER_NAME;
+                student,
+
+                course,
+
+                date
+
+            );
 
             rows.push([
+
                 student.id,
+
                 student.name,
-                student.fatherName,
-                student.email,
-                student.phone,
+
+                student.email || "",
+
+                student.phone || "",
+
+                CONFIG.TEACHER_NAME,
+
                 gradeLabel(course.grade),
+
                 course.subject,
-                teacher,
-                attendanceDate,
-                record.onsite ? "Present" : "Absent",
-                record.online ? "Present" : "Absent",
-                status,
-                record.time || ""
+
+                date,
+
+                attendance.status,
+
+                attendance.mode || "",
+
+                attendance.time || ""
+
             ]);
+
         });
 
         const csv = rows.map(row =>
+
             row.map(value =>
+
                 `"${String(value ?? "").replace(/"/g, '""')}"`
+
             ).join(",")
+
         ).join("\r\n");
 
         const blob = new Blob(
+
             ["\uFEFF" + csv],
-            { type: "text/csv;charset=utf-8;" }
+
+            {
+                type: "text/csv;charset=utf-8;"
+            }
+
         );
 
         const url = URL.createObjectURL(blob);
@@ -2420,7 +3043,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         link.href = url;
 
         link.download = (
-            `${course.subject}_${gradeLabel(course.grade)}_${attendanceDate}_Attendance.csv`
+
+            `${course.subject}_${gradeLabel(course.grade)}_Attendance_${date}.csv`
+
         ).replace(/[^a-z0-9_.-]/gi, "_");
 
         document.body.appendChild(link);
@@ -2431,49 +3056,120 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
         URL.revokeObjectURL(url);
 
-        showToast("Attendance CSV exported.");
+        showToast("Attendance exported successfully.");
+
     }
 
-    /* =========================================================
-       COURSE ACTIONS
-    ========================================================= */
 
-    function handleCourseAction(action, course) {
-        switch (action) {
-            case "upload-resources":
-                openResources(course);
-                break;
+    /* ========================================================
+       28. REFRESH DATABASE DATA
+    ======================================================== */
 
-            case "create-quiz":
-                openQuiz(course);
-                break;
+    async function refresh() {
 
-            case "announcement":
-                openAnnouncement(course);
-                break;
+        if (loadingStudents) return;
 
-            case "upload-assignments":
-                openAssignments(course);
-                break;
+        loadingStudents = true;
 
-            case "attendance-summary":
-                openAttendanceSummary(course);
-                break;
+        if (elements.empty) {
 
-            case "export-attendance":
-                exportCourse(course);
-                break;
+            elements.empty.style.display = "block";
 
-            default:
-                console.warn("Unknown course action:", action);
+            elements.empty.innerHTML = `
+
+                <i class="fas fa-spinner fa-spin"></i>
+
+                <h3>Loading Courses...</h3>
+
+                <p>Connecting to the database.</p>
+
+            `;
+
         }
+
+        try {
+
+            const students = await fetchRegisteredStudents();
+
+            generateCourses(students);
+
+            await fetchAttendance();
+
+            renderCourses();
+
+            const totalStudents = new Set(
+
+                courses.flatMap(course =>
+                    course.students.map(student => student.id)
+                )
+
+            ).size;
+
+            showToast(
+
+                `${totalStudents} Sir Ahemad student(s) loaded.`
+
+            );
+
+            console.log("Database students:", students.length);
+
+            console.log("Sir Ahemad courses:", courses.length);
+
+            console.log("Sir Ahemad unique students:", totalStudents);
+
+        } catch (error) {
+
+            console.error("Course loading error:", error);
+
+            if (elements.empty) {
+
+                elements.empty.style.display = "block";
+
+                elements.empty.innerHTML = `
+
+                    <i class="fas fa-triangle-exclamation"></i>
+
+                    <h3>Unable to Load Courses</h3>
+
+                    <p>${escapeHTML(error.message)}</p>
+
+                    <button
+                        type="button"
+                        class="modal-submit"
+                        id="retryCourses">
+
+                        <i class="fas fa-sync"></i>
+
+                        Try Again
+
+                    </button>
+
+                `;
+
+                $("#retryCourses")?.addEventListener(
+                    "click",
+                    refresh
+                );
+
+            }
+
+            showToast(error.message);
+
+        } finally {
+
+            loadingStudents = false;
+
+        }
+
     }
 
-    /* =========================================================
-       EVENTS
-    ========================================================= */
+
+    /* ========================================================
+       29. EVENT LISTENERS
+    ======================================================== */
 
     function initializeEvents() {
+
         elements.search?.addEventListener(
             "input",
             renderCourses
@@ -2502,24 +3198,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         elements.modal?.addEventListener(
             "click",
             event => {
+
                 if (event.target === elements.modal) {
+
                     closeModal();
+
                 }
+
             }
         );
 
         document.addEventListener(
             "keydown",
             event => {
+
                 if (event.key === "Escape") {
+
                     closeModal();
+
                 }
+
             }
         );
 
-        elements.grid.addEventListener(
+        /* Course card click */
+
+        elements.grid?.addEventListener(
             "click",
             event => {
+
                 const card = event.target.closest(".course-card");
 
                 if (!card) return;
@@ -2530,9 +3237,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 if (!course) return;
 
-                const actionButton = event.target.closest("[data-action]");
+                const actionButton =
+                    event.target.closest("[data-action]");
 
                 if (actionButton) {
+
                     event.stopPropagation();
 
                     handleCourseAction(
@@ -2541,23 +3250,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     );
 
                     return;
+
                 }
 
                 if (
-                    event.target.closest(
-                        "input,button,a,select,textarea,summary,details"
-                    )
+                    event.target.closest("input") ||
+                    event.target.closest("button") ||
+                    event.target.closest("label")
                 ) {
                     return;
                 }
 
                 toggleCourse(card);
+
             }
         );
 
-        elements.grid.addEventListener(
+        /* Attendance */
+
+        elements.grid?.addEventListener(
             "change",
-            event => {
+            async event => {
+
                 const checkbox = event.target.closest(
                     ".attendance-checkbox"
                 );
@@ -2568,67 +3282,92 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
                 if (!card) return;
 
-                markAttendance(
-                    card.dataset.courseId,
-                    checkbox.dataset.studentId,
-                    checkbox.dataset.mode,
-                    checkbox.checked,
-                    checkbox
+                const course = courses.find(
+                    item => item.id === card.dataset.courseId
                 );
+
+                if (!course) return;
+
+                const student = course.students.find(
+                    item =>
+                        String(item.id) ===
+                        String(checkbox.dataset.studentId)
+                );
+
+                if (!student) return;
+
+                /*
+                   If a checkbox is checked, save that mode.
+                   If unchecked, only remove attendance when
+                   it was the currently selected mode.
+                */
+
+                if (checkbox.checked) {
+
+                    const otherCheckbox =
+                        card.querySelector(
+                            `.attendance-checkbox[data-student-id="${CSS.escape(String(student.id))}"][data-mode="${checkbox.dataset.mode === "Online" ? "OnSite" : "Online"}"]`
+                        );
+
+                    if (otherCheckbox) {
+                        otherCheckbox.checked = false;
+                    }
+
+                    await markAttendance(
+                        course,
+                        student,
+                        checkbox.dataset.mode
+                    );
+
+                } else {
+
+                    const current = getStudentAttendance(
+                        student,
+                        course
+                    );
+
+                    if (
+                        current.mode === checkbox.dataset.mode
+                    ) {
+
+                        await markAttendance(
+                            course,
+                            student,
+                            checkbox.dataset.mode
+                        );
+
+                    }
+
+                }
+
             }
         );
 
-        elements.grid.addEventListener(
-            "keydown",
-            event => {
-                if (
-                    event.key !== "Enter" &&
-                    event.key !== " "
-                ) {
-                    return;
-                }
-
-                const card = event.target.closest(".course-card");
-
-                if (!card) return;
-
-                if (
-                    event.target.closest(
-                        "button,input,a,select,textarea,summary,details"
-                    )
-                ) {
-                    return;
-                }
-
-                event.preventDefault();
-
-                toggleCourse(card);
-            }
-        );
     }
 
-    /* =========================================================
-       PUBLIC API
-    ========================================================= */
+
+    /* ========================================================
+       30. PUBLIC API
+    ======================================================== */
 
     window.CLCClasses = {
+
         getCourses() {
-            return JSON.parse(JSON.stringify(courses));
-        },
 
-        async refresh() {
-            await loadCourses();
-
-            showToast(
-                "Courses and attendance refreshed from database."
+            return JSON.parse(
+                JSON.stringify(courses)
             );
+
         },
 
-        async refreshAttendance() {
-            await refreshAttendanceOnly();
+        refresh() {
+
+            return refresh();
+
         },
 
         exportCourse(courseId) {
+
             const course = courses.find(
                 item => item.id === courseId
             );
@@ -2636,9 +3375,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             if (course) {
                 exportCourse(course);
             }
+
         },
 
         attendanceSummary(courseId) {
+
             const course = courses.find(
                 item => item.id === courseId
             );
@@ -2646,46 +3387,73 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             if (course) {
                 openAttendanceSummary(course);
             }
+
         },
 
         closeModal,
 
-        showToast
+        showToast,
+
+        getTeacherName() {
+
+            return CONFIG.TEACHER_NAME;
+
+        }
+
     };
 
-    /* =========================================================
-       INITIALIZE
-    ========================================================= */
+
+    /* ========================================================
+       31. INITIALIZE
+    ======================================================== */
 
     async function initialize() {
+
         if (!elements.grid || !elements.modal) {
+
             console.error(
-                "CLC My Courses: required page elements were not found."
+                "CLC My Courses: Required HTML elements are missing."
             );
 
             return;
+
         }
 
         initializeEvents();
 
-        await loadCourses();
+        await refresh();
 
-        console.log("CLC My Courses initialized.");
-        console.log("API:", CONFIG.API_BASE_URL);
-        console.log("Teacher:", CONFIG.TEACHER_NAME);
-        console.log("Courses loaded:", courses.length);
+        console.log(
+            "Cognitive Learning My Courses initialized."
+        );
+
+        console.log(
+            "Teacher:",
+            CONFIG.TEACHER_NAME
+        );
+
+        console.log(
+            "Subjects:",
+            CONFIG.SUBJECTS
+        );
+
     }
 
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
             initialize
         );
+
     } else {
+
         initialize();
+
     }
 
 })();
+
 </script>
 </body>
 </html>
