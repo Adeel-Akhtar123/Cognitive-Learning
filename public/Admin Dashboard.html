@@ -1,431 +1,1904 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#062B55">
 <title>Cognitive Learning | Administration Portal</title>
 
 <style>
 :root{
- --navy:#062B55;--navy2:#031D3A;--blue:#075B9C;
- --cyan:#18B6CB;--bg:#F0F5FB;--white:#fff;
- --text:#18334F;--muted:#8291A5;--border:#E3EBF4;
- --green:#17A66A;--red:#E34D59;--orange:#E99A32;
- --purple:#8060D5;--shadow:0 3px 12px rgba(0,40,80,.06);
- --radius:10px;
+ --navy:#082c60;
+ --navy2:#063a7b;
+ --blue:#0875df;
+ --light:#f2f6fc;
+ --white:#fff;
+ --text:#182b49;
+ --muted:#75839a;
+ --border:#e2eaf4;
+ --green:#13a66a;
+ --orange:#f39a27;
+ --red:#e64c58;
+ --purple:#7952d9;
+ --shadow:0 4px 15px rgba(20,54,100,.08);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:12px;overflow-x:hidden}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ font-size:13px;
+}
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-.layout{min-height:100vh}
+
+.layout{display:flex;min-height:100vh}
 
 /* SIDEBAR */
+
 .sidebar{
- position:fixed;left:0;top:0;bottom:0;width:245px;
- background:linear-gradient(180deg,#062B55,#031D3A);
- color:#fff;z-index:100;display:flex;flex-direction:column;
- padding:13px 11px;overflow-y:auto;transition:.25s;
+ width:235px;
+ background:linear-gradient(180deg,#082c60,#061f49);
+ color:white;
+ position:fixed;
+ top:0;bottom:0;left:0;
+ z-index:100;
+ display:flex;
+ flex-direction:column;
+ overflow-y:auto;
+ transition:.3s;
 }
-.brand{display:flex;align-items:center;gap:10px;padding:5px 7px 14px;border-bottom:1px solid #ffffff20}
-.brand-logo{width:43px;height:43px;border-radius:9px;object-fit:contain;background:#fff;padding:3px}
-.brand strong{display:block;font-size:13px;letter-spacing:.3px}
-.brand small{display:block;color:#A9C6DC;font-size:9px;margin-top:4px}
-.nav-label{color:#82A6C7;font-size:9px;font-weight:800;letter-spacing:1px;padding:15px 10px 6px}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:22px 16px;
+ border-bottom:1px solid rgba(255,255,255,.13);
+}
+
+.brand-logo{
+ width:49px;height:49px;
+ object-fit:contain;
+}
+
+.brand-text strong{
+ display:block;
+ font-family:Georgia,serif;
+ font-size:16px;
+ line-height:1.15;
+}
+
+.brand-text small{
+ display:block;
+ color:#b8d4f7;
+ font-size:8px;
+ letter-spacing:1.3px;
+ margin-top:5px;
+}
+
+.nav-label{
+ color:#8daed7;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:1.3px;
+ padding:19px 18px 8px;
+}
+
 .nav-link{
- width:100%;display:flex;align-items:center;gap:10px;padding:9px 11px;
- margin:2px 0;border:0;border-radius:7px;background:transparent;
- color:#CBDDED;font-size:11px;font-weight:600;text-align:left;transition:.2s;
+ width:calc(100% - 20px);
+ margin:2px 10px;
+ border:0;
+ background:transparent;
+ color:#e1edff;
+ padding:10px 12px;
+ display:flex;
+ align-items:center;
+ gap:11px;
+ text-align:left;
+ border-radius:8px;
+ font-size:11px;
+ transition:.2s;
 }
-.nav-link:hover,.nav-link.active{background:#1685C5;color:white}
-.nav-link.active{box-shadow:inset 3px 0 var(--cyan)}
-.nav-icon{width:20px;text-align:center;font-size:16px;flex-shrink:0}
-.nav-count{margin-left:auto;background:#E34D59;color:white;padding:3px 6px;border-radius:20px;font-size:9px}
-.sidebar-bottom{margin-top:auto;padding-top:12px}
-.website-link{background:#18B6CB18;border:1px solid #18B6CB55}
-.sidebar-footer{border-top:1px solid #ffffff20;margin-top:10px;padding:10px 7px 0;color:#91AEC6;font-size:9px;line-height:1.7}
 
-/* MAIN */
-.main{margin-left:245px;min-height:100vh;width:calc(100% - 245px);padding:12px 15px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.topbar{background:#fff;border:1px solid var(--border);border-radius:9px;min-height:48px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
-.top-left{display:flex;align-items:center;gap:9px}
-.breadcrumb{color:var(--muted);font-size:9px;margin-bottom:3px}
-.topbar h1{color:var(--navy);font-size:16px;font-weight:800}
-.top-actions{display:flex;align-items:center;gap:8px}
-.search-wrap{position:relative}
-.search-wrap input{width:185px;border:1px solid var(--border);border-radius:7px;padding:8px 9px 8px 28px;outline:none;font-size:10px}
-.search-wrap span{position:absolute;left:9px;top:7px;color:var(--muted);font-size:14px}
-.date-chip{padding:8px;background:#F5F8FC;border-radius:7px;color:#64758A;font-size:9px}
-.admin-chip{display:flex;align-items:center;gap:7px}
-.avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#E6F5FB;color:var(--blue);font-weight:800}
-.admin-name{font-size:10px;font-weight:700}
-.menu-btn{display:none;background:#F0F5FA;border:0;padding:7px 9px;border-radius:6px}
+.nav-link:hover,.nav-link.active{
+ background:linear-gradient(90deg,#0879ed,#0754b4);
+ color:white;
+}
 
-/* BUTTONS */
-.btn{border:0;border-radius:6px;padding:7px 10px;font-size:9px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:.2s}
-.btn-primary{background:var(--blue);color:white}
-.btn-primary:hover{background:var(--navy)}
-.btn-light{background:white;color:var(--blue);border:1px solid var(--border)}
-.btn-success{background:#E8F8F0;color:var(--green)}
-.btn-danger{background:#FFF0F0;color:var(--red)}
-.btn-small{padding:5px 7px;font-size:8px}
+.nav-icon{
+ width:18px;
+ text-align:center;
+ font-size:15px;
+}
 
-/* PAGE NAVIGATION */
-.page-section{display:none;min-width:0;animation:fade .2s ease}
-.page-section.active{display:flex;flex-direction:column;gap:10px}
-@keyframes fade{from{opacity:.5}to{opacity:1}}
+.nav-count{
+ margin-left:auto;
+ background:#ee3347;
+ color:white;
+ border-radius:20px;
+ min-width:18px;
+ text-align:center;
+ padding:3px 5px;
+ font-size:9px;
+}
 
-/* WELCOME */
-.welcome{position:relative;min-height:130px;overflow:hidden;border-radius:11px;padding:17px 20px;color:white;background:radial-gradient(circle at 85% 20%,#ffffff24 0 3%,transparent 3.5%),linear-gradient(110deg,#062B55 0%,#075B9C 60%,#159CB9 100%);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.welcome:after{content:"";position:absolute;width:250px;height:250px;right:90px;top:-150px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 25px #ffffff09,0 0 0 50px #ffffff07;pointer-events:none}
-.welcome-content{position:relative;z-index:2}
-.welcome h2{font-size:21px;font-weight:850;margin-bottom:5px}
-.welcome h2 span{color:#FFD84B}
-.welcome p{font-size:10px;color:#D6EAF7;line-height:1.6;max-width:600px}
-.welcome-tag{display:inline-block;margin-top:10px;background:#ffffff20;border:1px solid #ffffff35;border-radius:5px;padding:5px 8px;font-size:8px;font-weight:700}
-.welcome-date{position:relative;z-index:2;text-align:right;color:#D6EAF7;font-size:9px;line-height:1.7}
-.welcome-date strong{display:block;font-size:18px;color:white}
+.sidebar-bottom{margin-top:auto}
 
-/* HEADINGS */
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.section-heading h2{color:var(--navy);font-size:13px;font-weight:800}
-.section-heading p{color:var(--muted);font-size:9px;margin-top:3px}
+.sidebar-quote{
+ margin:14px;
+ padding:16px 10px;
+ text-align:center;
+ border-radius:10px;
+ background:rgba(255,255,255,.07);
+ color:#f4cf43;
+ font-family:Georgia,serif;
+ font-style:italic;
+ font-size:16px;
+}
 
-/* STATISTICS */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.stat-card{background:white;border:1px solid var(--border);border-radius:9px;padding:10px;box-shadow:var(--shadow);min-width:0;transition:.2s}
-.stat-card:hover{transform:translateY(-2px);box-shadow:0 5px 14px #002b5514}
-.stat-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.stat-label{font-size:9px;color:#718198;font-weight:700}
-.stat-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex-shrink:0}
-.ic-blue{background:#EAF3FF;color:#2877C5}
-.ic-cyan{background:#E5FAFD;color:#129DB0}
-.ic-green{background:#E8F8EF;color:#16A36A}
-.ic-orange{background:#FFF4E5;color:#DF922D}
-.ic-purple{background:#F1EDFF;color:#8264D8}
-.ic-red{background:#FFF0F0;color:#E34D59}
-.stat-value{font-size:22px;color:var(--navy);font-weight:850;margin:5px 0 2px}
-.stat-note{font-size:8px;color:#93A0B0}
+.sidebar-footer{
+ padding:15px;
+ text-align:center;
+ color:#9db8db;
+ font-size:9px;
+ line-height:1.8;
+ border-top:1px solid rgba(255,255,255,.12);
+}
 
-/* PANELS */
-.grid-2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.85fr);gap:9px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.panel{background:white;border:1px solid var(--border);border-radius:9px;padding:11px;box-shadow:var(--shadow);min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.panel-head h3{font-size:11px;color:var(--navy)}
-.panel-head small{font-size:8px;color:var(--muted)}
+/* MAIN AREA */
 
-/* CHART */
-.chart-area{height:115px;display:flex;align-items:flex-end;gap:8px;padding:5px 3px 0;border-bottom:1px solid var(--border)}
-.chart-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
-.chart-bar{width:min(25px,80%);min-height:5px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#18B6CB,#087DB5)}
-.chart-col small{font-size:8px;color:var(--muted)}
-.chart-legend{margin-top:8px;color:var(--muted);font-size:8px}
-.legend-dot{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:4px}
+.main{
+ margin-left:235px;
+ width:calc(100% - 235px);
+ min-width:0;
+}
 
-/* PROGRESS */
-.progress-row{margin:10px 0}
-.progress-info{display:flex;justify-content:space-between;font-size:9px;margin-bottom:5px}
-.progress-info span:last-child{color:var(--muted)}
-.progress-track{height:7px;background:#EDF2F7;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;border-radius:20px;background:var(--cyan)}
+.topbar{
+ height:65px;
+ background:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 24px;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
+}
 
-/* QUICK LINKS */
-.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.quick-link{display:flex;align-items:center;gap:9px;padding:9px;background:#fff;border:1px solid var(--border);border-radius:8px;min-width:0;transition:.2s}
-.quick-link:hover{border-color:#8EDCE5;background:#F7FCFE;transform:translateY(-2px)}
-.quick-icon{width:33px;height:33px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:#E8F7FC;font-size:16px}
-.quick-link strong{display:block;font-size:9px;color:var(--navy)}
-.quick-link small{display:block;font-size:8px;color:var(--muted);margin-top:3px}
+.top-left,.top-actions{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
 
-/* TABLES */
-.table-wrap{width:100%;overflow-x:auto;border-radius:7px}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{text-align:left;padding:9px 8px;background:#F3F7FC;color:#72839A;font-size:8px;font-weight:800;border-bottom:1px solid var(--border)}
-td{padding:9px 8px;border-bottom:1px solid #EDF1F5;font-size:9px}
-tbody tr:hover{background:#F8FBFE}
-.person{display:flex;align-items:center;gap:7px}
-.person-avatar{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#E7F5FB;color:var(--blue);font-size:9px;font-weight:800}
-.person strong{display:block;font-size:9px}
-.person small{display:block;font-size:8px;color:var(--muted);margin-top:2px}
-.status{display:inline-block;border-radius:20px;padding:4px 7px;font-size:8px;font-weight:750}
-.status-active,.status-approved,.status-present{background:#E8F8EF;color:#15965F}
-.status-pending{background:#FFF5E6;color:#D58A20}
-.status-rejected,.status-absent{background:#FFF0F0;color:#D94C58}
-.status-progress{background:#EAF4FF;color:#2875BD}
-.status-leave{background:#F1EDFF;color:#7659C9}
-.table-actions{display:flex;gap:5px}
+.menu-btn{
+ border:0;
+ background:transparent;
+ font-size:23px;
+ color:var(--navy);
+}
 
-/* FILTERS */
-.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.field{min-height:31px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;outline:none;background:#fff;font-size:9px;color:var(--text)}
-.field:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #18B6CB18}
-.toolbar input{min-width:140px;flex:1}
-.toolbar select{min-width:120px}
-.filter-count{color:var(--muted);font-size:9px;margin-left:auto}
+.welcome-user small{
+ display:block;
+ color:#78869a;
+ font-size:10px;
+ margin-bottom:3px;
+}
 
-/* NOTICES */
-.notice{padding:10px;border:1px solid var(--border);background:#F5F9FC;border-radius:7px;margin-bottom:7px}
-.notice strong{display:block;font-size:9px;margin-bottom:4px}
-.notice p{font-size:8px;line-height:1.6;color:var(--muted)}
-.notice.info{background:#EFFAFF;border-color:#D3EDF5}
-.notice.warning{background:#FFF9ED;border-color:#F7E7C5}
+.welcome-user strong{font-size:12px}
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:#061C35A6;align-items:center;justify-content:center;padding:12px}
-.modal-overlay.show{display:flex}
-.modal{background:#fff;width:min(430px,100%);max-height:90vh;overflow-y:auto;padding:17px;border-radius:11px;box-shadow:0 20px 70px #001A3540}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.modal-head h3{font-size:14px;color:var(--navy)}
-.close-btn{border:0;background:#F0F4F8;border-radius:6px;padding:5px 9px;font-size:17px}
-.form-group{margin-bottom:10px}
-.form-group label{display:block;font-size:9px;font-weight:750;margin-bottom:5px}
-.form-group .field{width:100%}
-.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:13px}
+.online-pill{
+ background:#e7f9ef;
+ color:#13975c;
+ border-radius:20px;
+ padding:5px 9px;
+ font-size:10px;
+}
+
+.online-pill i{
+ display:inline-block;
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#17b76d;
+ margin-right:4px;
+}
+
+.top-chip{
+ color:#4c5e78;
+ font-size:11px;
+ border-left:1px solid var(--border);
+ padding-left:14px;
+ white-space:nowrap;
+}
+
+.icon-btn{
+ position:relative;
+ border:0;
+ background:transparent;
+ color:var(--navy);
+ font-size:19px;
+}
+
+.notification-count{
+ position:absolute;
+ top:-6px;right:-8px;
+ background:#ed3347;
+ color:white;
+ border-radius:50%;
+ width:16px;height:16px;
+ font-size:9px;
+ display:grid;
+ place-items:center;
+}
+
+.avatar{
+ width:34px;height:34px;
+ border-radius:50%;
+ background:#e3efff;
+ color:var(--navy);
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ border:2px solid #d8e7f8;
+}
+
+/* CONTENT */
+
+.content{padding:17px 18px 20px}
+
+.page-section{display:none}
+.page-section.active{display:block}
+
+.page-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:17px;
+}
+
+.page-heading h2{
+ color:var(--navy);
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.page-heading p{
+ color:var(--muted);
+ font-size:11px;
+}
+
+/* HERO BANNER */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ min-height:170px;
+ border-radius:13px;
+ padding:25px 28px;
+ background:
+ linear-gradient(90deg,rgba(4,35,83,.98),rgba(4,67,135,.9),rgba(5,83,153,.3)),
+ linear-gradient(135deg,#082d67,#147bc4);
+ color:white;
+ box-shadow:var(--shadow);
+ display:flex;
+ align-items:center;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ right:-30px;top:-100px;
+ width:390px;height:350px;
+ border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);
+}
+
+.hero-content{position:relative;z-index:2;max-width:700px}
+
+.hero-title{
+ font-size:29px;
+ line-height:1.2;
+ font-weight:800;
+}
+
+.hero-title span{color:#ffcf28}
+
+.hero-subtitle{
+ font-size:15px;
+ font-style:italic;
+ margin-top:8px;
+ color:#e5efff;
+}
+
+.hero-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:17px;
+ margin-top:22px;
+}
+
+.hero-links button{
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:10px;
+ font-weight:bold;
+}
+
+.hero-links button:hover{color:#ffcf28}
+
+.hero-emblem{
+ position:absolute;
+ right:35px;
+ top:30px;
+ z-index:1;
+ font-size:85px;
+ opacity:.25;
+}
+
+/* DASHBOARD SHORTCUT CARDS */
+
+.shortcut-grid{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:9px;
+ margin:12px 0;
+}
+
+.shortcut{
+ min-width:0;
+ border:1px solid transparent;
+ border-radius:10px;
+ padding:12px 10px;
+ text-align:left;
+ min-height:83px;
+ position:relative;
+ transition:.2s;
+}
+
+.shortcut:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+.shortcut .symbol{
+ font-size:21px;
+ display:block;
+ margin-bottom:6px;
+}
+
+.shortcut strong{display:block;font-size:11px}
+.shortcut small{display:block;font-size:9px;margin-top:3px}
+.shortcut .arrow{position:absolute;right:10px;bottom:10px;font-size:14px}
+
+.c-blue{background:#e0efff;color:#0754ae;border-color:#c8e0ff}
+.c-green{background:#e1f8ec;color:#13875a;border-color:#c5eed8}
+.c-orange{background:#fff0d9;color:#bd6c05;border-color:#f7dfb6}
+.c-purple{background:#eee7ff;color:#6943c3;border-color:#ded2ff}
+.c-teal{background:#dff7f5;color:#087e7b;border-color:#c6eae8}
+.c-pink{background:#ffe8f1;color:#bc3d78;border-color:#f7d2e2}
+
+/* DASHBOARD PANELS */
+
+.dashboard-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-bottom:12px;
+}
+
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:11px;
+ box-shadow:var(--shadow);
+ overflow:hidden;
+ min-width:0;
+}
+
+.panel-header{
+ background:var(--navy);
+ color:white;
+ padding:10px 13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.panel-header h3{font-size:12px}
+
+.panel-header button{
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:10px;
+}
+
+.panel-body{padding:13px}
+
+/* SCHEDULE */
+
+.schedule-content{
+ display:flex;
+ gap:15px;
+ align-items:stretch;
+ padding:12px;
+}
+
+.schedule-date{
+ min-width:65px;
+ border-radius:8px;
+ background:#e9f2ff;
+ text-align:center;
+ padding:12px 5px;
+ color:var(--navy);
+}
+
+.schedule-date strong{display:block;font-size:12px}
+.schedule-date b{display:block;font-size:25px;margin:5px 0}
+.schedule-date span{font-size:10px}
+
+.schedule-items{flex:1}
+
+.schedule-item{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:8px 0;
+ border-bottom:1px solid #edf1f6;
+}
+
+.schedule-item:last-child{border:0}
+.schedule-dot{width:8px;height:8px;border-radius:50%;background:#1683e8;flex-shrink:0}
+
+.schedule-detail{flex:1}
+.schedule-detail strong{display:block;font-size:10px;color:#61728b}
+.schedule-detail small{display:block;font-size:11px;font-weight:bold;margin-top:3px}
+
+.room-tag{
+ background:#e4efff;
+ color:#1457a7;
+ padding:5px 7px;
+ border-radius:5px;
+ font-size:9px;
+ white-space:nowrap;
+}
+
+/* ATTENDANCE */
+
+.attendance-content{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:12px;
+ min-height:155px;
+ padding:12px;
+}
+
+.attendance-ring{
+ width:100px;height:100px;
+ border-radius:50%;
+ background:conic-gradient(#25b879 0 95%,#e7edf5 95% 100%);
+ display:grid;
+ place-items:center;
+ position:relative;
+ flex-shrink:0;
+}
+
+.attendance-ring:before{
+ content:"";
+ position:absolute;
+ width:77px;height:77px;
+ background:white;
+ border-radius:50%;
+}
+
+.attendance-ring strong{
+ position:relative;
+ z-index:1;
+ font-size:22px;
+ color:var(--navy);
+}
+
+.attendance-label{
+ text-align:center;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:7px;
+}
+
+.legend{display:grid;gap:10px;min-width:95px}
+.legend div{display:flex;align-items:center;gap:6px;font-size:10px}
+.legend b{margin-left:auto}
+
+.dot{width:8px;height:8px;border-radius:50%}
+.dot-green{background:#20b77a}
+.dot-red{background:#eb5963}
+.dot-orange{background:#f6a52c}
+.dot-purple{background:#7953d7}
+
+.trend{min-width:85px}
+.trend strong{display:block;color:#10a86a;font-size:17px}
+.trend small{font-size:9px;color:var(--muted)}
+
+.bars{
+ display:flex;
+ align-items:end;
+ gap:4px;
+ height:40px;
+ margin-top:8px;
+}
+
+.bars i{
+ flex:1;
+ background:#1288e9;
+ border-radius:3px 3px 0 0;
+}
+
+/* NOTIFICATIONS AND QUICK LINKS */
+
+.notification-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 12px;
+ border-bottom:1px solid #edf1f6;
+}
+
+.notification-row:last-child{border:0}
+
+.notice-icon{
+ width:27px;height:27px;
+ border-radius:7px;
+ display:grid;
+ place-items:center;
+ font-size:13px;
+}
+
+.notice-blue{background:#e3efff;color:#0874df}
+.notice-green{background:#e3f8eb;color:#159a61}
+.notice-orange{background:#fff1d9;color:#e38b17}
+
+.notice-text{flex:1}
+.notice-text strong{display:block;font-size:10px}
+.notice-text small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.notice-time{font-size:9px;color:var(--muted);white-space:nowrap}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:7px;
+ padding:12px;
+}
+
+.quick-link{
+ min-width:0;
+ border:1px solid #dce8f6;
+ border-radius:8px;
+ background:#edf5ff;
+ padding:11px 5px;
+ text-align:center;
+ color:var(--navy);
+}
+
+.quick-link:hover{background:#dcecff}
+
+.quick-link span{display:block;font-size:21px;margin-bottom:7px}
+.quick-link strong{font-size:9px;line-height:1.3;display:block}
 
 /* FOOTER */
-.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--border);color:#91A0AE;font-size:8px}
-.toast{position:fixed;right:15px;bottom:15px;z-index:500;background:#082E54;color:#fff;padding:11px 14px;border-radius:8px;font-size:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+
+.dashboard-footer{
+ background:#062957;
+ color:white;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:10px;
+ padding:13px;
+ border-radius:8px;
+ margin-top:5px;
+ font-size:12px;
+}
+
+.dashboard-footer em{font-size:14px}
+.dashboard-footer strong{color:#ffce29}
+
+/* GENERAL COMPONENTS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+ margin-bottom:16px;
+}
+
+.stat-card{
+ background:white;
+ border:1px solid var(--border);
+ box-shadow:var(--shadow);
+ border-radius:10px;
+ padding:16px;
+}
+
+.stat-card small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+}
+
+.stat-card strong{
+ display:block;
+ font-size:23px;
+ color:var(--navy);
+ margin-top:9px;
+}
+
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:11px;
+ box-shadow:var(--shadow);
+ padding:16px;
+ margin-bottom:14px;
+}
+
+.card h3{font-size:14px;color:var(--navy);margin-bottom:13px}
+
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:13px;
+}
+
+.field{
+ border:1px solid #dce5f0;
+ background:white;
+ border-radius:7px;
+ padding:10px 11px;
+ outline:none;
+ min-width:0;
+ color:var(--text);
+}
+
+.field:focus{border-color:#1681e6;box-shadow:0 0 0 3px #1681e61c}
+
+.search-field{width:min(280px,100%)}
+
+.btn{
+ border:0;
+ border-radius:7px;
+ padding:10px 14px;
+ font-weight:bold;
+ font-size:11px;
+}
+
+.btn-primary{background:#0875dc;color:white}
+.btn-primary:hover{background:#0758ae}
+.btn-light{background:#edf3fa;color:#31506f}
+.btn-success{background:#e3f7ec;color:#13824f}
+.btn-danger{background:#ffebed;color:#ce3446}
+.btn-small{padding:7px 9px;font-size:9px}
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:600px;
+}
+
+th{
+ background:#f3f7fc;
+ color:#6b7c94;
+ text-align:left;
+ padding:12px 10px;
+ font-size:9px;
+ letter-spacing:.4px;
+}
+
+td{
+ border-bottom:1px solid #edf1f6;
+ padding:12px 10px;
+ font-size:10px;
+}
+
+tr:last-child td{border:0}
+
+.person{display:flex;align-items:center;gap:9px}
+.person-avatar{
+ width:30px;height:30px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#e4efff;
+ color:#0757b1;
+ font-weight:bold;
+}
+
+.person strong{display:block;font-size:10px}
+.person small{display:block;color:var(--muted);margin-top:3px}
+
+.status{
+ display:inline-block;
+ border-radius:20px;
+ padding:5px 9px;
+ font-size:9px;
+ font-weight:bold;
+}
+
+.status-active,.status-present,.status-approved{background:#e2f8ec;color:#168551}
+.status-pending{background:#fff3d9;color:#b77a12}
+.status-rejected,.status-absent{background:#ffe8ea;color:#c73547}
+.status-leave{background:#eee8ff;color:#6d4bc1}
+
+.actions{display:flex;gap:5px}
+
+.grid-2{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.grid-3{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+
+.form-group{margin-bottom:13px}
+.form-group label{display:block;margin-bottom:6px;font-weight:bold;font-size:10px}
+.form-group .field{width:100%}
+
+.notice{
+ padding:12px;
+ background:#f2f7ff;
+ border:1px solid #dceaff;
+ border-radius:8px;
+ margin:10px 0;
+ font-size:11px;
+ line-height:1.6;
+}
+
+.notice.warning{background:#fff8e9;border-color:#f7e6bd}
+.notice.success{background:#eaf9f0;border-color:#d0efdc}
+
+.footer{
+ padding:20px 5px 5px;
+ display:flex;
+ justify-content:space-between;
+ color:#8995a7;
+ font-size:9px;
+}
+
+/* MODAL */
+
+.modal-overlay{
+ position:fixed;
+ inset:0;
+ z-index:300;
+ background:rgba(3,19,43,.58);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal-overlay.show{display:flex}
+
+.modal{
+ width:100%;
+ max-width:480px;
+ max-height:90vh;
+ overflow:auto;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 20px 60px #0003;
+}
+
+.modal-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:16px;
+ border-bottom:1px solid var(--border);
+}
+
+.modal-header h3{font-size:16px;color:var(--navy)}
+.close-btn{border:0;background:none;font-size:23px;color:#75839a}
+
+.modal-body{padding:17px}
+
+.modal-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ margin-top:18px;
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ background:#092e60;
+ color:white;
+ padding:13px 18px;
+ border-radius:8px;
+ box-shadow:var(--shadow);
+ z-index:500;
+ opacity:0;
+ transform:translateY(15px);
+ pointer-events:none;
+ transition:.25s;
+ max-width:320px;
+ font-size:11px;
+}
+
 .toast.show{opacity:1;transform:translateY(0)}
-.mobile-overlay{display:none}
 
 /* RESPONSIVE */
-@media(min-width:1500px){.main{padding:15px 22px;gap:12px}.welcome{min-height:145px}.stat-card{padding:13px}.panel{padding:13px}}
-@media(max-width:1100px){
- .sidebar{width:215px}
- .main{margin-left:215px;width:calc(100% - 215px)}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid-2{grid-template-columns:1fr}
- .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
- .search-wrap input{width:140px}
+
+.mobile-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#00152d80;
+ z-index:90;
 }
-@media(max-width:750px){
- .sidebar{width:260px;transform:translateX(-100%)}
+
+@media(max-width:1100px){
+ .shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .attendance-content{flex-wrap:wrap}
+ .hero-title{font-size:25px}
+}
+
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%)}
  .sidebar.open{transform:translateX(0)}
- .mobile-overlay.show{display:block;position:fixed;inset:0;z-index:90;background:#00152D80}
- .main{width:100%;margin-left:0;padding:9px}
- .menu-btn{display:block}
- .search-wrap,.date-chip{display:none}
- .admin-name{display:none}
- .welcome{min-height:115px;padding:13px}
- .welcome h2{font-size:17px}
- .welcome-date{display:none}
+ .mobile-overlay.show{display:block}
+ .main{margin-left:0;width:100%}
+ .topbar{padding:0 13px}
+ .content{padding:12px}
+ .top-chip{display:none}
+ .dashboard-grid{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:500px){
+ .hero{min-height:160px;padding:20px}
+ .hero-title{font-size:22px}
+ .hero-links{gap:10px}
+ .hero-links button{font-size:9px}
+ .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .attendance-content{justify-content:center}
  .grid-2,.grid-3{grid-template-columns:1fr}
- .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .table-wrap{overflow-x:auto}
-}
-@media(max-width:420px){
- .main{padding:7px}
- .topbar h1{font-size:14px}
- .stats{gap:6px}
- .stat-card{padding:8px}
- .stat-value{font-size:19px}
- .quick-grid{grid-template-columns:1fr}
- .welcome p{font-size:9px}
- .panel{padding:9px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-
-/* ==========================================================
-   SCREENSHOT-INSPIRED CLC DASHBOARD THEME
-========================================================== */
-:root{
- --navy:#062b55;--navy2:#031d3a;--blue:#0864ad;--cyan:#18b6cb;
- --bg:#f0f5fb;--white:#fff;--text:#18334f;--muted:#8291a5;
- --border:#e3ebf4;--green:#17a66a;--red:#e34d59;--orange:#e99a32;
- --purple:#8060d5;--shadow:0 3px 12px rgba(0,40,80,.07);--radius:10px;
-}
-body{background:#f0f5fb;color:#18334f;font-family:Inter,"Segoe UI",Arial,sans-serif}
-.sidebar{
- width:218px;padding:14px 11px;
- background:linear-gradient(180deg,#062b55 0%,#031d3a 100%);
- box-shadow:3px 0 16px rgba(0,28,57,.08)
-}
-.main{margin-left:218px;width:calc(100% - 218px);padding:12px 16px;gap:11px}
-.brand{padding:5px 7px 16px}
-.brand-logo{width:45px;height:45px}
-.nav-label{padding:16px 10px 7px;color:#91b4d1}
-.nav-link{padding:9px 10px;margin:2px 0;border-radius:7px;font-size:10px}
-.nav-link:hover,.nav-link.active{background:#0878bd}
-.nav-link.active{box-shadow:inset 3px 0 #18b6cb}
-.topbar{min-height:50px;padding:8px 13px;border-radius:9px;background:#fff}
-.topbar h1{font-size:15px}
-.breadcrumb{font-size:9px}
-.search-wrap input{border-radius:7px;background:#f9fbfe}
-.welcome{
- min-height:137px;padding:18px 22px;border-radius:11px;
- background:linear-gradient(105deg,#062b55 0%,#075b9c 58%,#159cb9 100%);
- box-shadow:0 4px 14px rgba(0,40,80,.10)
-}
-.welcome h2{font-size:22px}
-.welcome p{font-size:10px;max-width:650px}
-.welcome-tag{background:#ffffff20;border-color:#ffffff42}
-.section-heading h2{font-size:13px}
-.stats{gap:9px}
-.stat-card{
- padding:11px;border-radius:9px;background:#fff;
- border:1px solid #e3ebf4;box-shadow:0 3px 12px rgba(0,40,80,.06)
-}
-.stat-card:hover{transform:translateY(-2px)}
-.stat-label{font-size:9px}
-.stat-value{font-size:22px}
-.grid-2,.grid-3{gap:10px}
-.panel{padding:12px;border-radius:9px;box-shadow:0 3px 12px rgba(0,40,80,.06)}
-.panel-head h3{font-size:11px}
-.quick-grid{gap:8px}
-.quick-link{border-radius:8px;padding:9px;background:#fbfdff}
-.quick-link:hover{background:#f1faff;border-color:#9bdde6}
-.quick-icon{border-radius:8px}
-th{background:#f1f6fc;color:#60758d}
-td{padding:9px 8px}
-.field{border-radius:7px}
-.btn{border-radius:7px}
-.btn-primary{background:#0864ad}
-.btn-primary:hover{background:#062b55}
-.footer{padding-top:9px}
-@media(max-width:1100px){
- .sidebar{width:205px}
- .main{margin-left:205px;width:calc(100% - 205px)}
-}
-@media(max-width:750px){
- .sidebar{width:260px}
- .main{width:100%;margin-left:0;padding:9px}
-}
-
-/* === MATCH THE REFERENCE IMAGE === */
-:root{--ref-navy:#062b55;--ref-blue:#075fba}
-body{background:#f3f7fc}
-.sidebar{width:135px;padding:9px 8px 8px;box-shadow:none}
-.brand{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:0 3px 9px}
-.brand-logo{width:54px;height:48px;object-fit:contain;background:transparent;padding:0;border-radius:0}
-.brand strong{font-size:13px;line-height:1.05;letter-spacing:-.4px}
-.brand small{font-size:7px;margin-top:3px;color:#d4e6f7}
-.nav-label{display:none}
-.nav-link{font-size:8px;padding:6px 7px;gap:6px;margin:1px 0;border-radius:7px;white-space:nowrap}
-.nav-icon{font-size:12px;width:13px}
-.nav-count{font-size:7px;padding:2px 4px}
-.sidebar-bottom{margin-top:auto}
-.website-link{display:none}
-.sidebar-footer{display:none}
-.main{margin-left:135px;width:calc(100% - 135px);padding:7px 9px 0;gap:7px;min-height:100vh}
-.topbar.reference-topbar{height:39px;min-height:39px;padding:4px 10px;border-radius:0 0 8px 8px;box-shadow:0 1px 5px #0b31501c}
-.welcome-user{display:flex;flex-direction:column;line-height:1.05}
-.welcome-user small{font-size:8px;color:#52677e}
-.welcome-user strong{font-size:10px;color:#102c4d}
-.online-pill{display:flex;align-items:center;gap:5px;background:#e9f9ef;color:#128c4c;border-radius:20px;padding:4px 8px;font-size:8px;font-weight:700}
-.online-pill i{width:7px;height:7px;border-radius:50%;background:#1bb65c}
-.top-actions{gap:8px}
-.date-chip,.time-chip{background:transparent;padding:5px 8px;border-left:1px solid #e1e8f1;border-radius:0;color:#233c59;font-size:9px}
-.time-chip{white-space:nowrap}
-.notification-button,.profile-button{position:relative;border:0;background:transparent;color:#122e50;font-size:18px;padding:2px 4px}
-.notification-button b{position:absolute;right:-2px;top:-3px;background:#ef2737;color:#fff;border-radius:50%;font-size:7px;padding:2px 4px}
-.profile-button{display:flex;align-items:center;gap:4px;font-size:11px}
-.profile-button .avatar{width:29px;height:29px;border-radius:50%;background:#dceaf5;color:#0b467e}
-.logout-compact{border:0;background:transparent;color:#61758a;font-size:14px;padding:3px}
-.menu-btn{display:block;padding:5px 7px}
-.reference-dashboard{gap:7px!important}
-.reference-hero{height:auto;min-height:143px;padding:0;border-radius:9px;background:#062b55 url("Image/CLC_Admin_Hero_Banner.png") center/100% 100% no-repeat;box-shadow:0 2px 8px #0b31501a}
-.reference-hero .welcome-content,.reference-hero .welcome-date{display:none}
-.hero-access{position:absolute;left:7%;right:5%;bottom:9px;display:flex;align-items:center;gap:14px}
-.hero-access button{border:0;background:transparent;color:#fff;font-size:8px;font-weight:700;white-space:nowrap;text-shadow:0 1px 2px #001b36;cursor:pointer}
-.reference-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.shortcut{position:relative;min-height:67px;border:1px solid #dce6f1;border-radius:9px;padding:8px 9px;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 5px #153c6010;cursor:pointer;transition:.15s}
-.shortcut:hover{transform:translateY(-2px);box-shadow:0 4px 9px #153c6020}
-.shortcut>span{font-size:20px;line-height:1;margin-bottom:3px;font-weight:800}
-.shortcut strong{font-size:9px;color:#102d50}
-.shortcut small{font-size:8px;color:#29415c;margin-top:1px}
-.shortcut>b{position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#0b5fb3;color:white;text-align:center;line-height:14px;font-size:9px}
-.shortcut-blue{background:#e4f1ff}.shortcut-blue>span{color:#0872d5}
-.shortcut-green{background:#e2faee}.shortcut-green>span{color:#0a9c5a}.shortcut-green>b{background:#079b5a}
-.shortcut-orange{background:#fff1dc}.shortcut-orange>span{color:#f08b00}.shortcut-orange>b{background:#a95b00}
-.shortcut-purple{background:#f0eaff}.shortcut-purple>span{color:#7141d8}.shortcut-purple>b{background:#6231c5}
-.shortcut-teal{background:#ddfafa}.shortcut-teal>span{color:#00a8ac}.shortcut-teal>b{background:#087e84}
-.shortcut-pink{background:#ffe8f0}.shortcut-pink>span{color:#d82b72}.shortcut-pink>b{background:#9d1851}
-.reference-two-col{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:8px;min-width:0}
-.reference-panel{background:#fff;border:1px solid #dce7f2;border-radius:9px;overflow:hidden;box-shadow:0 2px 5px #12385d12;min-width:0}
-.reference-panel-head{height:25px;background:linear-gradient(90deg,#062b55,#0a4c8e);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
-.reference-panel-head h3{font-size:10px;color:#fff;font-weight:800}
-.reference-panel-head button{border:0;background:transparent;color:#fff;font-size:8px;cursor:pointer}
-.schedule-content{display:flex;align-items:stretch;min-height:103px;padding:6px 9px;gap:11px}
-.schedule-date{width:58px;flex-shrink:0;background:#f0f6ff;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#173a68}
-.schedule-date strong{font-size:12px}.schedule-date b{font-size:26px;line-height:1.05}.schedule-date span{font-size:9px}
-.schedule-items{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.schedule-item{position:relative;display:flex;align-items:center;gap:8px;min-height:29px;border-bottom:1px solid #edf1f6;padding:3px 0 3px 12px}
-.schedule-item:last-child{border:0}
-.schedule-item>i{position:absolute;left:-2px;width:7px;height:7px;background:#0876d6;border-radius:50%;box-shadow:0 0 0 2px #e4f1ff}
-.schedule-item>div{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.schedule-item strong{font-size:8px;color:#52657b}.schedule-item b{font-size:9px;color:#142d4d}
-.schedule-item>span{background:#e1efff;color:#18569a;border-radius:5px;padding:4px 7px;font-size:8px;white-space:nowrap}
-.schedule-item>span.online-tag{background:#dff8ee;color:#118b5b}
-.attendance-content{min-height:103px;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:6px 9px}
-.attendance-ring{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0}
-.attendance-ring>div{width:78px;height:78px;border-radius:50%;border:8px solid #2ebd77;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #e7f7ef}
-.attendance-ring strong{font-size:18px;color:#12325a}
-.attendance-ring>b{font-size:8px;color:#1c3654}
-.attendance-legend{display:flex;flex-direction:column;gap:5px;min-width:75px}
-.attendance-legend span{font-size:8px;display:grid;grid-template-columns:9px 1fr auto;gap:5px;align-items:center;color:#243b57}
-.attendance-legend b{font-size:8px}
-.dot{width:8px;height:8px;border-radius:50%}.dot-green{background:#13a96b}.dot-red{background:#ef404b}.dot-orange{background:#f39a13}.dot-purple{background:#7147d5}
-.attendance-trend{align-self:stretch;min-width:85px;border-left:1px solid #edf1f6;padding:4px 0 0 10px;display:flex;flex-direction:column}
-.attendance-trend strong{color:#09a85d;font-size:15px}.attendance-trend small{font-size:7px;color:#66798e}
-.mini-bars{margin-top:auto;height:38px;display:flex;align-items:flex-end;gap:4px}
-.mini-bars i{display:block;flex:1;background:linear-gradient(#078be1,#54b9f5);border-radius:2px 2px 0 0}
-.lower-row{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
-.notification-list{padding:4px 10px}
-.notification-list>div{display:flex;align-items:center;gap:8px;min-height:30px;border-bottom:1px solid #edf1f6}
-.notification-list>div:last-child{border:0}
-.notification-icon{width:18px;height:18px;display:grid;place-items:center;border-radius:5px;font-size:12px;flex-shrink:0}
-.blue-notice{background:#e6f2ff;color:#0877d5}.green-notice{background:#e4f8ed;color:#0b9c5a}.orange-notice{background:#fff1db;color:#ed9000}
-.notification-list p{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.notification-list p strong{font-size:8px;color:#183452}
-.notification-list p small{font-size:7px;color:#65778c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.notification-list time{font-size:7px;color:#71839a;white-space:nowrap}
-.reference-quick-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px}
-.reference-quick-links button{min-height:75px;border:1px solid #d7e5f3;border-radius:8px;background:linear-gradient(#f4f9ff,#e8f2ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 1px 3px #143b5c10}
-.reference-quick-links button:hover{background:#e2f2ff;border-color:#8cbde9}
-.reference-quick-links span{font-size:19px;color:#0876d5;font-weight:800}
-.reference-quick-links button:nth-child(2) span{color:#0b9d62}
-.reference-quick-links button:nth-child(3) span{color:#6744c9}
-.reference-quick-links button:nth-child(4) span{color:#f08a00}
-.reference-quick-links button:nth-child(5) span{color:#0876d5}
-.reference-quick-links strong{font-size:8px;line-height:1.2;color:#163654;text-align:center}
-.reference-footer{height:39px;margin:0 -9px;padding:0 3%;background:#062b55;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.reference-footer span{font-size:20px;color:#ffd32e}
-.reference-footer em{font-size:15px;font-style:italic;color:#fff}
-.reference-footer strong{font-size:12px;color:#ffd32e}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(min-width:1450px){.main{padding:7px 9px 0}.reference-hero{min-height:143px}}
-@media(max-width:1100px){
- .sidebar{width:125px}.main{margin-left:125px;width:calc(100% - 125px)}
- .reference-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
- .reference-two-col{grid-template-columns:1fr}
- .reference-hero{min-height:125px}
-}
-@media(max-width:750px){
- .sidebar{width:250px;transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
- .main{width:100%;margin-left:0;padding:7px}
- .topbar.reference-topbar{height:auto;min-height:42px}
- .date-chip,.time-chip{display:none}
- .reference-hero{min-height:115px;background-size:auto 100%;background-position:center}
- .hero-access{display:none}
- .reference-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .reference-two-col,.lower-row{grid-template-columns:1fr}
- .reference-footer{margin:0 -7px}.reference-footer em{font-size:11px}.reference-footer strong{font-size:9px}
-}
-@media(max-width:420px){
- .shortcut{min-height:62px}
- .attendance-content{justify-content:space-between;gap:5px;padding:6px}
- .attendance-ring>div{width:65px;height:65px}
- .attendance-trend{min-width:65px;padding-left:6px}
- .reference-quick-links{gap:3px;padding:5px}
- .reference-quick-links button{min-height:67px}
- .reference-quick-links strong{font-size:7px}
- .notification-list time{display:none}
+ .page-heading{align-items:flex-start}
+ .dashboard-footer{flex-direction:column;text-align:center}
+ .top-actions{gap:8px}
+ .online-pill{display:none}
 }
 </style>
 </head>
+
+<body>
+
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="brand">
+  <img class="brand-logo" src="Image/CLC_Logo.png" alt="CLC Logo"
+       onerror="this.style.display='none'">
+  <div class="brand-text">
+   <strong>Cognitive<br>Learning</strong>
+   <small>LEARN • EXCEL • SUCCEED</small>
+  </div>
+ </div>
+
+ <div class="nav-label">MAIN MENU</div>
+
+ <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+ <button class="nav-link" data-page="teachers">♟ Teachers</button>
+ <button class="nav-link" data-page="students">🎓 Students</button>
+ <button class="nav-link" data-page="applications">▣ Teacher Applications <span class="nav-count" id="pendingCount">2</span></button>
+ <button class="nav-link" data-page="classes">▤ My Classes</button>
+ <button class="nav-link" data-page="subjects">📚 Subjects & Grades</button>
+ <button class="nav-link" data-page="classes">▦ Timetable</button>
+ <button class="nav-link" data-page="attendance">✓ Student Attendance</button>
+ <button class="nav-link" data-page="teacherAttendance">◷ Teacher Attendance</button>
+
+ <div class="nav-label">FINANCIAL MANAGEMENT</div>
+ <button class="nav-link" data-page="finance">▤ Fee Management</button>
+ <button class="nav-link" data-page="expenses">💳 Expense Management</button>
+
+ <div class="nav-label">ADMINISTRATION</div>
+ <button class="nav-link" data-page="office">▣ Office Management</button>
+ <button class="nav-link" data-page="reports">▥ Reports</button>
+ <button class="nav-link" data-page="settings">⚙ Settings</button>
+
+ <div class="sidebar-bottom">
+  <div class="sidebar-quote">Together<br>for a Brighter<br>Future</div>
+  <button class="nav-link" onclick="logout()">↪ Logout</button>
+ </div>
+
+ <div class="sidebar-footer">
+  Cognitive Learning Centre<br>
+  Administration Workspace<br>
+  © <span class="year"></span> All rights reserved.
+ </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+ <div class="top-left">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="welcome-user">
+   <small>Welcome Back,</small>
+   <strong id="adminName">Administrator</strong>
+  </div>
+  <span class="online-pill"><i></i> Online</span>
+ </div>
+
+ <div class="top-actions">
+  <div class="top-chip">▦ &nbsp;<span id="currentDate"></span></div>
+  <div class="top-chip">◷ &nbsp;<span id="currentTime"></span></div>
+  <button class="icon-btn" onclick="toast('No new notifications.')">
+   ♧<span class="notification-count">3</span>
+  </button>
+  <button class="icon-btn" onclick="showPage('settings')">
+   <span class="avatar" id="adminAvatar">A</span>
+  </button>
+ </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page-section active" id="dashboard">
+
+ <div class="hero">
+  <div class="hero-content">
+   <div class="hero-title">
+    Cognitive Learning<br>
+    <span>Administration Portal</span>
+   </div>
+   <div class="hero-subtitle">Manage Learning. Inspire Success.</div>
+   <div class="hero-links">
+    <button onclick="showPage('teachers')">🎓 Manage Teachers</button>
+    <button onclick="showPage('students')">♟ Track Students</button>
+    <button onclick="showPage('classes')">▦ Plan Classes</button>
+    <button onclick="showPage('attendance')">✓ Monitor Attendance</button>
+    <button onclick="showPage('reports')">▥ View Reports</button>
+   </div>
+  </div>
+  <div class="hero-emblem">🎓</div>
+ </div>
+
+ <div class="shortcut-grid">
+  <button class="shortcut c-blue" onclick="showPage('teachers')">
+   <span class="symbol">♟</span><strong>Teachers</strong>
+   <small>Manage Teachers</small><span class="arrow">➜</span>
+  </button>
+  <button class="shortcut c-green" onclick="showPage('students')">
+   <span class="symbol">♟</span><strong>Students</strong>
+   <small>Manage Students</small><span class="arrow">➜</span>
+  </button>
+  <button class="shortcut c-orange" onclick="showPage('classes')">
+   <span class="symbol">▦</span><strong>Classes</strong>
+   <small>View Classes</small><span class="arrow">➜</span>
+  </button>
+  <button class="shortcut c-purple" onclick="showPage('attendance')">
+   <span class="symbol">☑</span><strong>Attendance</strong>
+   <small>Track Attendance</small><span class="arrow">➜</span>
+  </button>
+  <button class="shortcut c-teal" onclick="showPage('finance')">
+   <span class="symbol">▤</span><strong>Fee Management</strong>
+   <small>Manage Fees</small><span class="arrow">➜</span>
+  </button>
+  <button class="shortcut c-pink" onclick="showPage('reports')">
+   <span class="symbol">▥</span><strong>Reports</strong>
+   <small>View Reports</small><span class="arrow">➜</span>
+  </button>
+ </div>
+
+ <div class="dashboard-grid">
+
+  <div class="panel">
+   <div class="panel-header">
+    <h3>▦ &nbsp;Today's Schedule</h3>
+    <button onclick="showPage('classes')">View All →</button>
+   </div>
+   <div class="schedule-content">
+    <div class="schedule-date">
+     <strong id="scheduleDay">Mon</strong>
+     <b id="scheduleNumber">20</b>
+     <span id="scheduleMonth">Oct</span>
+    </div>
+    <div class="schedule-items">
+     <div class="schedule-item">
+      <i class="schedule-dot"></i>
+      <div class="schedule-detail">
+       <strong>07:00 – 08:30 PM</strong>
+       <small>Mathematics – O Level A</small>
+      </div>
+      <span class="room-tag">Classroom A</span>
+     </div>
+     <div class="schedule-item">
+      <i class="schedule-dot"></i>
+      <div class="schedule-detail">
+       <strong>08:45 – 10:15 PM</strong>
+       <small>Physics – A Level B</small>
+      </div>
+      <span class="room-tag">Classroom B</span>
+     </div>
+     <div class="schedule-item">
+      <i class="schedule-dot"></i>
+      <div class="schedule-detail">
+       <strong>10:30 – 11:30 PM</strong>
+       <small>Revision Session</small>
+      </div>
+      <span class="room-tag">Online</span>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-header">
+    <h3>▥ &nbsp;Attendance Overview</h3>
+    <button onclick="showPage('attendance')">This Month ⌄</button>
+   </div>
+   <div class="attendance-content">
+    <div>
+     <div class="attendance-ring"><strong>95%</strong></div>
+     <div class="attendance-label">Overall Attendance</div>
+    </div>
+    <div class="legend">
+     <div><i class="dot dot-green"></i>Present <b>57</b></div>
+     <div><i class="dot dot-red"></i>Absent <b>2</b></div>
+     <div><i class="dot dot-orange"></i>Late <b>1</b></div>
+     <div><i class="dot dot-purple"></i>Leave <b>1</b></div>
+    </div>
+    <div class="trend">
+     <strong>↗ +2%</strong>
+     <small>vs Last Month</small>
+     <div class="bars">
+      <i style="height:25%"></i><i style="height:38%"></i>
+      <i style="height:52%"></i><i style="height:63%"></i>
+      <i style="height:75%"></i><i style="height:88%"></i>
+      <i style="height:100%"></i>
+     </div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="dashboard-grid">
+
+  <div class="panel">
+   <div class="panel-header">
+    <h3>♟ &nbsp;Recent Notifications</h3>
+    <button onclick="toast('You are viewing recent notifications.')">View All →</button>
+   </div>
+
+   <div class="notification-row">
+    <span class="notice-icon notice-blue">◀</span>
+    <div class="notice-text">
+     <strong>New Announcement</strong>
+     <small>Midterm exams will start on Saturday at 10 AM.</small>
+    </div>
+    <span class="notice-time">2 hours ago</span>
+   </div>
+
+   <div class="notification-row">
+    <span class="notice-icon notice-green">✓</span>
+    <div class="notice-text">
+     <strong>Attendance Updated</strong>
+     <small>Class attendance for 10th Oct has been saved.</small>
+    </div>
+    <span class="notice-time">3 hours ago</span>
+   </div>
+
+   <div class="notification-row">
+    <span class="notice-icon notice-orange">▦</span>
+    <div class="notice-text">
+     <strong>Leave Approved</strong>
+     <small>Your leave request is approved.</small>
+    </div>
+    <span class="notice-time">1 day ago</span>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-header"><h3>↗ &nbsp;Quick Links</h3></div>
+   <div class="quick-grid">
+    <button class="quick-link" onclick="showPage('students')">
+     <span>▣</span><strong>Add<br>Student</strong>
+    </button>
+    <button class="quick-link" onclick="showPage('teachers')">
+     <span>♟</span><strong>Add<br>Teacher</strong>
+    </button>
+    <button class="quick-link" onclick="showPage('finance')">
+     <span>▤</span><strong>Record<br>Fee</strong>
+    </button>
+    <button class="quick-link" onclick="showPage('attendance')">
+     <span>✓</span><strong>Mark<br>Attendance</strong>
+    </button>
+    <button class="quick-link" onclick="showPage('reports')">
+     <span>▥</span><strong>View<br>Reports</strong>
+    </button>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="dashboard-footer">
+  <span>🏆</span>
+  <em>Education is the key to a better tomorrow</em>
+  <strong>Cognitive Learning</strong>
+ </div>
+
+</section>
+
+<!-- TEACHERS -->
+
+<section class="page-section" id="teachers">
+ <div class="page-heading">
+  <div><h2>Teacher Management</h2><p>Manage your teaching staff and their information.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Add Teacher','teacher')">＋ Add Teacher</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat-card"><small>Total Teachers</small><strong id="teacherTotal">18</strong></div>
+  <div class="stat-card"><small>Active Teachers</small><strong>16</strong></div>
+  <div class="stat-card"><small>Pending Applications</small><strong>2</strong></div>
+  <div class="stat-card"><small>Subjects Covered</small><strong>12</strong></div>
+ </div>
+
+ <div class="card">
+  <div class="toolbar">
+   <input class="field search-field" placeholder="Search teachers..." oninput="searchTable(this,'teacherTable')">
+   <button class="btn btn-light" onclick="exportTable('teacherTable','Teachers')">↓ Export CSV</button>
+  </div>
+  <div class="table-wrap">
+   <table id="teacherTable">
+    <thead><tr><th>TEACHER</th><th>SUBJECT</th><th>CONTACT</th><th>STATUS</th><th>ACTION</th></tr></thead>
+    <tbody>
+     <tr><td>Sir Ahemad Javed</td><td>Mathematics, Physics</td><td>0300-0000001</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile to view full details.')">View</button></td></tr>
+     <tr><td>Sir Shariq Rafiq</td><td>Physics, Chemistry</td><td>0300-0000002</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile to view full details.')">View</button></td></tr>
+     <tr><td>Sir Behroz Esshani</td><td>Chemistry</td><td>0300-0000003</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile to view full details.')">View</button></td></tr>
+     <tr><td>Sir Faheem Ahemad</td><td>Urdu</td><td>0300-0000004</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile to view full details.')">View</button></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- STUDENTS -->
+
+<section class="page-section" id="students">
+ <div class="page-heading">
+  <div><h2>Student Management</h2><p>Manage student profiles, grades and registrations.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Add Student','student')">＋ Add Student</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat-card"><small>Total Students</small><strong id="studentTotal">248</strong></div>
+  <div class="stat-card"><small>Regular Candidates</small><strong>196</strong></div>
+  <div class="stat-card"><small>Private Candidates</small><strong>52</strong></div>
+  <div class="stat-card"><small>Active Grades</small><strong>4</strong></div>
+ </div>
+
+ <div class="card">
+  <div class="toolbar">
+   <input class="field search-field" placeholder="Search students..." oninput="searchTable(this,'studentTable')">
+   <button class="btn btn-light" onclick="exportTable('studentTable','Students')">↓ Export CSV</button>
+  </div>
+  <div class="table-wrap">
+   <table id="studentTable">
+    <thead><tr><th>STUDENT</th><th>GRADE</th><th>CANDIDATE</th><th>SUBJECTS</th><th>STATUS</th></tr></thead>
+    <tbody>
+     <tr><td>Ali Muhammad</td><td>IGCSE</td><td>Regular</td><td>Mathematics, Physics</td><td><span class="status status-active">Active</span></td></tr>
+     <tr><td>Zara Ahmed</td><td>O/Level</td><td>Regular</td><td>Chemistry, Urdu</td><td><span class="status status-active">Active</span></td></tr>
+     <tr><td>Hassan Khan</td><td>AS/Levels</td><td>Private</td><td>Mathematics</td><td><span class="status status-active">Active</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="page-section" id="applications">
+ <div class="page-heading">
+  <div><h2>Teacher Applications</h2><p>Review and process new teacher applications.</p></div>
+ </div>
+ <div class="card">
+  <div class="toolbar">
+   <input class="field search-field" placeholder="Search applications..." oninput="searchTable(this,'applicationTable')">
+  </div>
+  <div class="table-wrap">
+   <table id="applicationTable">
+    <thead><tr><th>APPLICANT</th><th>SUBJECT</th><th>QUALIFICATION</th><th>STATUS</th><th>ACTION</th></tr></thead>
+    <tbody>
+     <tr>
+      <td>Sarah Raza</td><td>Mathematics</td><td>MSc Mathematics</td>
+      <td><span class="status status-pending">Pending</span></td>
+      <td class="actions">
+       <button class="btn btn-success btn-small" onclick="decideApplication(this,'Approved')">Approve</button>
+       <button class="btn btn-danger btn-small" onclick="decideApplication(this,'Rejected')">Reject</button>
+      </td>
+     </tr>
+     <tr>
+      <td>Ahmed Khan</td><td>Physics</td><td>MPhil Physics</td>
+      <td><span class="status status-pending">Pending</span></td>
+      <td class="actions">
+       <button class="btn btn-success btn-small" onclick="decideApplication(this,'Approved')">Approve</button>
+       <button class="btn btn-danger btn-small" onclick="decideApplication(this,'Rejected')">Reject</button>
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- CLASSES -->
+
+<section class="page-section" id="classes">
+ <div class="page-heading">
+  <div><h2>Classes & Timetable</h2><p>Manage classes, teachers, timings and schedules.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Add Class','class')">＋ Add Class</button>
+ </div>
+ <div class="stats">
+  <div class="stat-card"><small>Total Classes</small><strong>24</strong></div>
+  <div class="stat-card"><small>Scheduled Today</small><strong>8</strong></div>
+  <div class="stat-card"><small>Teachers Assigned</small><strong>16</strong></div>
+  <div class="stat-card"><small>Subjects</small><strong>12</strong></div>
+ </div>
+ <div class="card">
+  <div class="toolbar">
+   <input class="field search-field" placeholder="Search classes..." oninput="searchTable(this,'classTable')">
+  </div>
+  <div class="table-wrap">
+   <table id="classTable">
+    <thead><tr><th>SUBJECT</th><th>GRADE</th><th>TEACHER</th><th>DAYS</th><th>TIME</th><th>STATUS</th></tr></thead>
+    <tbody>
+     <tr><td>Mathematics</td><td>IGCSE</td><td>Sir Ahemad Javed</td><td>Mon / Tue / Thu</td><td>6:00–7:00 PM</td><td><span class="status status-active">Active</span></td></tr>
+     <tr><td>Physics</td><td>IGCSE</td><td>Sir Shariq Rafiq</td><td>Wed / Fri</td><td>6:00–7:00 PM</td><td><span class="status status-active">Active</span></td></tr>
+     <tr><td>Chemistry</td><td>IGCSE</td><td>Sir Behroz Esshani</td><td>Saturday</td><td>12:00–2:00 PM</td><td><span class="status status-active">Active</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- STUDENT ATTENDANCE -->
+
+<section class="page-section" id="attendance">
+ <div class="page-heading">
+  <div><h2>Student Attendance</h2><p>Monitor and record student attendance.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Record Student Attendance','attendance')">＋ Record Attendance</button>
+ </div>
+ <div class="stats">
+  <div class="stat-card"><small>Present</small><strong>228</strong></div>
+  <div class="stat-card"><small>Absent</small><strong>12</strong></div>
+  <div class="stat-card"><small>On Leave</small><strong>8</strong></div>
+  <div class="stat-card"><small>Attendance Rate</small><strong>92%</strong></div>
+ </div>
+ <div class="card">
+  <div class="toolbar">
+   <input class="field" type="date" id="attendanceDate">
+   <input class="field search-field" placeholder="Search attendance..." oninput="searchTable(this,'attendanceTable')">
+  </div>
+  <div class="table-wrap">
+   <table id="attendanceTable">
+    <thead><tr><th>STUDENT</th><th>SUBJECT</th><th>TEACHER</th><th>DATE</th><th>STATUS</th></tr></thead>
+    <tbody>
+     <tr><td>Ali Muhammad</td><td>Mathematics</td><td>Sir Ahemad Javed</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
+     <tr><td>Zara Ahmed</td><td>Chemistry</td><td>Sir Behroz Esshani</td><td>Today</td><td><span class="status status-absent">Absent</span></td></tr>
+     <tr><td>Hassan Khan</td><td>Physics</td><td>Sir Shariq Rafiq</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- TEACHER ATTENDANCE -->
+
+<section class="page-section" id="teacherAttendance">
+ <div class="page-heading">
+  <div><h2>Teacher Attendance</h2><p>Monitor teacher attendance and availability.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Record Teacher Attendance','teacherAttendance')">＋ Record Attendance</button>
+ </div>
+ <div class="stats">
+  <div class="stat-card"><small>Present Teachers</small><strong>15</strong></div>
+  <div class="stat-card"><small>Absent Teachers</small><strong>1</strong></div>
+  <div class="stat-card"><small>On Leave</small><strong>2</strong></div>
+  <div class="stat-card"><small>Attendance Rate</small><strong>94%</strong></div>
+ </div>
+ <div class="card">
+  <div class="toolbar">
+   <input class="field" type="date" id="teacherAttendanceDate">
+   <input class="field search-field" placeholder="Search teacher..." oninput="searchTable(this,'teacherAttendanceTable')">
+  </div>
+  <div class="table-wrap">
+   <table id="teacherAttendanceTable">
+    <thead><tr><th>TEACHER</th><th>SUBJECT</th><th>DATE</th><th>STATUS</th></tr></thead>
+    <tbody>
+     <tr><td>Sir Ahemad Javed</td><td>Mathematics</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
+     <tr><td>Sir Shariq Rafiq</td><td>Physics</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
+     <tr><td>Sir Behroz Esshani</td><td>Chemistry</td><td>Today</td><td><span class="status status-leave">On Leave</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- SUBJECTS -->
+
+<section class="page-section" id="subjects">
+ <div class="page-heading">
+  <div><h2>Subjects & Grades</h2><p>Manage academic subjects and grade categories.</p></div>
+  <button class="btn btn-primary" onclick="openModal('Add Subject','subject')">＋ Add Subject</button>
+ </div>
+ <div class="grid-3">
+  <div class="card"><h3>📘 Cambridge IGCSE</h3><p>Mathematics, Physics, Chemistry, Computer Science, Urdu.</p></div>
+  <div class="card"><h3>📗 O/Level</h3><p>Core and elective subjects.</p></div>
+  <div class="card"><h3>📙 AS/Levels</h3><p>Advanced subsidiary level subjects.</p></div>
+  <div class="card"><h3>📕 A2/Level</h3><p>Advanced level subjects.</p></div>
+  <div class="card"><h3>🌐 Language Courses</h3><p>English, Arabic and Chinese.</p></div>
+ </div>
+</section>
+
+<!-- FEE MANAGEMENT -->
+
+<section class="page-section" id="finance">
+ <div class="page-heading">
+  <div><h2>Fee Management</h2><p>Manage fee vouchers, payments and collections.</p></div>
+ </div>
+ <div class="stats">
+  <div class="stat-card"><small>Monthly Collection</small><strong>Rs. 485K</strong></div>
+  <div class="stat-card"><small>Pending Fees</small><strong>Rs. 72K</strong></div>
+  <div class="stat-card"><small>Paid Bills</small><strong>186</strong></div>
+  <div class="stat-card"><small>Unpaid Bills</small><strong>32</strong></div>
+ </div>
+ <div class="card">
+  <h3>Finance Tools</h3>
+  <div class="quick-grid">
+   <a class="quick-link" href="Fee%20Vocher.html"><span>🧾</span><strong>Fee Voucher</strong></a>
+   <a class="quick-link" href="Fee%20Receiving%20Slip.html"><span>📄</span><strong>Fee Receiving Slip</strong></a>
+  </div>
+  <div class="notice warning">
+   <strong>Important:</strong> Displayed financial figures are sample values.
+   Connect your actual fee records and payment database before using this
+   dashboard for accounting.
+  </div>
+ </div>
+</section>
+
+<!-- EXPENSES -->
+
+<section class="page-section" id="expenses">
+ <div class="page-heading">
+  <div><h2>Expense Management</h2><p>Monitor institute operating expenses.</p></div>
+ </div>
+ <div class="stats">
+  <div class="stat-card"><small>Monthly Expenses</small><strong>Rs. 82K</strong></div>
+  <div class="stat-card"><small>Expense Entries</small><strong>36</strong></div>
+ </div>
+ <div class="card">
+  <h3>Expense Tools</h3>
+  <div class="quick-grid">
+   <a class="quick-link" href="Daily%20Expense%20Entry.html"><span>💳</span><strong>Daily Expense Entry</strong></a>
+   <a class="quick-link" href="Expense%20Report.html"><span>📈</span><strong>Expense Report</strong></a>
+  </div>
+ </div>
+</section>
+
+<!-- OFFICE MANAGEMENT -->
+
+<section class="page-section" id="office">
+ <div class="page-heading">
+  <div><h2>Office Management</h2><p>Administrative office operations.</p></div>
+ </div>
+ <div class="card">
+  <h3>Office Workspace</h3>
+  <p>Manage your institute's administrative operations.</p>
+  <br>
+  <a class="btn btn-primary" href="office.html">Open Office Management ↗</a>
+ </div>
+</section>
+
+<!-- REPORTS -->
+
+<section class="page-section" id="reports">
+ <div class="page-heading">
+  <div><h2>Reports & Analytics</h2><p>Academic, attendance and financial reporting.</p></div>
+ </div>
+ <div class="grid-2">
+  <div class="card">
+   <h3>Student Reports</h3>
+   <p>View student records and academic enrolment.</p>
+   <br>
+   <button class="btn btn-primary" onclick="exportTable('studentTable','Student_Report')">Export Student Report</button>
+  </div>
+  <div class="card">
+   <h3>Teacher Reports</h3>
+   <p>View teaching staff and subject allocations.</p>
+   <br>
+   <button class="btn btn-primary" onclick="exportTable('teacherTable','Teacher_Report')">Export Teacher Report</button>
+  </div>
+  <div class="card">
+   <h3>Attendance Reports</h3>
+   <p>Review daily student attendance.</p>
+   <br>
+   <button class="btn btn-primary" onclick="exportTable('attendanceTable','Attendance_Report')">Export Attendance Report</button>
+  </div>
+  <div class="card">
+   <h3>Class Reports</h3>
+   <p>Review classes, subjects and timetables.</p>
+   <br>
+   <button class="btn btn-primary" onclick="exportTable('classTable','Class_Report')">Export Class Report</button>
+  </div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page-section" id="settings">
+ <div class="page-heading">
+  <div><h2>Dashboard Settings</h2><p>Manage your administrator display profile.</p></div>
+ </div>
+ <div class="grid-2">
+  <div class="card">
+   <h3>Administrator Profile</h3>
+   <form id="profileForm">
+    <div class="form-group">
+     <label>Administrator Name</label>
+     <input class="field" id="settingName" required>
+    </div>
+    <div class="form-group">
+     <label>Email Address</label>
+     <input class="field" id="settingEmail" type="email">
+    </div>
+    <button class="btn btn-primary" type="submit">Save Profile</button>
+   </form>
+  </div>
+  <div class="card">
+   <h3>System Information</h3>
+   <div class="notice"><strong>Application</strong><br>Cognitive Learning Administration Portal</div>
+   <div class="notice"><strong>Frontend</strong><br>HTML, CSS and JavaScript</div>
+   <div class="notice"><strong>Database</strong><br>MySQL (backend integration required)</div>
+   <div class="notice warning"><strong>Security</strong><br>Secure administrator APIs and database credentials on the server. Do not store passwords in this HTML file.</div>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <span>© <span class="year"></span> Cognitive Learning Centre. All rights reserved.</span>
+ <span>Administration Portal | Learning Management System</span>
+</footer>
+
+</div>
+</main>
+</div>
+
+<!-- ADD RECORD MODAL -->
+
+<div class="modal-overlay" id="modalOverlay">
+ <div class="modal">
+  <div class="modal-header">
+   <h3 id="modalTitle">Add Record</h3>
+   <button class="close-btn" onclick="closeModal()">×</button>
+  </div>
+  <div class="modal-body">
+   <form id="recordForm">
+    <div id="modalFields"></div>
+    <div class="modal-actions">
+     <button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button>
+     <button type="submit" class="btn btn-primary">Save Record</button>
+    </div>
+   </form>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* CONFIGURATION */
+
+const CONFIG = {
+ checkSession:false,
+ sessionKey:"CLC_USER_SESSION"
+};
+
+const PAGE_TITLES = {
+ dashboard:"Dashboard Overview",
+ teachers:"Teacher Management",
+ students:"Student Management",
+ applications:"Teacher Applications",
+ classes:"Classes & Timetable",
+ attendance:"Student Attendance",
+ teacherAttendance:"Teacher Attendance",
+ subjects:"Subjects & Grades",
+ finance:"Fee Management",
+ expenses:"Expense Management",
+ office:"Office Management",
+ reports:"Reports & Analytics",
+ settings:"Dashboard Settings"
+};
+
+let currentFormType = "";
+let toastTimer;
+
+/* DATE AND TIME */
+
+function updateClock(){
+ const now = new Date();
+
+ document.getElementById("currentDate").textContent =
+  now.toLocaleDateString("en-PK",{
+   weekday:"short",day:"numeric",month:"short",year:"numeric"
+  });
+
+ document.getElementById("currentTime").textContent =
+  now.toLocaleTimeString("en-PK",{
+   hour:"2-digit",minute:"2-digit",hour12:true
+  });
+
+ document.getElementById("scheduleDay").textContent =
+  now.toLocaleDateString("en-PK",{weekday:"short"});
+
+ document.getElementById("scheduleNumber").textContent =
+  now.getDate();
+
+ document.getElementById("scheduleMonth").textContent =
+  now.toLocaleDateString("en-PK",{month:"short"});
+
+ document.querySelectorAll(".year").forEach(el=>{
+  el.textContent = now.getFullYear();
+ });
+
+ document.getElementById("attendanceDate").value =
+  now.toISOString().slice(0,10);
+
+ document.getElementById("teacherAttendanceDate").value =
+  now.toISOString().slice(0,10);
+}
+
+/* NAVIGATION */
+
+function showPage(page){
+ const target = document.getElementById(page);
+ if(!target) return;
+
+ document.querySelectorAll(".page-section").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ target.classList.add("active");
+
+ document.querySelectorAll(".nav-link[data-page]").forEach(button=>{
+  button.classList.toggle("active",button.dataset.page === page);
+ });
+
+ closeSidebar();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-link[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showPage(button.dataset.page);
+ });
+});
+
+/* SIDEBAR */
+
+function toggleSidebar(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("mobileOverlay").classList.toggle("show");
+}
+
+/* TOAST */
+
+function toast(message){
+ const element = document.getElementById("toast");
+ element.textContent = message;
+ element.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer = setTimeout(()=>{
+  element.classList.remove("show");
+ },3000);
+}
+
+/* TABLE SEARCH */
+
+function searchTable(input,tableId){
+ const query = input.value.toLowerCase();
+ const table = document.getElementById(tableId);
+
+ if(!table) return;
+
+ table.querySelectorAll("tbody tr").forEach(row=>{
+  row.style.display =
+   row.innerText.toLowerCase().includes(query) ? "" : "none";
+ });
+}
+
+/* APPLICATION REVIEW */
+
+function decideApplication(button,decision){
+ if(!confirm("Are you sure you want to "+decision+" this application?")) return;
+
+ const row = button.closest("tr");
+ const status = row.querySelector(".status");
+
+ status.className = "status " +
+  (decision === "Approved" ? "status-approved" : "status-rejected");
+
+ status.textContent = decision;
+
+ row.querySelector(".actions").innerHTML =
+  '<span class="status '+(decision === "Approved" ?
+  "status-approved":"status-rejected")+'">'+decision+'</span>';
+
+ const pending = document.querySelectorAll(
+  "#applicationTable .status-pending"
+ ).length;
+
+ document.getElementById("pendingCount").textContent = pending;
+
+ toast("Application marked "+decision+". This demo change is not saved to a database.");
+}
+
+/* MODAL FORM DEFINITIONS */
+
+const formDefinitions = {
+ teacher:[
+  ["Teacher Name","text","name"],
+  ["Email Address","email","email"],
+  ["Contact Number","tel","phone"],
+  ["Subject","text","subject"]
+ ],
+ student:[
+  ["Student Name","text","name"],
+  ["Email Address","email","email"],
+  ["Grade","select","grade",["IGCSE","O/Level","AS/Levels","A2/Level"]],
+  ["Candidate Type","select","candidate",["Regular","Private"]]
+ ],
+ class:[
+  ["Subject","text","subject"],
+  ["Grade","select","grade",["IGCSE","O/Level","AS/Levels","A2/Level"]],
+  ["Teacher Name","text","teacher"],
+  ["Class Days","text","days"],
+  ["Class Time","text","time"]
+ ],
+ subject:[
+  ["Subject Name","text","subject"],
+  ["Grade","select","grade",["IGCSE","O/Level","AS/Levels","A2/Level"]]
+ ],
+ attendance:[
+  ["Student Name","text","student"],
+  ["Subject","text","subject"],
+  ["Status","select","status",["Present","Absent","On Leave"]]
+ ],
+ teacherAttendance:[
+  ["Teacher Name","text","teacher"],
+  ["Status","select","status",["Present","Absent","On Leave"]]
+ ]
+};
+
+/* MODAL */
+
+function openModal(title,type){
+ currentFormType = type;
+ document.getElementById("modalTitle").textContent = title;
+
+ const fields = formDefinitions[type] || [];
+ const container = document.getElementById("modalFields");
+
+ container.innerHTML = "";
+
+ fields.forEach(field=>{
+  const [label,inputType,name,options] = field;
+
+  const group = document.createElement("div");
+  group.className = "form-group";
+
+  const labelElement = document.createElement("label");
+  labelElement.textContent = label;
+  group.appendChild(labelElement);
+
+  let input;
+
+  if(inputType === "select"){
+   input = document.createElement("select");
+   input.className = "field";
+   input.name = name;
+   input.required = true;
+
+   const placeholder = document.createElement("option");
+   placeholder.value = "";
+   placeholder.textContent = "Select "+label;
+   input.appendChild(placeholder);
+
+   options.forEach(option=>{
+    const item = document.createElement("option");
+    item.value = option;
+    item.textContent = option;
+    input.appendChild(item);
+   });
+
+  }else{
+   input = document.createElement("input");
+   input.className = "field";
+   input.type = inputType;
+   input.name = name;
+   input.placeholder = "Enter "+label;
+   input.required = true;
+  }
+
+  group.appendChild(input);
+  container.appendChild(group);
+ });
+
+ document.getElementById("modalOverlay").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("modalOverlay").classList.remove("show");
+}
+
+document.getElementById("modalOverlay").addEventListener("click",function(event){
+ if(event.target === this) closeModal();
+});
+
+/* DEMONSTRATION FORM SUBMISSION */
+
+document.getElementById("recordForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const data = Object.fromEntries(new FormData(this).entries());
+
+ console.log("New "+currentFormType+" record:",data);
+
+ closeModal();
+ this.reset();
+
+ toast("Record captured in demo mode. Connect the backend API to save it permanently.");
+});
+
+/* PROFILE */
+
+function loadProfile(){
+ let user = null;
+
+ try{
+  user = JSON.parse(sessionStorage.getItem(CONFIG.sessionKey));
+ }catch(error){}
+
+ if(user && user.name){
+  document.getElementById("adminName").textContent = user.name;
+  document.getElementById("adminAvatar").textContent =
+   user.name.charAt(0).toUpperCase();
+
+  document.getElementById("settingName").value = user.name;
+  document.getElementById("settingEmail").value = user.email || "";
+ }
+}
+
+document.getElementById("profileForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const name = document.getElementById("settingName").value.trim();
+ const email = document.getElementById("settingEmail").value.trim();
+
+ if(!name){
+  toast("Please enter administrator name.");
+  return;
+ }
+
+ const profile = {name,email};
+
+ document.getElementById("adminName").textContent = name;
+ document.getElementById("adminAvatar").textContent =
+  name.charAt(0).toUpperCase();
+
+ sessionStorage.setItem("CLC_ADMIN_DISPLAY_PROFILE",JSON.stringify(profile));
+
+ toast("Administrator display profile updated.");
+});
+
+/* LOGOUT */
+
+function logout(){
+ if(!confirm("Are you sure you want to log out?")) return;
+
+ sessionStorage.removeItem(CONFIG.sessionKey);
+ toast("Logged out. Connect your login page to complete authentication.");
+}
+
+/* CSV EXPORT */
+
+function exportTable(tableId,fileName){
+ const table = document.getElementById(tableId);
+
+ if(!table){
+  toast("Report table not found.");
+  return;
+ }
+
+ const rows = Array.from(table.querySelectorAll("tr"));
+
+ const csv = rows.map(row=>{
+  return Array.from(row.querySelectorAll("th,td")).map(cell=>{
+   return '"'+cell.innerText.replace(/"/g,'""')+'"';
+  }).join(",");
+ }).join("\n");
+
+ const blob = new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = fileName+".csv";
+ link.click();
+
+ URL.revokeObjectURL(url);
+
+ toast("CSV report exported successfully.");
+}
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown",function(event){
+ if(event.key === "Escape"){
+  closeModal();
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("mobileOverlay").classList.remove("show");
+ }
+});
+
+/* INITIALIZE */
+
+updateClock();
+loadProfile();
+setInterval(updateClock,60000);
+
+console.log("Cognitive Learning Administration Portal loaded successfully.");
+
+</script>
+
+</body>
+</html>
