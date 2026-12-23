@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -234,7 +233,6 @@ tbody tr:hover{background:#F8FBFE}
 
 /* ==========================================================
    SCREENSHOT-INSPIRED CLC DASHBOARD THEME
-   Keeps the original portal content and JavaScript intact.
 ========================================================== */
 :root{
  --navy:#062b55;--navy2:#031d3a;--blue:#0864ad;--cyan:#18b6cb;
@@ -299,820 +297,135 @@ td{padding:9px 8px}
  .main{width:100%;margin-left:0;padding:9px}
 }
 
+/* === MATCH THE REFERENCE IMAGE === */
+:root{--ref-navy:#062b55;--ref-blue:#075fba}
+body{background:#f3f7fc}
+.sidebar{width:135px;padding:9px 8px 8px;box-shadow:none}
+.brand{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:0 3px 9px}
+.brand-logo{width:54px;height:48px;object-fit:contain;background:transparent;padding:0;border-radius:0}
+.brand strong{font-size:13px;line-height:1.05;letter-spacing:-.4px}
+.brand small{font-size:7px;margin-top:3px;color:#d4e6f7}
+.nav-label{display:none}
+.nav-link{font-size:8px;padding:6px 7px;gap:6px;margin:1px 0;border-radius:7px;white-space:nowrap}
+.nav-icon{font-size:12px;width:13px}
+.nav-count{font-size:7px;padding:2px 4px}
+.sidebar-bottom{margin-top:auto}
+.website-link{display:none}
+.sidebar-footer{display:none}
+.main{margin-left:135px;width:calc(100% - 135px);padding:7px 9px 0;gap:7px;min-height:100vh}
+.topbar.reference-topbar{height:39px;min-height:39px;padding:4px 10px;border-radius:0 0 8px 8px;box-shadow:0 1px 5px #0b31501c}
+.welcome-user{display:flex;flex-direction:column;line-height:1.05}
+.welcome-user small{font-size:8px;color:#52677e}
+.welcome-user strong{font-size:10px;color:#102c4d}
+.online-pill{display:flex;align-items:center;gap:5px;background:#e9f9ef;color:#128c4c;border-radius:20px;padding:4px 8px;font-size:8px;font-weight:700}
+.online-pill i{width:7px;height:7px;border-radius:50%;background:#1bb65c}
+.top-actions{gap:8px}
+.date-chip,.time-chip{background:transparent;padding:5px 8px;border-left:1px solid #e1e8f1;border-radius:0;color:#233c59;font-size:9px}
+.time-chip{white-space:nowrap}
+.notification-button,.profile-button{position:relative;border:0;background:transparent;color:#122e50;font-size:18px;padding:2px 4px}
+.notification-button b{position:absolute;right:-2px;top:-3px;background:#ef2737;color:#fff;border-radius:50%;font-size:7px;padding:2px 4px}
+.profile-button{display:flex;align-items:center;gap:4px;font-size:11px}
+.profile-button .avatar{width:29px;height:29px;border-radius:50%;background:#dceaf5;color:#0b467e}
+.logout-compact{border:0;background:transparent;color:#61758a;font-size:14px;padding:3px}
+.menu-btn{display:block;padding:5px 7px}
+.reference-dashboard{gap:7px!important}
+.reference-hero{height:auto;min-height:143px;padding:0;border-radius:9px;background:#062b55 url("Image/CLC_Admin_Hero_Banner.png") center/100% 100% no-repeat;box-shadow:0 2px 8px #0b31501a}
+.reference-hero .welcome-content,.reference-hero .welcome-date{display:none}
+.hero-access{position:absolute;left:7%;right:5%;bottom:9px;display:flex;align-items:center;gap:14px}
+.hero-access button{border:0;background:transparent;color:#fff;font-size:8px;font-weight:700;white-space:nowrap;text-shadow:0 1px 2px #001b36;cursor:pointer}
+.reference-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.shortcut{position:relative;min-height:67px;border:1px solid #dce6f1;border-radius:9px;padding:8px 9px;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 5px #153c6010;cursor:pointer;transition:.15s}
+.shortcut:hover{transform:translateY(-2px);box-shadow:0 4px 9px #153c6020}
+.shortcut>span{font-size:20px;line-height:1;margin-bottom:3px;font-weight:800}
+.shortcut strong{font-size:9px;color:#102d50}
+.shortcut small{font-size:8px;color:#29415c;margin-top:1px}
+.shortcut>b{position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#0b5fb3;color:white;text-align:center;line-height:14px;font-size:9px}
+.shortcut-blue{background:#e4f1ff}.shortcut-blue>span{color:#0872d5}
+.shortcut-green{background:#e2faee}.shortcut-green>span{color:#0a9c5a}.shortcut-green>b{background:#079b5a}
+.shortcut-orange{background:#fff1dc}.shortcut-orange>span{color:#f08b00}.shortcut-orange>b{background:#a95b00}
+.shortcut-purple{background:#f0eaff}.shortcut-purple>span{color:#7141d8}.shortcut-purple>b{background:#6231c5}
+.shortcut-teal{background:#ddfafa}.shortcut-teal>span{color:#00a8ac}.shortcut-teal>b{background:#087e84}
+.shortcut-pink{background:#ffe8f0}.shortcut-pink>span{color:#d82b72}.shortcut-pink>b{background:#9d1851}
+.reference-two-col{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:8px;min-width:0}
+.reference-panel{background:#fff;border:1px solid #dce7f2;border-radius:9px;overflow:hidden;box-shadow:0 2px 5px #12385d12;min-width:0}
+.reference-panel-head{height:25px;background:linear-gradient(90deg,#062b55,#0a4c8e);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.reference-panel-head h3{font-size:10px;color:#fff;font-weight:800}
+.reference-panel-head button{border:0;background:transparent;color:#fff;font-size:8px;cursor:pointer}
+.schedule-content{display:flex;align-items:stretch;min-height:103px;padding:6px 9px;gap:11px}
+.schedule-date{width:58px;flex-shrink:0;background:#f0f6ff;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#173a68}
+.schedule-date strong{font-size:12px}.schedule-date b{font-size:26px;line-height:1.05}.schedule-date span{font-size:9px}
+.schedule-items{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.schedule-item{position:relative;display:flex;align-items:center;gap:8px;min-height:29px;border-bottom:1px solid #edf1f6;padding:3px 0 3px 12px}
+.schedule-item:last-child{border:0}
+.schedule-item>i{position:absolute;left:-2px;width:7px;height:7px;background:#0876d6;border-radius:50%;box-shadow:0 0 0 2px #e4f1ff}
+.schedule-item>div{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.schedule-item strong{font-size:8px;color:#52657b}.schedule-item b{font-size:9px;color:#142d4d}
+.schedule-item>span{background:#e1efff;color:#18569a;border-radius:5px;padding:4px 7px;font-size:8px;white-space:nowrap}
+.schedule-item>span.online-tag{background:#dff8ee;color:#118b5b}
+.attendance-content{min-height:103px;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:6px 9px}
+.attendance-ring{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0}
+.attendance-ring>div{width:78px;height:78px;border-radius:50%;border:8px solid #2ebd77;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #e7f7ef}
+.attendance-ring strong{font-size:18px;color:#12325a}
+.attendance-ring>b{font-size:8px;color:#1c3654}
+.attendance-legend{display:flex;flex-direction:column;gap:5px;min-width:75px}
+.attendance-legend span{font-size:8px;display:grid;grid-template-columns:9px 1fr auto;gap:5px;align-items:center;color:#243b57}
+.attendance-legend b{font-size:8px}
+.dot{width:8px;height:8px;border-radius:50%}.dot-green{background:#13a96b}.dot-red{background:#ef404b}.dot-orange{background:#f39a13}.dot-purple{background:#7147d5}
+.attendance-trend{align-self:stretch;min-width:85px;border-left:1px solid #edf1f6;padding:4px 0 0 10px;display:flex;flex-direction:column}
+.attendance-trend strong{color:#09a85d;font-size:15px}.attendance-trend small{font-size:7px;color:#66798e}
+.mini-bars{margin-top:auto;height:38px;display:flex;align-items:flex-end;gap:4px}
+.mini-bars i{display:block;flex:1;background:linear-gradient(#078be1,#54b9f5);border-radius:2px 2px 0 0}
+.lower-row{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.notification-list{padding:4px 10px}
+.notification-list>div{display:flex;align-items:center;gap:8px;min-height:30px;border-bottom:1px solid #edf1f6}
+.notification-list>div:last-child{border:0}
+.notification-icon{width:18px;height:18px;display:grid;place-items:center;border-radius:5px;font-size:12px;flex-shrink:0}
+.blue-notice{background:#e6f2ff;color:#0877d5}.green-notice{background:#e4f8ed;color:#0b9c5a}.orange-notice{background:#fff1db;color:#ed9000}
+.notification-list p{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.notification-list p strong{font-size:8px;color:#183452}
+.notification-list p small{font-size:7px;color:#65778c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notification-list time{font-size:7px;color:#71839a;white-space:nowrap}
+.reference-quick-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px}
+.reference-quick-links button{min-height:75px;border:1px solid #d7e5f3;border-radius:8px;background:linear-gradient(#f4f9ff,#e8f2ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 1px 3px #143b5c10}
+.reference-quick-links button:hover{background:#e2f2ff;border-color:#8cbde9}
+.reference-quick-links span{font-size:19px;color:#0876d5;font-weight:800}
+.reference-quick-links button:nth-child(2) span{color:#0b9d62}
+.reference-quick-links button:nth-child(3) span{color:#6744c9}
+.reference-quick-links button:nth-child(4) span{color:#f08a00}
+.reference-quick-links button:nth-child(5) span{color:#0876d5}
+.reference-quick-links strong{font-size:8px;line-height:1.2;color:#163654;text-align:center}
+.reference-footer{height:39px;margin:0 -9px;padding:0 3%;background:#062b55;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.reference-footer span{font-size:20px;color:#ffd32e}
+.reference-footer em{font-size:15px;font-style:italic;color:#fff}
+.reference-footer strong{font-size:12px;color:#ffd32e}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1450px){.main{padding:7px 9px 0}.reference-hero{min-height:143px}}
+@media(max-width:1100px){
+ .sidebar{width:125px}.main{margin-left:125px;width:calc(100% - 125px)}
+ .reference-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .reference-two-col{grid-template-columns:1fr}
+ .reference-hero{min-height:125px}
+}
+@media(max-width:750px){
+ .sidebar{width:250px;transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+ .main{width:100%;margin-left:0;padding:7px}
+ .topbar.reference-topbar{height:auto;min-height:42px}
+ .date-chip,.time-chip{display:none}
+ .reference-hero{min-height:115px;background-size:auto 100%;background-position:center}
+ .hero-access{display:none}
+ .reference-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reference-two-col,.lower-row{grid-template-columns:1fr}
+ .reference-footer{margin:0 -7px}.reference-footer em{font-size:11px}.reference-footer strong{font-size:9px}
+}
+@media(max-width:420px){
+ .shortcut{min-height:62px}
+ .attendance-content{justify-content:space-between;gap:5px;padding:6px}
+ .attendance-ring>div{width:65px;height:65px}
+ .attendance-trend{min-width:65px;padding-left:6px}
+ .reference-quick-links{gap:3px;padding:5px}
+ .reference-quick-links button{min-height:67px}
+ .reference-quick-links strong{font-size:7px}
+ .notification-list time{display:none}
+}
 </style>
 </head>
-
-<body>
-
-<div class="mobile-overlay" id="overlay" onclick="closeSidebar()"></div>
-
-<div class="layout">
-
-<aside class="sidebar" id="sidebar">
- <div class="brand">
-  <img src="Image/logo_CLC-removebg-preview.png" class="brand-logo" alt="Cognitive Learning">
-  <div><strong>COGNITIVE LEARNING</strong><small>ADMINISTRATION PORTAL</small></div>
- </div>
-
- <div class="nav-label">MAIN WORKSPACE</div>
- <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
- <button class="nav-link" data-page="teachers"><span class="nav-icon">👨‍🏫</span> Teachers</button>
- <button class="nav-link" data-page="students"><span class="nav-icon">🎓</span> Students</button>
- <button class="nav-link" data-page="applications"><span class="nav-icon">📋</span> Teacher Applications <span class="nav-count" id="pendingCount">2</span></button>
- <button class="nav-link" data-page="classes"><span class="nav-icon">📚</span> Classes & Timetable</button>
- <button class="nav-link" data-page="attendance"><span class="nav-icon">📅</span> Student Attendance</button>
- <button class="nav-link" data-page="teacherAttendance"><span class="nav-icon">🕘</span> Teacher Attendance</button>
-
- <div class="nav-label">ACADEMIC MANAGEMENT</div>
- <button class="nav-link" data-page="subjects"><span class="nav-icon">📖</span> Subjects & Grades</button>
-
- <div class="nav-label">FINANCE & OFFICE</div>
- <button class="nav-link" data-page="finance"><span class="nav-icon">🧾</span> Fee Management</button>
- <button class="nav-link" data-page="expenses"><span class="nav-icon">💳</span> Expenses</button>
- <button class="nav-link" data-page="office"><span class="nav-icon">🏢</span> Office Management</button>
-
- <div class="nav-label">SYSTEM</div>
- <button class="nav-link" data-page="settings"><span class="nav-icon">⚙️</span> Settings</button>
-
- <div class="sidebar-bottom">
-  <a href="./index.html" class="nav-link website-link">
-   <span class="nav-icon">🌐</span> Visit Main Website ↗
-  </a>
- </div>
-
- <div class="sidebar-footer">
-  Cognitive Learning Centre<br>
-  Administration Workspace<br>
-  © <span id="sideYear"></span> All rights reserved.
- </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
- <div class="top-left">
-  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-  <div>
-   <div class="breadcrumb">Cognitive Learning / Administration</div>
-   <h1 id="pageTitle">Dashboard Overview</h1>
-  </div>
- </div>
-
- <div class="top-actions">
-  <div class="search-wrap"><span>⌕</span><input type="search" id="globalSearch" placeholder="Search records..."></div>
-  <div class="date-chip" id="currentDate">Loading...</div>
-  <div class="admin-chip">
-   <span class="avatar" id="adminAvatar">A</span>
-   <span class="admin-name" id="adminName">Administrator</span>
-  </div>
-  <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
- </div>
-</header>
-
-<!-- DASHBOARD -->
-<section class="page-section active" id="dashboard">
- <div class="welcome">
-  <div class="welcome-content">
-   <h2 id="welcomeHeading">Welcome to <span>Cognitive Learning!</span></h2>
-   <p>Manage your teachers, students, academic activities, attendance, finances and institute operations from one central administration workspace.</p>
-   <span class="welcome-tag">● INSTITUTE MANAGEMENT SYSTEM</span>
-  </div>
-  <div class="welcome-date">TODAY'S DATE<strong id="welcomeDate">--</strong>Cognitive Learning Centre</div>
- </div>
-
- <div class="section-heading">
-  <div><h2>Institute Overview</h2><p>Monitor your institute's performance and activities</p></div>
-  <span class="status status-active">● Dashboard Active</span>
- </div>
-
- <div class="stats">
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Students</span><span class="stat-icon ic-blue">🎓</span></div><div class="stat-value" id="totalStudents">248</div><div class="stat-note">Registered students</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Teachers</span><span class="stat-icon ic-green">👨‍🏫</span></div><div class="stat-value" id="totalTeachers">18</div><div class="stat-note">Approved teachers</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Active Classes</span><span class="stat-icon ic-orange">📚</span></div><div class="stat-value" id="totalClasses">24</div><div class="stat-note">Scheduled classes</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Pending Applications</span><span class="stat-icon ic-purple">📋</span></div><div class="stat-value" id="totalPending">2</div><div class="stat-note">Require review</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Present Today</span><span class="stat-icon ic-green">✓</span></div><div class="stat-value">92%</div><div class="stat-note">Student attendance · Demo</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Monthly Collection</span><span class="stat-icon ic-cyan">💰</span></div><div class="stat-value">485K</div><div class="stat-note">Illustrative Rs. amount</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Monthly Expenses</span><span class="stat-icon ic-red">💳</span></div><div class="stat-value">82K</div><div class="stat-note">Illustrative Rs. amount</div></div>
-  <div class="stat-card"><div class="stat-top"><span class="stat-label">Subjects</span><span class="stat-icon ic-purple">📖</span></div><div class="stat-value">12</div><div class="stat-note">Academic subjects</div></div>
- </div>
-
- <div class="grid-2">
-  <div class="panel">
-   <div class="panel-head"><h3>Institute Performance</h3><small>Monthly overview · Demo data</small></div>
-   <div class="chart-area">
-    <div class="chart-col"><div class="chart-bar" style="height:42%"></div><small>Jan</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:55%"></div><small>Feb</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:48%"></div><small>Mar</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:68%"></div><small>Apr</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:62%"></div><small>May</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:82%"></div><small>Jun</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:74%"></div><small>Jul</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:92%"></div><small>Aug</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:85%"></div><small>Sep</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:96%"></div><small>Oct</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:80%"></div><small>Nov</small></div>
-    <div class="chart-col"><div class="chart-bar" style="height:100%"></div><small>Dec</small></div>
-   </div>
-   <div class="chart-legend"><span class="legend-dot"></span> Monthly activity index</div>
-  </div>
-  <div class="panel">
-   <div class="panel-head"><h3>Attendance Overview</h3><small>This month · Demo data</small></div>
-   <div class="progress-row"><div class="progress-info"><strong>Present</strong><span>92%</span></div><div class="progress-track"><div class="progress-fill" style="width:92%"></div></div></div>
-   <div class="progress-row"><div class="progress-info"><strong>Absent</strong><span>5%</span></div><div class="progress-track"><div class="progress-fill" style="width:5%;background:#E34D59"></div></div></div>
-   <div class="progress-row"><div class="progress-info"><strong>On Leave</strong><span>3%</span></div><div class="progress-track"><div class="progress-fill" style="width:3%;background:#8264D8"></div></div></div>
-   <div class="notice info"><strong>Attendance Monitoring</strong><p>Review daily attendance for students and teachers through the attendance management sections.</p></div>
-  </div>
- </div>
-
- <div class="section-heading"><div><h2>Quick Access</h2><p>Frequently used administration tools</p></div></div>
- <div class="quick-grid">
-  <a class="quick-link" href="#" onclick="showPage('teachers');return false"><span class="quick-icon">👨‍🏫</span><span><strong>Teachers</strong><small>Manage teachers</small></span></a>
-  <a class="quick-link" href="#" onclick="showPage('students');return false"><span class="quick-icon">🎓</span><span><strong>Students</strong><small>Student records</small></span></a>
-  <a class="quick-link" href="#" onclick="showPage('applications');return false"><span class="quick-icon">📋</span><span><strong>Approvals</strong><small>Review applications</small></span></a>
-  <a class="quick-link" href="#" onclick="showPage('classes');return false"><span class="quick-icon">📚</span><span><strong>Classes</strong><small>Manage schedules</small></span></a>
-  <a class="quick-link" href="#" onclick="showPage('attendance');return false"><span class="quick-icon">📅</span><span><strong>Attendance</strong><small>Student records</small></span></a>
-  <a class="quick-link" href="#" onclick="showPage('finance');return false"><span class="quick-icon">🧾</span><span><strong>Fee Management</strong><small>Fee bills and reports</small></span></a>
- </div>
-
- <div class="section-heading"><div><h2>Recent Teacher Applications</h2><p>Latest submitted applications · Demo records</p></div><button class="btn btn-light" onclick="showPage('applications')">View All ↗</button></div>
- <div class="panel"><div class="table-wrap"><table><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="recentApplications">
-  <tr><td><div class="person"><span class="person-avatar">SR</span><span><strong>Sarah Raza</strong><small>sarah@example.com</small></span></div></td><td>Mathematics</td><td>Today</td><td><span class="status status-pending">Pending</span></td><td><button class="btn btn-light btn-small" onclick="showPage('applications')">Review</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">AK</span><span><strong>Ahmed Khan</strong><small>ahmed@example.com</small></span></div></td><td>Physics</td><td>Yesterday</td><td><span class="status status-pending">Pending</span></td><td><button class="btn btn-light btn-small" onclick="showPage('applications')">Review</button></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- TEACHERS -->
-<section class="page-section" id="teachers">
- <div class="section-heading"><div><h2>Teacher Management</h2><p>Manage registered teachers and their information</p></div><button class="btn btn-primary" onclick="openModal('Add Teacher','teacher')">＋ Add Teacher</button></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Total Teachers</span><div class="stat-value">18</div></div>
-  <div class="stat-card"><span class="stat-label">Active Teachers</span><div class="stat-value">16</div></div>
-  <div class="stat-card"><span class="stat-label">Pending</span><div class="stat-value">2</div></div>
-  <div class="stat-card"><span class="stat-label">Subjects Covered</span><div class="stat-value">12</div></div>
- </div>
- <div class="panel"><div class="toolbar"><input class="field table-search" data-table="teacherTable" placeholder="Search teacher or subject..."><select class="field" onchange="filterStatus('teacherTable',this.value)"><option value="">All Statuses</option><option>Active</option><option>Pending</option><option>Rejected</option></select></div>
- <div class="table-wrap"><table id="teacherTable"><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>CONTACT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>
-  <tr><td><div class="person"><span class="person-avatar">AJ</span><span><strong>Sir Ahemad Javed</strong><small>Mathematics</small></span></div></td><td>Mathematics, Physics</td><td>0300-0000001</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile API to view full details.')">View</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">SR</span><span><strong>Sir Shariq Rafiq</strong><small>Science</small></span></div></td><td>Physics, Chemistry</td><td>0300-0000002</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile API to view full details.')">View</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">BE</span><span><strong>Sir Behroz Esshani</strong><small>Chemistry</small></span></div></td><td>Chemistry</td><td>0300-0000003</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile API to view full details.')">View</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">FA</span><span><strong>Sir Faheem Ahemad</strong><small>Languages</small></span></div></td><td>Urdu</td><td>0300-0000004</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect teacher profile API to view full details.')">View</button></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- STUDENTS -->
-<section class="page-section" id="students">
- <div class="section-heading"><div><h2>Student Management</h2><p>Student registrations and academic records</p></div><button class="btn btn-primary" onclick="openModal('Add Student','student')">＋ Add Student</button></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Total Students</span><div class="stat-value">248</div></div>
-  <div class="stat-card"><span class="stat-label">Regular Candidates</span><div class="stat-value">196</div></div>
-  <div class="stat-card"><span class="stat-label">Private Candidates</span><div class="stat-value">52</div></div>
-  <div class="stat-card"><span class="stat-label">Grades</span><div class="stat-value">4</div></div>
- </div>
- <div class="panel"><div class="toolbar"><input class="field table-search" data-table="studentTable" placeholder="Search student, grade or email..."><select class="field" onchange="filterStatus('studentTable',this.value)"><option value="">All Statuses</option><option>Active</option><option>Pending</option></select></div>
- <div class="table-wrap"><table id="studentTable"><thead><tr><th>STUDENT</th><th>GRADE</th><th>CANDIDATE</th><th>SUBJECTS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>
-  <tr><td><div class="person"><span class="person-avatar">AM</span><span><strong>Ali Muhammad</strong><small>ali@example.com</small></span></div></td><td>Cambridge IGCSE</td><td>Regular</td><td>Mathematics, Physics</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect student profile API to view full details.')">View</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">ZA</span><span><strong>Zara Ahmed</strong><small>zara@example.com</small></span></div></td><td>O/Level</td><td>Regular</td><td>Chemistry, Urdu</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect student profile API to view full details.')">View</button></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">HK</span><span><strong>Hassan Khan</strong><small>hassan@example.com</small></span></div></td><td>AS/Levels</td><td>Private</td><td>Mathematics</td><td><span class="status status-active">Active</span></td><td><button class="btn btn-light btn-small" onclick="toast('Connect student profile API to view full details.')">View</button></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- APPLICATIONS -->
-<section class="page-section" id="applications">
- <div class="section-heading"><div><h2>Teacher Applications</h2><p>Review and process teacher registration requests</p></div></div>
- <div class="panel"><div class="toolbar"><input class="field table-search" data-table="applicationTable" placeholder="Search applications..."><span class="filter-count">Application review workspace · Demo records</span></div>
- <div class="table-wrap"><table id="applicationTable"><thead><tr><th>APPLICANT</th><th>SUBJECT</th><th>QUALIFICATION</th><th>SUBMITTED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>
-  <tr><td><div class="person"><span class="person-avatar">SR</span><span><strong>Sarah Raza</strong><small>sarah@example.com</small></span></div></td><td>Mathematics</td><td>MSc Mathematics</td><td>Today</td><td><span class="status status-pending">Pending</span></td><td><div class="table-actions"><button class="btn btn-success btn-small" onclick="decideApplication(this,'Approved')">Approve</button><button class="btn btn-danger btn-small" onclick="decideApplication(this,'Rejected')">Reject</button></div></td></tr>
-  <tr><td><div class="person"><span class="person-avatar">AK</span><span><strong>Ahmed Khan</strong><small>ahmed@example.com</small></span></div></td><td>Physics</td><td>MPhil Physics</td><td>Yesterday</td><td><span class="status status-pending">Pending</span></td><td><div class="table-actions"><button class="btn btn-success btn-small" onclick="decideApplication(this,'Approved')">Approve</button><button class="btn btn-danger btn-small" onclick="decideApplication(this,'Rejected')">Reject</button></div></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- CLASSES -->
-<section class="page-section" id="classes">
- <div class="section-heading"><div><h2>Classes & Timetable</h2><p>Manage academic classes and teacher schedules</p></div><button class="btn btn-primary" onclick="openModal('Add Class','class')">＋ Add Class</button></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Total Classes</span><div class="stat-value">24</div></div>
-  <div class="stat-card"><span class="stat-label">Scheduled Today</span><div class="stat-value">8</div></div>
-  <div class="stat-card"><span class="stat-label">Teachers Assigned</span><div class="stat-value">16</div></div>
-  <div class="stat-card"><span class="stat-label">Subjects</span><div class="stat-value">12</div></div>
- </div>
- <div class="panel"><div class="toolbar"><input class="field table-search" data-table="classTable" placeholder="Search subject, teacher or grade..."></div>
- <div class="table-wrap"><table id="classTable"><thead><tr><th>SUBJECT</th><th>GRADE</th><th>TEACHER</th><th>DAYS</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>
-  <tr><td>Mathematics</td><td>IGCSE</td><td>Sir Ahemad Javed</td><td>Mon / Tue / Thu</td><td>6:00–7:00 PM</td><td><span class="status status-active">Active</span></td></tr>
-  <tr><td>Physics</td><td>IGCSE</td><td>Sir Shariq Rafiq</td><td>Wed / Fri</td><td>6:00–7:00 PM</td><td><span class="status status-active">Active</span></td></tr>
-  <tr><td>Chemistry</td><td>IGCSE</td><td>Sir Behroz Esshani</td><td>Saturday</td><td>12:00–2:00 PM</td><td><span class="status status-active">Active</span></td></tr>
-  <tr><td>Urdu</td><td>O/Level</td><td>Sir Faheem Ahemad</td><td>Fri / Sat</td><td>6:00–7:00 PM</td><td><span class="status status-active">Active</span></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- STUDENT ATTENDANCE -->
-<section class="page-section" id="attendance">
- <div class="section-heading"><div><h2>Student Attendance</h2><p>Monitor daily student attendance records</p></div><button class="btn btn-primary" onclick="openModal('Record Student Attendance','attendance')">＋ Record Attendance</button></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Present</span><div class="stat-value">228</div></div>
-  <div class="stat-card"><span class="stat-label">Absent</span><div class="stat-value">12</div></div>
-  <div class="stat-card"><span class="stat-label">On Leave</span><div class="stat-value">8</div></div>
-  <div class="stat-card"><span class="stat-label">Attendance Rate</span><div class="stat-value">92%</div></div>
- </div>
- <div class="panel"><div class="toolbar"><input class="field" type="date" id="attendanceDate"><input class="field table-search" data-table="attendanceTable" placeholder="Search student or subject..."></div>
- <div class="table-wrap"><table id="attendanceTable"><thead><tr><th>STUDENT</th><th>SUBJECT</th><th>TEACHER</th><th>DATE</th><th>STATUS</th></tr></thead><tbody>
-  <tr><td>Ali Muhammad</td><td>Mathematics</td><td>Sir Ahemad Javed</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
-  <tr><td>Zara Ahmed</td><td>Chemistry</td><td>Sir Behroz Esshani</td><td>Today</td><td><span class="status status-absent">Absent</span></td></tr>
-  <tr><td>Hassan Khan</td><td>Physics</td><td>Sir Shariq Rafiq</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- TEACHER ATTENDANCE -->
-<section class="page-section" id="teacherAttendance">
- <div class="section-heading"><div><h2>Teacher Attendance</h2><p>Review teacher attendance and availability</p></div><button class="btn btn-primary" onclick="openModal('Record Teacher Attendance','teacherAttendance')">＋ Record Attendance</button></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Present Teachers</span><div class="stat-value">15</div></div>
-  <div class="stat-card"><span class="stat-label">Absent Teachers</span><div class="stat-value">1</div></div>
-  <div class="stat-card"><span class="stat-label">On Leave</span><div class="stat-value">2</div></div>
-  <div class="stat-card"><span class="stat-label">Attendance Rate</span><div class="stat-value">94%</div></div>
- </div>
- <div class="panel"><div class="toolbar"><input class="field" type="date" id="teacherAttendanceDate"><input class="field table-search" data-table="teacherAttendanceTable" placeholder="Search teacher..."></div>
- <div class="table-wrap"><table id="teacherAttendanceTable"><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>DATE</th><th>STATUS</th></tr></thead><tbody>
-  <tr><td>Sir Ahemad Javed</td><td>Mathematics</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
-  <tr><td>Sir Shariq Rafiq</td><td>Physics</td><td>Today</td><td><span class="status status-present">Present</span></td></tr>
-  <tr><td>Sir Behroz Esshani</td><td>Chemistry</td><td>Today</td><td><span class="status status-leave">On Leave</span></td></tr>
- </tbody></table></div></div>
-</section>
-
-<!-- SUBJECTS -->
-<section class="page-section" id="subjects">
- <div class="section-heading"><div><h2>Subjects & Grades</h2><p>Academic subjects and grade categories</p></div><button class="btn btn-primary" onclick="openModal('Add Subject','subject')">＋ Add Subject</button></div>
- <div class="grid-3">
-  <div class="panel"><span class="stat-icon ic-blue">📘</span><h3 style="margin:8px 0 5px">Cambridge IGCSE</h3><p style="font-size:9px;color:var(--muted)">Mathematics, Physics, Chemistry, Computer Science, Urdu</p></div>
-  <div class="panel"><span class="stat-icon ic-cyan">📗</span><h3 style="margin:8px 0 5px">O/Level</h3><p style="font-size:9px;color:var(--muted)">Core and elective subjects</p></div>
-  <div class="panel"><span class="stat-icon ic-purple">📙</span><h3 style="margin:8px 0 5px">AS/Levels</h3><p style="font-size:9px;color:var(--muted)">Advanced subsidiary level subjects</p></div>
-  <div class="panel"><span class="stat-icon ic-orange">📕</span><h3 style="margin:8px 0 5px">A2/Level</h3><p style="font-size:9px;color:var(--muted)">Advanced level subjects</p></div>
- </div>
-</section>
-
-<!-- FINANCE -->
-<section class="page-section" id="finance">
- <div class="section-heading"><div><h2>Fee Management</h2><p>Fee bills, collections and financial reports</p></div></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Monthly Collection</span><div class="stat-value">485K</div></div>
-  <div class="stat-card"><span class="stat-label">Pending Fees</span><div class="stat-value">72K</div></div>
-  <div class="stat-card"><span class="stat-label">Paid Bills</span><div class="stat-value">186</div></div>
-  <div class="stat-card"><span class="stat-label">Unpaid Bills</span><div class="stat-value">32</div></div>
- </div>
- <div class="section-heading"><div><h2>Finance Tools</h2><p>Open your existing finance webpages</p></div></div>
- <div class="quick-grid">
-  <a class="quick-link" href="./Fee Vocher.html"><span class="quick-icon">🧾</span><span><strong>Fee Vocher </strong><small>Create or view fee bills</small></span></a>
-  <a class="quick-link" href="./Fee Receiving Slip.html"><span class="quick-icon">📊</span><span><strong>Fee Slip</strong><small>Review fee reports</small></span></a>
- </div>
- <div class="notice warning"><strong>Financial data</strong><p>These figures are illustrative placeholders. Connect your actual fee and payment APIs before using them for accounting.</p></div>
-</section>
-
-<!-- EXPENSES -->
-<section class="page-section" id="expenses">
- <div class="section-heading"><div><h2>Expense Management</h2><p>Monitor institute operating expenses</p></div></div>
- <div class="stats">
-  <div class="stat-card"><span class="stat-label">Monthly Expenses</span><div class="stat-value">82K</div></div>
-  <div class="stat-card"><span class="stat-label">Expense Entries</span><div class="stat-value">36</div></div>
- </div>
- <div class="section-heading"><div><h2>Expense Tools</h2><p>Manage daily expense records and reports</p></div></div>
- <div class="quick-grid">
-  <a class="quick-link" href="./Daily Expense Entry.html"><span class="quick-icon">💳</span><span><strong>Daily Expense Entry</strong><small>Record daily expenses</small></span></a>
-  <a class="quick-link" href="./Expense Report.html"><span class="quick-icon">📈</span><span><strong>Expense Report</strong><small>View expense reports</small></span></a>
- </div>
-</section>
-
-<!-- OFFICE -->
-<section class="page-section" id="office">
- <div class="section-heading"><div><h2>Office Management</h2><p>Administrative office operations</p></div></div>
- <div class="panel">
-  <div class="quick-link" style="border:0;padding:0"><span class="quick-icon">🏢</span><span><strong>Office Workspace</strong><small>Open your office management page</small></span></div>
-  <a class="btn btn-primary" style="margin-top:12px" href="./office.html">Open Office Management ↗</a>
- </div>
-</section>
-
-<!-- SETTINGS -->
-<section class="page-section" id="settings">
- <div class="section-heading"><div><h2>Dashboard Settings</h2><p>Administrator account and system information</p></div></div>
- <div class="grid-2">
-  <div class="panel">
-   <div class="panel-head"><h3>Administrator Profile</h3></div>
-   <div class="form-group"><label>Administrator Name</label><input class="field" id="settingName" style="width:100%" value="Administrator"></div>
-   <div class="form-group"><label>Email Address</label><input class="field" id="settingEmail" style="width:100%" type="email" placeholder="admin@example.com"></div>
-   <button class="btn btn-primary" onclick="saveProfile()">Save Display Profile</button>
-  </div>
-  <div class="panel">
-   <div class="panel-head"><h3>System Information</h3></div>
-   <div class="notice info"><strong>Application</strong><p>Cognitive Learning Administration Portal</p></div>
-   <div class="notice"><strong>Frontend</strong><p>HTML, CSS and JavaScript</p></div>
-   <div class="notice"><strong>Backend</strong><p>Vercel Serverless + Aiven MySQL</p></div>
-   <div class="notice warning"><strong>Security</strong><p>Protect administrator APIs with server-side authentication and authorization.</p></div>
-  </div>
- </div>
-</section>
-
-<footer class="footer">
- <span>© <span id="year"></span> Cognitive Learning Centre. All rights reserved.</span>
- <span>Administration Portal · Institute Management System</span>
-</footer>
-</main>
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
- <div class="modal">
-  <div class="modal-head"><h3 id="modalTitle">Add Record</h3><button class="close-btn" onclick="closeModal()">×</button></div>
-  <form id="recordForm">
-   <div id="modalFields"></div>
-   <div class="modal-actions">
-    <button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button>
-    <button type="submit" class="btn btn-primary">Save Record</button>
-   </div>
-  </form>
- </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-"use strict";
-
-/* ==========================================================
-   COGNITIVE LEARNING ADMIN PORTAL
-   HOMEPAGE SESSION CONNECTION
-========================================================== */
-
-const CONFIG = {
- homepage: "./index.html",
- sessionKey: "CLC_USER_SESSION",
- checkSession: true,
- backendURL: "https://cognitive-learning-backend.vercel.app"
-};
-
-const PAGE_TITLES = {
- dashboard:"Dashboard Overview",
- teachers:"Teacher Management",
- students:"Student Management",
- applications:"Teacher Applications",
- classes:"Classes & Timetable",
- attendance:"Student Attendance",
- teacherAttendance:"Teacher Attendance",
- subjects:"Subjects & Grades",
- finance:"Fee Management",
- expenses:"Expense Management",
- office:"Office Management",
- settings:"Dashboard Settings"
-};
-
-const sidebar=document.getElementById("sidebar");
-const overlay=document.getElementById("overlay");
-
-let activeModalType="";
-let toastTimer;
-
-/* ==========================================================
-   ADMIN SESSION — SAME SESSION CREATED BY index.html
-========================================================== */
-
-function getAdminUser(){
- try{
-  const rawSession=sessionStorage.getItem(CONFIG.sessionKey);
-  if(!rawSession)return null;
-
-  const user=JSON.parse(rawSession);
-
-  if(!user || typeof user!=="object")return null;
-
-  return user;
- }catch(error){
-  console.error("Admin session error:",error);
-  return null;
- }
-
-}
-
-function protectDashboard(){
- if(!CONFIG.checkSession)return true;
-
- const user=getAdminUser();
-
- if(!user || user.role!=="admin"){
-  alert("Administrator login is required. Please log in from the homepage.");
-  sessionStorage.removeItem(CONFIG.sessionKey);
-  window.location.replace(CONFIG.homepage);
-  return false;
- }
-
- return true;
-}
-
-/* ==========================================================
-   ADMIN PROFILE DISPLAY
-========================================================== */
-
-function displayAdmin(){
- const user=getAdminUser();
- if(!user)return;
-
- const name=user.name||"Administrator";
- const email=user.email||"";
-
- document.getElementById("adminName").textContent=name;
- document.getElementById("adminAvatar").textContent=name.charAt(0).toUpperCase();
-
- document.getElementById("welcomeHeading").innerHTML=
-  "Welcome back, <span>"+escapeHTML(name)+"!</span>";
-
- document.getElementById("settingName").value=name;
- document.getElementById("settingEmail").value=email;
-}
-
-/* ==========================================================
-   DATE AND TIME
-========================================================== */
-
-function updateDate(){
- const now=new Date();
-
- document.getElementById("currentDate").textContent=
-  now.toLocaleDateString("en-PK",{
-   weekday:"short",day:"numeric",month:"short",year:"numeric"
-  });
-
- document.getElementById("welcomeDate").textContent=
-  now.toLocaleDateString("en-PK",{
-   day:"numeric",month:"short",year:"numeric"
-  });
-
- document.getElementById("year").textContent=now.getFullYear();
- document.getElementById("sideYear").textContent=now.getFullYear();
-
- const today=[
-  now.getFullYear(),
-  String(now.getMonth()+1).padStart(2,"0"),
-  String(now.getDate()).padStart(2,"0")
- ].join("-");
-
- document.getElementById("attendanceDate").value=today;
- document.getElementById("teacherAttendanceDate").value=today;
-}
-
-/* ==========================================================
-   NAVIGATION
-========================================================== */
-
-function showPage(page){
- const target=document.getElementById(page);
- if(!target)return;
-
- document.querySelectorAll(".page-section").forEach(section=>{
-  section.classList.remove("active");
- });
-
- target.classList.add("active");
-
- document.querySelectorAll(".nav-link[data-page]").forEach(link=>{
-  link.classList.toggle("active",link.dataset.page===page);
- });
-
- document.getElementById("pageTitle").textContent=
-  PAGE_TITLES[page]||"Admin Dashboard";
-
- document.getElementById("globalSearch").value="";
- applySearch("",true);
-
- closeSidebar();
-
- window.scrollTo({top:0,behavior:"auto"});
-}
-
-document.querySelectorAll(".nav-link[data-page]").forEach(link=>{
- link.addEventListener("click",()=>{
-  showPage(link.dataset.page);
- });
-});
-
-/* ==========================================================
-   MOBILE SIDEBAR
-========================================================== */
-
-function toggleSidebar(){
- sidebar.classList.toggle("open");
- overlay.classList.toggle("show");
-}
-
-function closeSidebar(){
- sidebar.classList.remove("open");
- overlay.classList.remove("show");
-}
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  closeSidebar();
-  closeModal();
- }
-});
-
-/* ==========================================================
-   TOAST
-========================================================== */
-
-function toast(message){
- const element=document.getElementById("toast");
-
- element.textContent=message;
- element.classList.add("show");
-
- clearTimeout(toastTimer);
-
- toastTimer=setTimeout(()=>{
-  element.classList.remove("show");
- },3000);
-}
-
-/* ==========================================================
-   SAFE HTML
-========================================================== */
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
-}
-
-/* ==========================================================
-   TABLE SEARCH
-========================================================== */
-
-function applySearch(query,reset=false){
- const activeSection=document.querySelector(".page-section.active");
- if(!activeSection)return;
-
- activeSection.querySelectorAll(".table-search").forEach(input=>{
-  if(reset)input.value="";
-
-  const table=document.getElementById(input.dataset.table);
-  if(!table)return;
-
-  const searchText=reset?"":query.toLowerCase();
-
-  table.querySelectorAll("tbody tr").forEach(row=>{
-   row.style.display=
-    row.innerText.toLowerCase().includes(searchText)?"":"none";
-  });
- });
-}
-
-document.querySelectorAll(".table-search").forEach(input=>{
- input.addEventListener("input",()=>{
-  const table=document.getElementById(input.dataset.table);
-  if(!table)return;
-
-  const query=input.value.toLowerCase();
-
-  table.querySelectorAll("tbody tr").forEach(row=>{
-   row.style.display=
-    row.innerText.toLowerCase().includes(query)?"":"none";
-  });
- });
-});
-
-document.getElementById("globalSearch").addEventListener("input",function(){
- applySearch(this.value);
-});
-
-/* ==========================================================
-   STATUS FILTER
-========================================================== */
-
-function filterStatus(tableId,status){
- const table=document.getElementById(tableId);
- if(!table)return;
-
- const searchInput=document.querySelector(
-  '.table-search[data-table="'+tableId+'"]'
- );
-
- const query=searchInput?searchInput.value.toLowerCase():"";
-
- table.querySelectorAll("tbody tr").forEach(row=>{
-  const text=row.innerText.toLowerCase();
-
-  const matchesStatus=!status||text.includes(status.toLowerCase());
-  const matchesSearch=text.includes(query);
-
-  row.style.display=matchesStatus&&matchesSearch?"":"none";
- });
-}
-
-/* ==========================================================
-   TEACHER APPLICATION APPROVAL
-   DEMO ONLY — NOT SAVED TO DATABASE
-========================================================== */
-
-function decideApplication(button,decision){
- const confirmed=confirm(
-  "Are you sure you want to "+decision.toLowerCase()+" this application?"
- );
-
- if(!confirmed)return;
-
- const row=button.closest("tr");
- const statusCell=row.querySelector(".status");
-
- statusCell.className="status "+
-  (decision==="Approved"?"status-approved":"status-rejected");
-
- statusCell.textContent=decision;
-
- row.querySelector(".table-actions").innerHTML=
-  '<span class="status '+
-  (decision==="Approved"?"status-approved":"status-rejected")+
-  '">'+decision+'</span>';
-
- updatePendingCount();
-
- toast("Demo application marked as "+decision+". Database has not been updated.");
-}
-
-function updatePendingCount(){
- const count=document.querySelectorAll(
-  "#applicationTable .status-pending"
- ).length;
-
- document.getElementById("pendingCount").textContent=count;
- document.getElementById("totalPending").textContent=count;
-}
-
-/* ==========================================================
-   MODAL FORM CONFIGURATION
-========================================================== */
-
-const FORM_FIELDS={
- teacher:[
-  ["Teacher Name","text","teacherName"],
-  ["Email Address","email","teacherEmail"],
-  ["Contact Number","tel","teacherPhone"],
-  ["Subject","text","teacherSubject"]
- ],
- student:[
-  ["Student Name","text","studentName"],
-  ["Email Address","email","studentEmail"],
-  ["Grade","select","studentGrade",["Cambridge IGCSE","O/Level","AS/Levels","A2/Level"]],
-  ["Candidate Type","select","candidate",["Regular","Private"]]
- ],
- class:[
-  ["Subject","text","classSubject"],
-  ["Grade","select","classGrade",["Cambridge IGCSE","O/Level","AS/Levels","A2/Level"]],
-  ["Teacher Name","text","classTeacher"],
-  ["Class Days","text","classDays"],
-  ["Class Time","text","classTime"]
- ],
- subject:[
-  ["Subject Name","text","subjectName"],
-  ["Grade","select","subjectGrade",["Cambridge IGCSE","O/Level","AS/Levels","A2/Level"]]
- ],
- attendance:[
-  ["Student Name","text","attendanceStudent"],
-  ["Subject","text","attendanceSubject"],
-  ["Attendance Status","select","attendanceStatus",["Present","Absent","On Leave"]]
- ],
- teacherAttendance:[
-  ["Teacher Name","text","attendanceTeacher"],
-  ["Attendance Status","select","teacherStatus",["Present","Absent","On Leave"]]
- ]
-};
-
-function openModal(title,type){
- activeModalType=type;
-
- document.getElementById("modalTitle").textContent=title;
-
- const fields=FORM_FIELDS[type]||[];
- const container=document.getElementById("modalFields");
-
- container.innerHTML=fields.map(field=>{
-  const [label,inputType,name,options]=field;
-  let input="";
-
-  if(inputType==="select"){
-   input='<select class="field" name="'+name+'" required>'+
-    '<option value="">Select '+escapeHTML(label)+'</option>'+
-    options.map(option=>
-     '<option value="'+escapeHTML(option)+'">'+escapeHTML(option)+'</option>'
-    ).join("")+
-    '</select>';
-  }else{
-   input='<input class="field" name="'+name+
-    '" type="'+inputType+
-    '" required placeholder="Enter '+escapeHTML(label)+'">';
-  }
-
-  return '<div class="form-group">'+
-   '<label>'+escapeHTML(label)+'</label>'+
-   input+
-   '</div>';
- }).join("");
-
- document.getElementById("modalOverlay").classList.add("show");
-}
-
-function closeModal(){
- document.getElementById("modalOverlay").classList.remove("show");
-}
-
-function closeModalOutside(event){
- if(event.target.id==="modalOverlay")closeModal();
-}
-
-document.getElementById("recordForm").addEventListener("submit",function(event){
- event.preventDefault();
-
- const formData=Object.fromEntries(new FormData(this).entries());
-
- console.log("Dashboard record (demo):",activeModalType,formData);
-
- closeModal();
- this.reset();
-
- toast("Form captured in demo mode. Connect the relevant API to save this record.");
-});
-
-/* ==========================================================
-   ADMIN PROFILE
-========================================================== */
-
-function saveProfile(){
- const name=document.getElementById("settingName").value.trim();
- const email=document.getElementById("settingEmail").value.trim();
-
- if(!name){
-  toast("Please enter an administrator name.");
-  return;
- }
-
- if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  toast("Please enter a valid email address.");
-  return;
- }
-
- document.getElementById("adminName").textContent=name;
- document.getElementById("adminAvatar").textContent=name.charAt(0).toUpperCase();
-
- document.getElementById("welcomeHeading").innerHTML=
-  "Welcome back, <span>"+escapeHTML(name)+"!</span>";
-
- const user=getAdminUser();
-
- if(user){
-  user.name=name;
-  user.email=email;
-
-  sessionStorage.setItem(
-   CONFIG.sessionKey,
-   JSON.stringify(user)
-  );
- }
-
- toast("Display profile updated for this session.");
-}
-
-/* ==========================================================
-   LOGOUT — RETURN TO HOMEPAGE
-========================================================== */
-
-function logoutAdmin(){
- const confirmed=confirm("Are you sure you want to log out?");
-
- if(!confirmed)return;
-
- sessionStorage.removeItem(CONFIG.sessionKey);
-
- // Remove only the admin session.
- // Do not clear unrelated website data.
- window.location.replace(CONFIG.homepage);
-}
-
-/* ==========================================================
-   INITIALIZATION
-========================================================== */
-
-(function initializeDashboard(){
-
- // Verify the session created by the homepage login.
- // Unauthorized visitors are redirected to index.html.
- if(!protectDashboard())return;
-
- updateDate();
- displayAdmin();
- updatePendingCount();
-
- console.log("Cognitive Learning Admin Portal initialized.");
-
-})();
-</script>
-
-</body>
-</html>
