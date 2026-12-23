@@ -1,0 +1,1792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive Learning | Office Fee Form</title>
+
+<style>
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+    --blue: #075985;
+    --cyan: #0891b2;
+    --pale: #eaf8fc;
+    --ink: #142033;
+    --navy: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f1f6fa;
+    color: var(--ink);
+    font: 15px Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   2. SHARED COGNITIVE LEARNING HEADER
+===================================================== */
+
+.site-header {
+    width: 100%;
+    background: linear-gradient(120deg, #0f172a, #155e75);
+    color: white;
+    padding: 17px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* Institute Logo and Name */
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    text-decoration: none;
+    color: white;
+}
+
+.site-brand-logo {
+    width: 57px;
+    height: 57px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.site-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.site-brand-text strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.site-brand-text span {
+    color: #fff;
+}
+
+.site-brand-text small {
+    font-size: 10px;
+    color: #cbd5e1;
+    letter-spacing: 1.5px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   3. SHARED NAVIGATION
+===================================================== */
+
+.primary-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #0891b2;
+    color: white;
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Accessibility */
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 5px;
+    background: white;
+    color: #0f172a;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* =====================================================
+   4. MAIN WRAPPER
+===================================================== */
+
+.wrap {
+    max-width: 1050px;
+    margin: 32px auto;
+    padding: 18px;
+}
+
+/* =====================================================
+   5. OFFICE CARD
+===================================================== */
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 30px #12304a12;
+}
+
+.heading {
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: var(--blue);
+}
+
+.hint {
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+
+/* =====================================================
+   6. OFFICE FORM GRID
+===================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+    color: var(--ink);
+    outline: none;
+    min-width: 0;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, .12);
+}
+
+.field input[readonly] {
+    background: #f4f8fb;
+    color: #334155;
+    cursor: default;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.amount {
+    font-weight: 800;
+    color: var(--blue);
+    font-size: 19px;
+}
+
+/* =====================================================
+   7. ACTION BUTTONS
+===================================================== */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.primary:hover {
+    background: #064769;
+}
+
+.secondary {
+    background: var(--pale);
+    color: var(--blue);
+}
+
+.secondary:hover {
+    background: #d8f0f7;
+}
+
+/* =====================================================
+   8. STATUS MESSAGES
+===================================================== */
+
+.status {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 9px;
+    display: none;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.status.ok {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.err {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =====================================================
+   9. REGISTERED STUDENTS TABLE
+===================================================== */
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 28px;
+    width: 100%;
+}
+
+.table-wrap h2 {
+    font-size: 20px;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 750px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+th {
+    background: var(--pale);
+    color: var(--blue);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* =====================================================
+   10. TABLET RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .site-header {
+        justify-content: center;
+    }
+
+    .site-brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .primary-nav {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =====================================================
+   11. MOBILE RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 16px 12px;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .site-brand {
+        justify-content: flex-start;
+    }
+
+    .site-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-brand-text strong {
+        font-size: 19px;
+    }
+
+    .primary-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 7px;
+    }
+
+    .nav-link {
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .wrap {
+        margin: 18px auto;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .heading {
+        font-size: 21px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+    .table-wrap {
+        margin-top: 22px;
+    }
+
+    table {
+        min-width: 750px;
+    }
+}
+
+/* =====================================================
+   12. EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .site-brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .site-brand-text strong {
+        font-size: 17px;
+    }
+
+    .nav-link {
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+
+    .wrap {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .heading {
+        font-size: 19px;
+    }
+}
+
+/* =====================================================
+   13. PRINT CSS
+===================================================== */
+
+@media print {
+
+    @page {
+        size: auto;
+        margin: 10mm;
+    }
+
+    body {
+        background: white !important;
+        color: black;
+    }
+
+    .site-header,
+    .skip-link,
+    .actions button,
+    #status {
+        display: none !important;
+    }
+
+    .wrap {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-radius: 0;
+        padding: 12px;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        font-size: 9px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+        white-space: normal;
+        font-size: 9px;
+    }
+
+    th {
+        background: #eaf8fc !important;
+        color: #075985 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    input,
+    select {
+        color: black !important;
+        background: white !important;
+        border: 1px solid #ccc !important;
+    }
+
+    .small {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
+<!-- =====================================================
+     SHARED COGNITIVE LEARNING HEADER
+===================================================== -->
+
+<header class="site-header">
+
+    <a href="Admin.html" class="site-brand">
+
+        <img
+            src="Image/logo_CLC-removebg-preview.png"
+            alt="Cognitive Learning Centre Logo"
+            class="site-brand-logo"
+        >
+
+        <div class="site-brand-text">
+
+            <strong>COGNITIVE</strong>
+
+            <strong><span>LEARNING</span></strong>
+
+            <small>ADMINISTRATION WORKSPACE</small>
+
+        </div>
+
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+
+        <a class="nav-link" href="Admin.html">
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="/">
+            New Expense
+        </a>
+
+        <a class="nav-link" href="/report">
+            View Reports
+        </a>
+
+        <a class="nav-link" href="Fee Bill.html">
+            Fee Bill
+        </a>
+
+        <a class="nav-link" href="Fee Bill Report.html">
+            Fee Bill Report
+        </a>
+
+        <a
+            class="nav-link active"
+            href="Office.html"
+            aria-current="page"
+        >
+            Office
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================================
+     MAIN OFFICE PAGE
+===================================================== -->
+
+<main class="wrap" id="main-content">
+
+    <section class="card">
+
+        <h1 class="heading">
+            Student Discount &amp; Fee Form
+        </h1>
+
+        <p class="hint">
+            Choose a registered student. Registration details and
+            total fees are loaded automatically. Only the applied
+            discount is entered manually.
+        </p>
+
+        <!-- OFFICE FORM -->
+
+        <form id="officeForm">
+
+            <div class="grid">
+
+                <!-- STUDENT SELECTION -->
+
+                <div class="field wide">
+
+                    <label for="studentSelect">
+                        Select Registered Student
+                    </label>
+
+                    <select id="studentSelect" required>
+
+                        <option value="">
+                            Loading students…
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- STUDENT NAME -->
+
+                <div class="field">
+
+                    <label for="studentName">
+                        Student Name
+                    </label>
+
+                    <input
+                        id="studentName"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- FATHER NAME -->
+
+                <div class="field">
+
+                    <label for="fatherName">
+                        Father Name
+                    </label>
+
+                    <input
+                        id="fatherName"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- GRADE -->
+
+                <div class="field">
+
+                    <label for="grade">
+                        Grade
+                    </label>
+
+                    <input
+                        id="grade"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- SUBJECTS -->
+
+                <div class="field">
+
+                    <label for="subject">
+                        Subject(s)
+                    </label>
+
+                    <input
+                        id="subject"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- TEACHER -->
+
+                <div class="field wide">
+
+                    <label for="teacher">
+                        Subject Teacher(s)
+                    </label>
+
+                    <input
+                        id="teacher"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- TOTAL FEE -->
+
+                <div class="field">
+
+                    <label for="totalFee">
+                        Total Fees (PKR)
+                    </label>
+
+                    <input
+                        id="totalFee"
+                        class="amount"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- DISCOUNT -->
+
+                <div class="field">
+
+                    <label for="appliedDiscount">
+                        Applied Discount (PKR) — Enter Manually
+                    </label>
+
+                    <input
+                        id="appliedDiscount"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+
+                </div>
+
+                <!-- NET RECEIVABLE -->
+
+                <div class="field wide">
+
+                    <label for="netReceivable">
+                        Net Receivable (PKR)
+                    </label>
+
+                    <input
+                        id="netReceivable"
+                        class="amount"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="actions">
+
+                <button
+                    class="primary"
+                    type="submit"
+                    id="saveBtn"
+                >
+                    Save Office Record
+                </button>
+
+                <button
+                    class="secondary"
+                    type="button"
+                    id="refreshBtn"
+                >
+                    Refresh Students
+                </button>
+
+                <button
+                    class="secondary"
+                    type="button"
+                    onclick="window.print()"
+                >
+                    Print
+                </button>
+
+            </div>
+
+            <!-- STATUS MESSAGE -->
+
+            <div
+                id="status"
+                class="status"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+        <!-- REGISTERED STUDENTS TABLE -->
+
+        <div class="table-wrap">
+
+            <h2>Registered Students</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Father</th>
+                        <th>Grade</th>
+                        <th>Subjects</th>
+                        <th>Total Fee</th>
+                        <th>Discount</th>
+                        <th>Net Receivable</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentsRows">
+
+                    <tr>
+                        <td colspan="8">
+                            Loading…
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="small">
+                Records are stored in the shared Cognitive Learning
+                MySQL database.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     ORIGINAL OFFICE JAVASCRIPT
+===================================================== -->
+
+<script>
+'use strict';
+
+/* =========================================================
+   COGNITIVE LEARNING CENTRE — OFFICE FEE FORM
+   Local Node.js + MySQL
+
+   API routes:
+   GET /api/students
+   PUT /api/office/:id
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const API_BASE_URL = '';
+
+const IGCSE_OLEVEL_FEE = 14000;
+const AS_A2_EDEXCEL_FEE = 18000;
+
+let students = [];
+
+/* -------------------- CURRENCY -------------------- */
+
+function money(value) {
+    const amount = Number(value);
+
+    return 'Rs. ' + (
+        Number.isFinite(amount) ? amount : 0
+    ).toLocaleString('en-PK', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+}
+
+/* -------------------- SAFE FIELD ACCESS -------------------- */
+
+function setValue(id, value) {
+    const field = $(id);
+
+    if (field) {
+        field.value = value ?? '';
+    }
+}
+
+function getValue(id) {
+    const field = $(id);
+
+    return field ? field.value : '';
+}
+
+/* -------------------- STATUS MESSAGES -------------------- */
+
+function showStatus(message, type = 'ok') {
+    const box = $('status');
+
+    if (!box) {
+        console.log(message);
+        return;
+    }
+
+    box.textContent = message;
+    box.className = 'status ' + (
+        type === 'err' ? 'err' : 'ok'
+    );
+}
+
+function clearStatus() {
+    const box = $('status');
+
+    if (!box) return;
+
+    box.className = 'status';
+    box.textContent = '';
+}
+
+/* -------------------- PARSE API DATA -------------------- */
+
+function parseData(value, fallback = []) {
+    if (
+        value === null ||
+        value === undefined ||
+        value === ''
+    ) {
+        return fallback;
+    }
+
+    if (typeof value === 'string') {
+        try {
+            return JSON.parse(value);
+        } catch {
+            return value;
+        }
+    }
+
+    return value;
+}
+
+/* -------------------- STUDENT IDENTIFICATION -------------------- */
+
+function getStudentId(student) {
+    return (
+        student.id ??
+        student.studentId ??
+        student.student_id
+    );
+}
+
+function getStudentName(student) {
+    return (
+        student.studentName ??
+        student.student_name ??
+        student.name ??
+        ''
+    );
+}
+
+function getFatherName(student) {
+    return (
+        student.fatherName ??
+        student.father_name ??
+        ''
+    );
+}
+
+function getStudentGrade(student) {
+    return (
+        student.grade ??
+        student.studentGrade ??
+        student.student_grade ??
+        ''
+    );
+}
+
+/* -------------------- SUBJECTS -------------------- */
+
+function getSubjects(student) {
+    if (!student) return [];
+
+    let value =
+        student.subjects ??
+        student.subject ??
+        student.selectedSubjects ??
+        student.selected_subjects ??
+        [];
+
+    value = parseData(value, []);
+
+    if (Array.isArray(value)) {
+        return value
+            .map(item => {
+                if (typeof item === 'string') {
+                    return item.trim();
+                }
+
+                if (item && typeof item === 'object') {
+                    return String(
+                        item.subject ??
+                        item.subjectName ??
+                        item.subject_name ??
+                        item.name ??
+                        ''
+                    ).trim();
+                }
+
+                return '';
+            })
+            .filter(Boolean);
+    }
+
+    if (typeof value === 'string') {
+        return value
+            .split(',')
+            .map(subject => subject.trim())
+            .filter(Boolean);
+    }
+
+    if (value && typeof value === 'object') {
+        return Object.keys(value);
+    }
+
+    return [];
+}
+
+/* -------------------- GRADE-BASED FEE -------------------- */
+
+function normalizeGrade(value) {
+    return String(value ?? '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+}
+
+function getFeePerSubject(gradeValue) {
+    const grade = normalizeGrade(gradeValue);
+
+    // IGCSE / O Level = Rs. 14,000 per subject.
+    if (
+        grade.includes('igcse') ||
+        grade.includes('olevel')
+    ) {
+        return IGCSE_OLEVEL_FEE;
+    }
+
+    // AS / A2 / A Level / Edexcel = Rs. 18,000 per subject.
+    if (
+        grade === 'as' ||
+        grade === 'a2' ||
+        grade.includes('aslevel') ||
+        grade.includes('a2level') ||
+        grade.includes('alevel') ||
+        grade.includes('edexcel') ||
+        grade.includes('cambridgeas') ||
+        grade.includes('cambridgea2')
+    ) {
+        return AS_A2_EDEXCEL_FEE;
+    }
+
+    console.warn(
+        'Grade not recognised for fee calculation:',
+        gradeValue
+    );
+
+    return 0;
+}
+
+/* -------------------- TOTAL FEE CALCULATION -------------------- */
+
+function getTotalFee(student) {
+    if (!student) return 0;
+
+    const subjects = getSubjects(student);
+    const grade = getStudentGrade(student);
+    const feePerSubject = getFeePerSubject(grade);
+
+    const total = subjects.length * feePerSubject;
+
+    console.log('CLC Office Fee Calculation:', {
+        student: getStudentName(student),
+        grade: grade,
+        subjects: subjects,
+        subjectCount: subjects.length,
+        feePerSubject: feePerSubject,
+        totalFee: total
+    });
+
+    return total;
+}
+
+/* -------------------- DISCOUNT -------------------- */
+
+function getDiscount(student) {
+    const value =
+        student?.appliedDiscount ??
+        student?.applied_discount ??
+        student?.discount ??
+        0;
+
+    const discount = Number(value);
+
+    return Number.isFinite(discount) && discount >= 0
+        ? discount
+        : 0;
+}
+
+/* -------------------- TEACHER NAMES -------------------- */
+
+function getTeacherMap(student) {
+    if (!student) return {};
+
+    const teacherData = parseData(
+        student.teachers ??
+        student.subjectTeachers ??
+        student.subject_teachers ??
+        {},
+        {}
+    );
+
+    const summary = parseData(
+        student.teacherSummary ??
+        student.teacher_summary ??
+        [],
+        []
+    );
+
+    const teacherMap = {};
+
+    function addTeacher(subject, teacher) {
+        if (!subject || !teacher) return;
+
+        const subjectName = String(subject).trim();
+        const teacherName = String(teacher).trim();
+
+        if (subjectName && teacherName) {
+            teacherMap[subjectName] = teacherName;
+        }
+    }
+
+    // Format: { "Mathematics": "Teacher Name" }
+    if (
+        teacherData &&
+        !Array.isArray(teacherData) &&
+        typeof teacherData === 'object'
+    ) {
+        Object.entries(teacherData).forEach(
+            ([subject, teacher]) => {
+                if (typeof teacher === 'string') {
+                    addTeacher(subject, teacher);
+                } else if (
+                    teacher &&
+                    typeof teacher === 'object'
+                ) {
+                    addTeacher(
+                        subject,
+                        teacher.teacher ??
+                        teacher.teacherName ??
+                        teacher.teacher_name ??
+                        teacher.name
+                    );
+                }
+            }
+        );
+    }
+
+    // Format: [{ subject: "Mathematics", teacher: "Name" }]
+    if (Array.isArray(teacherData)) {
+        teacherData.forEach(item => {
+            if (!item || typeof item !== 'object') return;
+
+            addTeacher(
+                item.subject ??
+                item.subjectName ??
+                item.subject_name,
+                item.teacher ??
+                item.teacherName ??
+                item.teacher_name ??
+                item.name
+            );
+        });
+    }
+
+    // Teacher summary may also be a JSON array.
+    if (Array.isArray(summary)) {
+        summary.forEach(item => {
+            if (!item || typeof item !== 'object') return;
+
+            addTeacher(
+                item.subject ??
+                item.subjectName ??
+                item.subject_name,
+                item.teacher ??
+                item.teacherName ??
+                item.teacher_name ??
+                item.name
+            );
+        });
+    }
+
+    // Format: { "Physics": "Teacher Name" }
+    if (
+        summary &&
+        !Array.isArray(summary) &&
+        typeof summary === 'object'
+    ) {
+        Object.entries(summary).forEach(
+            ([subject, teacher]) => {
+                if (!teacherMap[subject]) {
+                    if (typeof teacher === 'string') {
+                        addTeacher(subject, teacher);
+                    } else if (
+                        teacher &&
+                        typeof teacher === 'object'
+                    ) {
+                        addTeacher(
+                            subject,
+                            teacher.teacher ??
+                            teacher.teacherName ??
+                            teacher.teacher_name ??
+                            teacher.name
+                        );
+                    }
+                }
+            }
+        );
+    }
+
+    // Format: "Physics: Teacher A | Chemistry: Teacher B"
+    if (typeof summary === 'string') {
+        summary.split('|').forEach(part => {
+            const separator = part.indexOf(':');
+
+            if (separator === -1) return;
+
+            const subject = part
+                .slice(0, separator)
+                .trim();
+
+            const teacher = part
+                .slice(separator + 1)
+                .trim();
+
+            if (!teacherMap[subject]) {
+                addTeacher(subject, teacher);
+            }
+        });
+    }
+
+    return teacherMap;
+}
+
+/* -------------------- CALCULATE NET RECEIVABLE -------------------- */
+
+function calculate() {
+    const totalField = $('totalFee');
+    const discountField = $('appliedDiscount');
+    const netField = $('netReceivable');
+
+    if (!totalField || !discountField || !netField) {
+        console.error(
+            'Missing required HTML IDs: totalFee, appliedDiscount or netReceivable.'
+        );
+        return;
+    }
+
+    const total = Math.max(
+        0,
+        Number(totalField.dataset.raw || 0)
+    );
+
+    let discount = Number(discountField.value);
+
+    if (!Number.isFinite(discount) || discount < 0) {
+        discount = 0;
+    }
+
+    // Limit discount to the total fee.
+    discount = Math.min(discount, total);
+
+    discountField.max = String(total);
+
+    // Display the net amount.
+    netField.value = money(total - discount);
+}
+
+/* -------------------- POPULATE OFFICE FORM -------------------- */
+
+function populate(student) {
+    const totalField = $('totalFee');
+    const discountField = $('appliedDiscount');
+
+    if (!student) {
+        setValue('studentName', '');
+        setValue('fatherName', '');
+        setValue('grade', '');
+        setValue('subject', '');
+        setValue('teacher', '');
+        setValue('totalFee', '');
+        setValue('netReceivable', '');
+
+        if (totalField) {
+            totalField.dataset.raw = '0';
+        }
+
+        if (discountField) {
+            discountField.value = '0';
+        }
+
+        calculate();
+        return;
+    }
+
+    const subjects = getSubjects(student);
+    const teachers = getTeacherMap(student);
+    const grade = getStudentGrade(student);
+
+    setValue('studentName', getStudentName(student));
+    setValue('fatherName', getFatherName(student));
+    setValue('grade', grade);
+
+    setValue('subject', subjects.join(', '));
+
+    const teacherNames = subjects.map(subject => {
+        const teacher =
+            teachers[subject] ??
+            teachers[subject.trim()] ??
+            '';
+
+        return subject + ': ' + (
+            teacher || 'Not assigned'
+        );
+    });
+
+    setValue('teacher', teacherNames.join(' | '));
+
+    // Recalculate total from registered grade and subjects.
+    const total = getTotalFee(student);
+
+    if (totalField) {
+        totalField.dataset.raw = String(total);
+        totalField.value = money(total);
+    }
+
+    if (discountField) {
+        discountField.value = String(getDiscount(student));
+    }
+
+    calculate();
+
+    if (total <= 0) {
+        showStatus(
+            'Total fee is Rs. 0. Check the selected student’s grade and registered subjects.',
+            'err'
+        );
+    }
+}
+
+/* -------------------- SELECTED STUDENT -------------------- */
+
+function selected() {
+    const select = $('studentSelect');
+
+    if (!select) return null;
+
+    const selectedId = select.value;
+
+    return students.find(student =>
+        String(getStudentId(student)) === String(selectedId)
+    ) || null;
+}
+
+/* -------------------- LOAD STUDENTS -------------------- */
+
+async function loadStudents(keepId = '') {
+    clearStatus();
+
+    const select = $('studentSelect');
+
+    if (!select) {
+        console.error(
+            'The HTML element with id="studentSelect" was not found.'
+        );
+        return;
+    }
+
+    select.disabled = true;
+    select.innerHTML =
+        '<option value="">Loading students...</option>';
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/students`,
+            {
+                method: 'GET',
+                headers: {
+                    Accept: 'application/json'
+                },
+                cache: 'no-store'
+            }
+        );
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                'The server did not return valid JSON. Check the /api/students route.'
+            );
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(
+                data.message ||
+                `Could not load students. HTTP ${response.status}.`
+            );
+        }
+
+        students = Array.isArray(data)
+            ? data
+            : Array.isArray(data.students)
+                ? data.students
+                : Array.isArray(data.data)
+                    ? data.data
+                    : [];
+
+        select.innerHTML =
+            '<option value="">Choose a student...</option>';
+
+        students.forEach(student => {
+            const id = getStudentId(student);
+
+            if (id === undefined || id === null) return;
+
+            const option = document.createElement('option');
+
+            option.value = String(id);
+
+            const name = getStudentName(student) ||
+                'Unnamed student';
+
+            const grade = getStudentGrade(student) ||
+                'Grade not specified';
+
+            option.textContent = `${name} (${grade})`;
+
+            select.appendChild(option);
+        });
+
+        const requestedStudentExists = keepId &&
+            students.some(student =>
+                String(getStudentId(student)) === String(keepId)
+            );
+
+        if (requestedStudentExists) {
+            select.value = String(keepId);
+        } else {
+            const firstStudent = students.find(student =>
+                getStudentId(student) !== undefined &&
+                getStudentId(student) !== null
+            );
+
+            select.value = firstStudent
+                ? String(getStudentId(firstStudent))
+                : '';
+        }
+
+        populate(selected());
+        renderRows();
+
+        if (!students.length) {
+            populate(null);
+
+            showStatus(
+                'No registered students found. Register a student first.',
+                'err'
+            );
+        }
+    } catch (error) {
+        students = [];
+
+        select.innerHTML =
+            '<option value="">Could not load students</option>';
+
+        populate(null);
+        renderRows();
+
+        showStatus(
+            error.message +
+            ' Make sure your Node.js server is running.',
+            'err'
+        );
+
+        console.error('Student loading error:', error);
+    } finally {
+        select.disabled = false;
+    }
+}
+
+/* -------------------- REGISTERED STUDENTS TABLE -------------------- */
+
+function renderRows() {
+    const body = $('studentsRows');
+
+    if (!body) {
+        console.warn(
+            'The studentsRows table body was not found.'
+        );
+        return;
+    }
+
+    body.innerHTML = '';
+
+    if (!students.length) {
+        body.innerHTML =
+            '<tr><td colspan="8">No registered students yet.</td></tr>';
+        return;
+    }
+
+    students.forEach(student => {
+        const id = getStudentId(student);
+
+        if (id === undefined || id === null) return;
+
+        const row = document.createElement('tr');
+
+        const subjects = getSubjects(student);
+        const total = getTotalFee(student);
+        const discount = Math.min(
+            total,
+            getDiscount(student)
+        );
+        const net = Math.max(0, total - discount);
+
+        const values = [
+            getStudentName(student),
+            getFatherName(student),
+            getStudentGrade(student),
+            subjects.join(', '),
+            money(total),
+            money(discount),
+            money(net)
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value ?? '';
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement('td');
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'secondary';
+        button.textContent = 'Open';
+
+        button.addEventListener('click', () => {
+            $('studentSelect').value = String(id);
+
+            populate(student);
+            clearStatus();
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+        body.appendChild(row);
+    });
+}
+
+/* -------------------- SAVE OFFICE RECORD -------------------- */
+
+async function saveOfficeRecord(event) {
+    event.preventDefault();
+    clearStatus();
+
+    const student = selected();
+
+    if (!student) {
+        showStatus(
+            'Please select a registered student.',
+            'err'
+        );
+        return;
+    }
+
+    const studentId = getStudentId(student);
+    const total = getTotalFee(student);
+
+    let discount = Number(getValue('appliedDiscount'));
+
+    if (!Number.isFinite(discount) || discount < 0) {
+        showStatus(
+            'Please enter a valid discount amount.',
+            'err'
+        );
+        return;
+    }
+
+    if (discount > total) {
+        showStatus(
+            'Discount cannot exceed the total fee.',
+            'err'
+        );
+        return;
+    }
+
+    if (total <= 0) {
+        showStatus(
+            'Total fee is zero. Check the student grade and subjects before saving.',
+            'err'
+        );
+        return;
+    }
+
+    const button = $('saveBtn');
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Saving...';
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/office/${encodeURIComponent(studentId)}`,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                },
+                body: JSON.stringify({
+                    appliedDiscount: discount,
+                    totalFee: total
+                })
+            }
+        );
+
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                'The server did not return valid JSON when saving the office record.'
+            );
+        }
+
+        if (!response.ok || result.success === false) {
+            throw new Error(
+                result.message ||
+                `Could not save the office record. HTTP ${response.status}.`
+            );
+        }
+
+        showStatus(
+            `Saved successfully. Total fee: ${money(total)}. Discount: ${money(discount)}. Net receivable: ${money(total - discount)}.`
+        );
+
+        await loadStudents(String(studentId));
+    } catch (error) {
+        showStatus(error.message, 'err');
+
+        console.error(
+            'Office record save error:',
+            error
+        );
+    } finally {
+        if (button) {
+            button.disabled = false;
+            button.textContent = 'Save Office Record';
+        }
+    }
+}
+
+/* -------------------- EVENT LISTENERS -------------------- */
+
+function initializeOfficeForm() {
+    const studentSelect = $('studentSelect');
+    const discountField = $('appliedDiscount');
+    const refreshButton = $('refreshBtn');
+    const officeForm = $('officeForm');
+
+    if (!studentSelect || !officeForm) {
+        console.error(
+            'Office form initialization failed. Check the IDs studentSelect and officeForm in your HTML.'
+        );
+        return;
+    }
+
+    studentSelect.addEventListener('change', () => {
+        populate(selected());
+        clearStatus();
+    });
+
+    if (discountField) {
+        discountField.addEventListener('input', calculate);
+    }
+
+    if (refreshButton) {
+        refreshButton.addEventListener('click', () => {
+            loadStudents(studentSelect.value);
+        });
+    }
+
+    officeForm.addEventListener(
+        'submit',
+        saveOfficeRecord
+    );
+
+    // Load registered students and calculate their fees.
+    loadStudents();
+}
+
+/* -------------------- INITIAL LOAD -------------------- */
+
+if (document.readyState === 'loading') {
+    document.addEventListener(
+        'DOMContentLoaded',
+        initializeOfficeForm
+    );
+} else {
+    initializeOfficeForm();
+}
+
+</script>
+
+</body>
+</html>

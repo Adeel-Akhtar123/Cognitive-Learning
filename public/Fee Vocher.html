@@ -1,0 +1,2902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognitive Learning Centre | Fee Bill</title>
+
+<style>
+/* =====================================================
+   COGNITIVE LEARNING CENTRE
+   FEE RECEIVING SLIP
+   NAVY BLUE + CYAN DESIGN
+===================================================== */
+
+:root {
+    --primary: #073B63;
+    --primary-dark: #052B49;
+    --primary-light: #087AA8;
+    --secondary: #08A9D0;
+    --secondary-light: #E8F8FC;
+    --background: #EAF0F5;
+    --surface: #FFFFFF;
+    --text: #172B3F;
+    --muted: #60758A;
+    --border: #C9D6E1;
+    --success: #168653;
+    --danger: #D64545;
+    --shadow: 0 14px 36px rgba(5, 43, 73, .12);
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: #EAF0F5;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   SHARED ADMIN HEADER
+===================================================== */
+
+.site-header {
+    width: 100%;
+    background: linear-gradient(120deg, #0f172a, #155e75);
+    color: #FFFFFF;
+    padding: 17px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+.site-brand-logo {
+    width: 57px;
+    height: 57px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.site-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.site-brand-text strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.site-brand-text span {
+    color: #fff;
+}
+
+.site-brand-text small {
+    font-size: 10px;
+    color: #cbd5e1;
+    letter-spacing: 1.5px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+.primary-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.primary-nav .nav-link {
+    display: inline-block;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.primary-nav .nav-link:hover,
+.primary-nav .nav-link.active {
+    background: #0891b2;
+    color: #FFFFFF;
+}
+
+.primary-nav .nav-link:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 5px;
+    background: #FFFFFF;
+    color: #0f172a;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* =====================================================
+   PAGE WRAPPER
+===================================================== */
+
+.page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+/* =====================================================
+   TOOLBAR AND BUTTONS
+===================================================== */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+    color: #FFFFFF;
+    padding: 12px 23px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: 0 5px 14px rgba(0, 58, 112, 0.18);
+}
+
+.primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 58, 112, 0.23);
+}
+
+.primary:active {
+    transform: translateY(0);
+}
+
+.primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.print-button {
+    background: linear-gradient(135deg, #18B6CB, #078DA8);
+    color: #FFFFFF;
+}
+
+.print-button:hover {
+    background: #087D95;
+}
+
+/* =====================================================
+   STUDENT PICKER
+===================================================== */
+
+.student-picker {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 7px;
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    box-shadow: none;
+}
+
+.student-picker > label {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.student-picker select {
+    width: 100%;
+    height: 39px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #F9FBFD;
+    padding: 0 13px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.student-picker select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(8,169,208,.12);
+}
+
+.status {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.status.success {
+    color: var(--success);
+}
+
+.status.error {
+    color: var(--danger);
+}
+
+/* =====================================================
+   MAIN BILL
+===================================================== */
+
+.bill {
+    width: 100%;
+    background: var(--surface);
+    padding: 30px 34px 26px;
+    border-radius: 10px;
+    border: 1px solid #D5E0E9;
+    box-shadow: var(--shadow);
+}
+
+/* =====================================================
+   BRAND HEADER
+===================================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 112px;
+    padding: 18px 24px;
+    margin: -30px -34px 22px;
+    text-align: left;
+    color: #fff;
+    border: 0;
+    border-radius: 9px 9px 0 0;
+    background:
+        radial-gradient(
+            ellipse at 12% 125%,
+            rgba(16, 190, 224, .9) 0 26%,
+            transparent 27%
+        ),
+        linear-gradient(
+            110deg,
+            #052B49 0%,
+            #075B87 52%,
+            #08A9D0 100%
+        );
+    overflow: hidden;
+}
+
+.brand::after {
+    display: none;
+}
+
+.brand-mark {
+    flex: 0 0 74px;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border: 4px solid rgba(255,255,255,.92);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: #FFFFFF;
+    overflow: hidden;
+    padding: 5px;
+    box-shadow: 0 0 0 5px rgba(255,255,255,.10);
+}
+
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.brand-copy h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: #FFFFFF !important;
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    line-height: 1.05;
+}
+
+.brand-copy h2 span {
+    display: block;
+}
+
+.brand-copy p {
+    display: block;
+    margin-top: 7px;
+    color: #FFFFFF !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.brand-side {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    color: #fff;
+    text-align: right;
+}
+
+.brand-side .brand-due-date label {
+    color: #fff;
+}
+
+.brand-side .brand-due-date input {
+    width: 155px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 5px;
+    background: rgba(255,255,255,.95);
+    color: #172B45;
+}
+
+/* =====================================================
+   RECEIPT HEADING
+===================================================== */
+
+.receipt-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 0 0 17px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #D7E2EB;
+}
+
+.receipt-heading h1 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.receipt-period {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+}
+
+.receipt-meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 145px;
+}
+
+.receipt-meta-field label,
+.field label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.receipt-meta-field input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #F8FBFD;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.receipt-meta-field input[readonly] {
+    background: #EEF4F8;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* =====================================================
+   STUDENT DETAILS
+===================================================== */
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 13px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #F8FBFD;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field label {
+    font-size: 10px;
+    font-weight: 850;
+    color: var(--primary);
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.field input:focus {
+    border-color: var(--secondary);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(8,169,208,.12);
+}
+
+.field input[readonly] {
+    background: #F0F5F8;
+    color: var(--primary);
+    font-weight: 650;
+    cursor: default;
+}
+
+.field .student-name {
+    font-weight: 750;
+}
+
+/* =====================================================
+   FEE TABLE
+===================================================== */
+
+.fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+}
+
+.fee-table thead {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.fee-table th {
+    padding: 12px 13px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.fee-table td {
+    padding: 12px 13px;
+    border-bottom: 1px solid #E4ECF2;
+    color: var(--text);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.fee-table tbody tr:nth-child(even) {
+    background: #F5FAFC;
+}
+
+.fee-table tbody tr:hover {
+    background: #EDF8FB;
+}
+
+.fee-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fee-table td:first-child {
+    font-weight: 750;
+    color: var(--primary);
+}
+
+.fee-table .amount {
+    font-weight: 750;
+    color: var(--primary);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.fee-table td[colspan] {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* =====================================================
+   FEE SUMMARY
+===================================================== */
+
+.summary {
+    width: 100%;
+    max-width: 390px;
+    padding: 14px 18px;
+    margin: 0 0 20px auto;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #F6F9FC;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid #E1E9F1;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row label {
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--muted);
+}
+
+.summary-row output {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.summary-row.total label {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.summary-row.total output {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.summary-row input {
+    width: 125px;
+    height: 32px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #FFFFFF;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.summary-row input[readonly] {
+    background: #EDF2F7;
+    cursor: default;
+}
+
+.summary-row.net {
+    margin: 8px -8px -5px;
+    padding: 12px 10px;
+    background: var(--primary);
+    border-radius: 5px;
+    border: none;
+}
+
+.summary-row.net label {
+    color: #FFFFFF;
+    font-weight: 750;
+    font-size: 11px;
+}
+
+.summary-row.net output {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* =====================================================
+   NOTE / FOOTER
+===================================================== */
+
+.note {
+    margin-top: 18px;
+    padding: 12px;
+    text-align: center;
+    background: var(--secondary-light);
+    border-radius: 5px;
+    border-left: 3px solid var(--secondary);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   SAVE AND PRINT BUTTONS
+===================================================== */
+
+.table-tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.table-tools .primary {
+    min-width: 165px;
+    padding: 11px 20px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .site-header {
+        justify-content: center;
+    }
+
+    .site-brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .primary-nav {
+        justify-content: center;
+        width: 100%;
+    }
+
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media screen and (max-width: 760px) {
+
+    body {
+        padding: 14px 8px;
+    }
+
+    .bill {
+        padding: 22px 16px 18px;
+    }
+
+    .brand {
+        margin: -22px -16px 18px;
+        padding: 16px;
+        min-height: 92px;
+    }
+
+    .brand-mark {
+        flex-basis: 58px;
+        width: 58px;
+        height: 58px;
+        font-size: 15px;
+    }
+
+    .brand-copy h2 {
+        font-size: 18px;
+        letter-spacing: 1.2px;
+    }
+
+    .brand-copy p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .receipt-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .receipt-period {
+        width: 100%;
+    }
+
+    .receipt-meta-field {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .top-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .top-grid .field:first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .site-header {
+        padding: 16px 12px;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .site-brand {
+        justify-content: flex-start;
+    }
+
+    .site-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-brand-text strong {
+        font-size: 19px;
+    }
+
+    .primary-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 7px;
+    }
+
+    .primary-nav .nav-link {
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .page {
+        margin: 18px auto;
+        padding: 0 8px;
+    }
+
+}
+
+@media screen and (max-width: 520px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .bill {
+        padding: 25px 15px;
+        border-radius: 10px;
+    }
+
+    .brand {
+        gap: 10px;
+        padding: 16px;
+        margin: -25px -15px 19px;
+    }
+
+    .brand-copy h2 {
+        font-size: 14px;
+        letter-spacing: .6px;
+    }
+
+    .brand-copy p {
+        font-size: 7px;
+    }
+
+    .brand-side .brand-due-date input {
+        width: 112px;
+        height: 32px;
+        font-size: 10px;
+    }
+
+    .brand-side .brand-due-date label {
+        font-size: 8px;
+    }
+
+    .receipt-heading h1 {
+        font-size: 18px;
+    }
+
+    .receipt-period {
+        gap: 8px;
+    }
+
+    .receipt-meta-field {
+        min-width: 0;
+    }
+
+    .receipt-meta-field label {
+        font-size: 9px;
+    }
+
+    .receipt-meta-field input {
+        font-size: 11px;
+    }
+
+    .top-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .top-grid .field:first-child {
+        grid-column: auto;
+    }
+
+    .fee-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fee-table th,
+    .fee-table td {
+        padding: 12px 10px;
+    }
+
+    .fee-table th {
+        font-size: 11px;
+    }
+
+    .fee-table td {
+        font-size: 12px;
+    }
+
+    .summary {
+        max-width: 100%;
+        padding: 15px;
+        margin-bottom: 23px;
+    }
+
+    .summary-row {
+        gap: 8px;
+    }
+
+    .summary-row label {
+        font-size: 12px;
+    }
+
+    .summary-row output {
+        font-size: 13px;
+    }
+
+    .summary-row.total output,
+    .summary-row.net output {
+        font-size: 16px;
+    }
+
+    .summary-row.net label {
+        font-size: 11px;
+    }
+
+    .note {
+        font-size: 11px;
+        padding: 14px 10px;
+    }
+
+    .table-tools {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .table-tools .primary {
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width: 440px) {
+
+    .brand-mark {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-width: 3px;
+    }
+
+    .brand-side {
+        display: flex;
+    }
+
+    .receipt-heading h1 {
+        font-size: 18px;
+    }
+
+}
+
+@media screen and (max-width: 360px) {
+
+    .site-brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .site-brand-text strong {
+        font-size: 17px;
+    }
+
+    .primary-nav .nav-link {
+        font-size: 11px;
+        padding: 8px 5px;
+    }
+
+}
+
+/* =====================================================
+   A4 PRINT / PDF DESIGN
+===================================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 7mm;
+}
+
+@media print {
+
+    * {
+        box-sizing: border-box !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #172B3F !important;
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+    }
+
+    .site-header,
+    .skip-link,
+    .no-print,
+    .toolbar,
+    .student-picker,
+    .table-tools,
+    button {
+        display: none !important;
+    }
+
+    .page {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .bill {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        border: 1px solid #D5E0E9 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+    }
+
+    /* HEADER */
+
+    .brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4mm !important;
+        min-height: 21mm !important;
+        margin: -4mm -4mm 4mm !important;
+        padding: 3mm 4mm !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: linear-gradient(
+            110deg,
+            #052B49,
+            #075B87,
+            #08A9D0
+        ) !important;
+        break-inside: avoid;
+    }
+
+    .brand-mark {
+        flex: 0 0 15mm !important;
+        width: 15mm !important;
+        height: 15mm !important;
+        padding: 2px !important;
+        overflow: hidden !important;
+    }
+
+    .brand-mark img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+    }
+
+    .brand-copy h2 {
+        display: flex !important;
+        flex-direction: column !important;
+        font-size: 17px !important;
+        line-height: 1 !important;
+        letter-spacing: 1.3px !important;
+        color: #fff !important;
+    }
+
+    .brand-copy h2 span {
+        display: block !important;
+    }
+
+    .brand-copy p {
+        margin-top: 3px !important;
+        font-size: 7px !important;
+        letter-spacing: 1px !important;
+        color: #fff !important;
+    }
+
+    .brand-side {
+        display: flex !important;
+        margin-left: auto !important;
+        gap: 3px !important;
+    }
+
+    .brand-side .brand-due-date label {
+        font-size: 7px !important;
+        color: #fff !important;
+    }
+
+    .brand-side .brand-due-date input {
+        width: 31mm !important;
+        height: 7mm !important;
+        font-size: 9px !important;
+    }
+
+    /* RECEIPT TITLE */
+
+    .receipt-heading {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 3mm !important;
+        margin-bottom: 3mm !important;
+        padding-bottom: 2mm !important;
+    }
+
+    .receipt-heading h1 {
+        font-size: 15px !important;
+        color: #073B63 !important;
+    }
+
+    .receipt-period {
+        display: flex !important;
+        gap: 3mm !important;
+    }
+
+    .receipt-meta-field {
+        min-width: 27mm !important;
+        gap: 2px !important;
+    }
+
+    .receipt-meta-field label,
+    .field label {
+        font-size: 8px !important;
+    }
+
+    .receipt-meta-field input {
+        height: 7mm !important;
+        padding: 0 2mm !important;
+        font-size: 9px !important;
+    }
+
+    /* STUDENT DETAILS */
+
+    .top-grid {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr 1fr !important;
+        gap: 2.5mm !important;
+        padding: 2.5mm !important;
+        margin-bottom: 3mm !important;
+        background: #F8FBFD !important;
+        border: 1px solid #C9D6E1 !important;
+    }
+
+    .field {
+        gap: 2px !important;
+        break-inside: avoid;
+    }
+
+    .field input {
+        height: 7mm !important;
+        padding: 0 2mm !important;
+        font-size: 9px !important;
+        border-radius: 3px !important;
+        background: #fff !important;
+        color: #172B3F !important;
+    }
+
+    /* FEE TABLE */
+
+    .fee-table {
+        display: table !important;
+        width: 100% !important;
+        margin: 0 0 3mm !important;
+        border-collapse: collapse !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        font-size: 9px !important;
+        break-inside: auto;
+    }
+
+    .fee-table thead {
+        display: table-header-group !important;
+        background: #073B63 !important;
+    }
+
+    .fee-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .fee-table th {
+        padding: 2mm !important;
+        font-size: 8px !important;
+        color: #fff !important;
+        background: #073B63 !important;
+    }
+
+    .fee-table td {
+        padding: 2mm !important;
+        font-size: 9px !important;
+        border: 1px solid #DCE5EF !important;
+        color: #172B3F !important;
+    }
+
+    .fee-table tbody tr:nth-child(even) {
+        background: #F1F7FB !important;
+    }
+
+    /* FEE SUMMARY */
+
+    .summary {
+        width: 75mm !important;
+        max-width: 75mm !important;
+        margin: 0 0 3mm auto !important;
+        padding: 2.5mm !important;
+        background: #F6F9FC !important;
+        border: 1px solid #C9D6E1 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .summary-row {
+        padding: 1.5mm 0 !important;
+    }
+
+    .summary-row label {
+        font-size: 8px !important;
+    }
+
+    .summary-row output {
+        font-size: 10px !important;
+    }
+
+    .summary-row.total output {
+        font-size: 12px !important;
+    }
+
+    .summary-row input {
+        width: 25mm !important;
+        height: 6mm !important;
+        padding: 1mm !important;
+        font-size: 9px !important;
+    }
+
+    .summary-row.net {
+        margin: 2mm -1.5mm -1mm !important;
+        padding: 2mm !important;
+        background: #073B63 !important;
+    }
+
+    .summary-row.net label,
+    .summary-row.net output {
+        color: #fff !important;
+    }
+
+    .summary-row.net output {
+        font-size: 13px !important;
+    }
+
+    /* FOOTER NOTE */
+
+    .note {
+        margin-top: 3mm !important;
+        padding: 2.5mm !important;
+        font-size: 8px !important;
+        line-height: 1.3 !important;
+        background: #E8F8FC !important;
+        color: #073B63 !important;
+        border-left: 2px solid #08A9D0 !important;
+        break-inside: avoid !important;
+    }
+
+    /* GENERAL PRINT CONTROL */
+
+    input,
+    select,
+    textarea {
+        print-color-adjust: exact !important;
+    }
+
+    .bill,
+    .brand,
+    .receipt-heading,
+    .top-grid,
+    .note {
+        page-break-inside: avoid;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<a href="#feeBill" class="skip-link">
+    Skip to fee bill
+</a>
+
+<!-- =====================================================
+     SHARED COGNITIVE LEARNING HEADER
+===================================================== -->
+
+<header class="site-header no-print">
+
+    <a href="Admin.html" class="site-brand">
+
+        <img
+            src="Image/logo_CLC-removebg-preview.png"
+            alt="Cognitive Learning Centre Logo"
+            class="site-brand-logo"
+        >
+
+        <div class="site-brand-text">
+            <strong>COGNITIVE</strong>
+            <strong><span>LEARNING</span></strong>
+            <small>ADMINISTRATION WORKSPACE</small>
+        </div>
+
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+
+        <a class="nav-link" href="Admin.html">
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="/">
+            New Expense
+        </a>
+
+        <a class="nav-link" href="/report">
+            View Reports
+        </a>
+
+        <a
+            class="nav-link active"
+            href="Fee Vocher.html"
+            aria-current="page"
+        >
+            Fee Bill
+        </a>
+
+        <a class="nav-link" href="Fee Receiving Slip.html">
+            Receiving SLIP
+        </a>
+
+        <a class="nav-link" href="Office.html">
+            Office
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================================
+     FEE BILL PAGE
+===================================================== -->
+
+<div class="page">
+
+    <main class="bill" id="feeBill">
+
+        <!-- BRAND HEADER -->
+
+        <header class="brand">
+
+            <div class="brand-mark">
+
+                <img
+                    src="Image/logo_CLC-removebg-preview.png"
+                    alt="Cognitive Learning Centre Logo"
+                >
+
+            </div>
+
+            <div class="brand-copy">
+
+                <h2>
+                    <span>COGNITIVE</span>
+                    <span>LEARNING</span>
+                </h2>
+
+                <p>Centre for Academic Excellence</p>
+
+            </div>
+
+            <!-- DUE DATE -->
+
+            <div class="brand-side">
+
+                <div class="field brand-due-date">
+
+                    <label for="dueDate">
+                        Due Date
+                    </label>
+
+                    <input
+                        id="dueDate"
+                        type="date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- BILL INFORMATION -->
+
+        <div class="receipt-heading">
+
+            <h1>Fee Receiving Slip</h1>
+
+            <div class="receipt-period">
+
+                <div class="receipt-meta-field">
+
+                    <label for="billMonth">
+                        Bill Month
+                    </label>
+
+                    <input
+                        id="billMonth"
+                        name="billMonth"
+                        type="text"
+                        placeholder="Enter Month"
+                        required
+                    >
+
+                </div>
+
+                <div class="receipt-meta-field">
+
+                    <label for="billId">
+                        Bill ID
+                    </label>
+
+                    <input
+                        id="billId"
+                        name="billId"
+                        placeholder="Generated after saving"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT PICKER -->
+
+        <section class="student-picker no-print">
+
+            <label for="studentSelect">
+                Select Registered Student
+            </label>
+
+            <select id="studentSelect">
+                <option value="">Loading students...</option>
+            </select>
+
+            <p
+                id="saveStatus"
+                class="status"
+                role="status"
+                aria-live="polite"
+            >
+                Connecting to the student database...
+            </p>
+
+        </section>
+
+        <!-- STUDENT AND BILL DETAILS -->
+
+        <section class="top-grid">
+
+            <div class="field">
+
+                <label for="studentName">
+                    Student Name
+                </label>
+
+                <input
+                    class="student-name"
+                    id="studentName"
+                    placeholder="Auto-generated"
+                    readonly
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="grade">
+                    Grade
+                </label>
+
+                <input
+                    id="grade"
+                    placeholder="Auto-generated"
+                    readonly
+                >
+
+            </div>
+
+        </section>
+
+        <!-- FEE TABLE -->
+
+        <table class="fee-table">
+
+            <thead>
+
+                <tr>
+                    <th style="width:34%">Subjects</th>
+                    <th style="width:38%">Subject Teachers</th>
+                    <th style="width:28%">Monthly Fee (PKR)</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="feeRows">
+
+                <tr>
+                    <td colspan="3">
+                        Select a student to load fee details.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <!-- FEE SUMMARY -->
+
+        <section class="summary">
+
+            <div class="summary-row total">
+
+                <label>Total Fee</label>
+
+                <output id="totalFee">
+                    Rs. 0.00
+                </output>
+
+            </div>
+
+            <div class="summary-row">
+
+                <label for="discount">
+                    Applied Discount (PKR)
+                </label>
+
+                <input
+                    id="discount"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    readonly
+                >
+
+            </div>
+
+            <div class="summary-row net">
+
+                <label>Amount Payable</label>
+
+                <output id="netFee">
+                    Rs. 0.00
+                </output>
+
+            </div>
+
+        </section>
+
+        <!-- NOTE / FOOTER -->
+
+        <p class="note">
+            Please keep this bill as your payment record.
+            Thank you for choosing Cognitive Learning Centre.
+        </p>
+
+        <!-- SAVE AND PRINT BUTTONS -->
+
+        <div class="table-tools no-print">
+
+            <button
+                class="primary"
+                type="button"
+                id="saveBillBtn"
+            >
+                Save Bill
+            </button>
+
+            <button
+                class="primary print-button"
+                type="button"
+                id="printBtn"
+            >
+                Print / Save as PDF
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- =====================================================
+     FEE BILL JAVASCRIPT
+===================================================== -->
+
+<script>
+
+"use strict";
+
+/* =====================================================
+   COGNITIVE LEARNING CENTRE
+   FEE VOUCHER - SERVER API CONNECTION
+===================================================== */
+
+// If this page is opened through Express on port 5000,
+// leave this empty. Requests will use the same server.
+const API_BASE_URL = "";
+
+const IGCSE_OLEVEL_FEE = 14000;
+const AS_A2_EDEXCEL_FEE = 18000;
+
+let students = [];
+let officeRecords = [];
+
+let selectedStudent = null;
+let selectedOfficeRecord = null;
+let currentFeeItems = [];
+
+// Shortcut
+const $ = id => document.getElementById(id);
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function setStatus(message, type = "") {
+    const status = $("saveStatus");
+
+    if (!status) return;
+
+    status.textContent = message;
+    status.className = "status" + (type ? " " + type : "");
+}
+
+
+/* =====================================================
+   MONEY FORMAT
+===================================================== */
+
+function money(value) {
+    return "Rs. " + Number(value || 0).toLocaleString("en-PK", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(`${API_BASE_URL}${url}`, {
+        ...options,
+        headers: {
+            ...(options.headers || {})
+        }
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.success === false) {
+        throw new Error(
+            result.message ||
+            result.error ||
+            `Server request failed (${response.status})`
+        );
+    }
+
+    return result;
+}
+
+
+/* =====================================================
+   GENERAL HELPERS
+===================================================== */
+
+function valueOf(record, ...keys) {
+
+    if (!record) return "";
+
+    for (const key of keys) {
+
+        if (
+            record[key] !== undefined &&
+            record[key] !== null
+        ) {
+            return record[key];
+        }
+    }
+
+    return "";
+}
+
+
+function parseJSON(value) {
+
+    if (Array.isArray(value)) return value;
+
+    if (value && typeof value === "object") {
+        return value;
+    }
+
+    if (typeof value === "string" && value.trim()) {
+
+        try {
+            return JSON.parse(value);
+        } catch {
+            return value;
+        }
+    }
+
+    return [];
+}
+
+
+function asArray(value) {
+
+    value = parseJSON(value);
+
+    if (Array.isArray(value)) return value;
+
+    if (typeof value === "string" && value.trim()) {
+        return value.split(",")
+            .map(item => item.trim())
+            .filter(Boolean);
+    }
+
+    if (value && typeof value === "object") {
+
+        return Object.entries(value).map(([subject, teacher]) => ({
+            subject,
+            teacher:
+                typeof teacher === "string"
+                    ? teacher
+                    : valueOf(
+                        teacher,
+                        "teacher",
+                        "teacher_name",
+                        "name"
+                    )
+        }));
+    }
+
+    return [];
+}
+
+
+function unwrapRecords(response, possibleKeys) {
+
+    if (Array.isArray(response)) return response;
+
+    if (!response || typeof response !== "object") {
+        return [];
+    }
+
+    for (const key of possibleKeys) {
+        if (Array.isArray(response[key])) {
+            return response[key];
+        }
+    }
+
+    if (response.data && typeof response.data === "object") {
+
+        if (Array.isArray(response.data)) {
+            return response.data;
+        }
+
+        for (const key of possibleKeys) {
+            if (Array.isArray(response.data[key])) {
+                return response.data[key];
+            }
+        }
+    }
+
+    return [];
+}
+
+
+function numericValue(value) {
+
+    const number = Number(value);
+
+    return Number.isFinite(number) ? number : 0;
+}
+
+
+function normalizeText(value) {
+
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s/_-]+/g, "");
+}
+
+
+function sameSubject(a, b) {
+    return normalizeText(a) === normalizeText(b);
+}
+
+
+function setField(id, value) {
+
+    const element = $(id);
+
+    if (!element) return;
+
+    if (element.tagName === "OUTPUT") {
+        element.textContent = value ?? "";
+    } else {
+        element.value = value ?? "";
+    }
+}
+
+
+/* =====================================================
+   BILL MONTH NORMALIZATION
+===================================================== */
+
+function normalizeBillMonth(value) {
+
+    const input = String(value || "").trim();
+
+    if (!input) {
+        throw new Error("Please enter the bill month.");
+    }
+
+    let match = input.match(
+        /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/
+    );
+
+    if (match) {
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = match[3] === undefined ? 1 : Number(match[3]);
+
+        if (
+            year < 1000 ||
+            year > 9999 ||
+            month < 1 ||
+            month > 12
+        ) {
+            throw new Error("Please enter a valid bill month.");
+        }
+
+        const daysInMonth = new Date(
+            Date.UTC(year, month, 0)
+        ).getUTCDate();
+
+        if (day < 1 || day > daysInMonth) {
+            throw new Error("Please enter a valid bill date.");
+        }
+
+        return `${year}-${String(month).padStart(2, "0")}-01`;
+    }
+
+    match = input.match(/^([A-Za-z]+)[\s/-]+(\d{2}|\d{4})$/);
+
+    if (match) {
+
+        const monthNames = [
+            "january", "february", "march", "april",
+            "may", "june", "july", "august",
+            "september", "october", "november", "december"
+        ];
+
+        const monthText = match[1].toLowerCase();
+
+        const monthIndex = monthNames.findIndex(
+            name => name === monthText || name.startsWith(monthText)
+        );
+
+        if (monthIndex === -1) {
+            throw new Error("Please enter a valid bill month.");
+        }
+
+        let year = Number(match[2]);
+
+        if (match[2].length === 2) {
+            year += year >= 70 ? 1900 : 2000;
+        }
+
+        return `${year}-${String(monthIndex + 1).padStart(2, "0")}-01`;
+    }
+
+    throw new Error(
+        "Invalid bill month. Use Nov-26, November 2026, or 2026-11."
+    );
+}
+
+
+/* =====================================================
+   GRADE-BASED FEE CALCULATION
+===================================================== */
+
+function getFeePerSubject(grade) {
+
+    const normalizedGrade = normalizeText(grade);
+
+    if (
+        normalizedGrade.includes("igcse") ||
+        normalizedGrade.includes("olevel")
+    ) {
+        return IGCSE_OLEVEL_FEE;
+    }
+
+    if (
+        normalizedGrade.includes("aslevel") ||
+        normalizedGrade === "as" ||
+        normalizedGrade.includes("a2level") ||
+        normalizedGrade === "a2" ||
+        normalizedGrade.includes("edexcel")
+    ) {
+        return AS_A2_EDEXCEL_FEE;
+    }
+
+    return 0;
+}
+
+
+/* =====================================================
+   LOAD STUDENTS AND OFFICE RECORDS
+===================================================== */
+
+async function loadFeeBillData() {
+
+    setStatus("Connecting to the student database...");
+
+    try {
+
+        const [studentResponse, officeResponse] = await Promise.all([
+            apiRequest("/api/students"),
+            apiRequest("/api/office")
+        ]);
+
+        students = unwrapRecords(studentResponse, [
+            "students",
+            "records",
+            "data"
+        ]);
+
+        officeRecords = unwrapRecords(officeResponse, [
+            "records",
+            "officeRecords",
+            "office",
+            "data"
+        ]);
+
+        populateStudents();
+
+        if (!students.length) {
+
+            setStatus(
+                "No registered students were found.",
+                "error"
+            );
+
+            return;
+        }
+
+        setStatus(
+            `Connected successfully. ${students.length} student(s) loaded.`,
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("Fee Voucher loading error:", error);
+
+        setStatus(
+            "Unable to connect to the server: " + error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   STUDENT DROPDOWN
+===================================================== */
+
+function populateStudents() {
+
+    const select = $("studentSelect");
+
+    if (!select) return;
+
+    select.innerHTML = "";
+
+    const firstOption = document.createElement("option");
+
+    firstOption.value = "";
+    firstOption.textContent = "Select Student";
+
+    select.appendChild(firstOption);
+
+    students.forEach(student => {
+
+        if (student.id === undefined || student.id === null) {
+            return;
+        }
+
+        const option = document.createElement("option");
+
+        option.value = student.id;
+
+        const name = valueOf(
+            student,
+            "student_name",
+            "studentName",
+            "name"
+        );
+
+        option.textContent =
+            `${name || "Unnamed Student"} (ID: ${student.id})`;
+
+        select.appendChild(option);
+    });
+}
+
+
+function findStudent(studentId) {
+
+    return students.find(
+        student => String(student.id) === String(studentId)
+    );
+}
+
+
+function findOfficeRecord(studentId) {
+
+    const matches = officeRecords.filter(record => {
+
+        const recordStudentId = valueOf(
+            record,
+            "student_id",
+            "studentId"
+        );
+
+        return String(recordStudentId) === String(studentId);
+    });
+
+    if (!matches.length) return undefined;
+
+    return matches.reduce((latest, record) =>
+
+        numericValue(record.id) > numericValue(latest.id)
+            ? record
+            : latest
+    );
+}
+
+
+/* =====================================================
+   FILL STUDENT INFORMATION
+===================================================== */
+
+function fillStudentDetails(student) {
+
+    setField(
+        "studentName",
+        valueOf(
+            student,
+            "student_name",
+            "studentName",
+            "name"
+        )
+    );
+
+    setField("grade", valueOf(student, "grade"));
+
+    selectedStudent = student;
+}
+
+
+/* =====================================================
+   TEACHER LOOKUP
+===================================================== */
+
+function teacherFromSource(source, subject) {
+
+    source = parseJSON(source);
+
+    if (Array.isArray(source)) {
+
+        for (const entry of source) {
+
+            if (!entry || typeof entry !== "object") continue;
+
+            for (const [key, value] of Object.entries(entry)) {
+
+                if (sameSubject(key, subject)) {
+
+                    if (typeof value === "string") {
+                        return value;
+                    }
+
+                    if (value && typeof value === "object") {
+
+                        return valueOf(
+                            value,
+                            "teacher",
+                            "subject_teacher",
+                            "subjectTeacher",
+                            "teacher_name",
+                            "teacherName",
+                            "name"
+                        );
+                    }
+                }
+            }
+
+            const entrySubject = valueOf(
+                entry,
+                "subject",
+                "subject_name",
+                "subjectName"
+            );
+
+            if (sameSubject(entrySubject, subject)) {
+
+                const teacher = valueOf(
+                    entry,
+                    "teacher",
+                    "subject_teacher",
+                    "subjectTeacher",
+                    "teacher_name",
+                    "teacherName"
+                );
+
+                if (teacher) return teacher;
+            }
+        }
+
+        return "";
+    }
+
+    if (source && typeof source === "object") {
+
+        for (const [key, value] of Object.entries(source)) {
+
+            if (!sameSubject(key, subject)) continue;
+
+            if (typeof value === "string") return value;
+
+            if (value && typeof value === "object") {
+
+                return valueOf(
+                    value,
+                    "teacher",
+                    "subject_teacher",
+                    "subjectTeacher",
+                    "teacher_name",
+                    "teacherName",
+                    "name"
+                );
+            }
+        }
+
+        return "";
+    }
+
+    if (typeof source === "string") {
+
+        const match = source.split("|")
+            .map(part => part.trim())
+            .find(part => {
+
+                const separator = part.indexOf(":");
+
+                return separator >= 0 &&
+                    sameSubject(
+                        part.slice(0, separator).trim(),
+                        subject
+                    );
+            });
+
+        if (match) {
+            return match.slice(match.indexOf(":") + 1).trim();
+        }
+    }
+
+    return "";
+}
+
+
+/* =====================================================
+   GET SUBJECTS AND TEACHERS
+===================================================== */
+
+function getSubjectRows(student, office) {
+
+    const officeSubjects = asArray(valueOf(
+        office,
+        "subjects",
+        "subject",
+        "subject_details",
+        "subjectDetails"
+    ));
+
+    const studentSubjects = asArray(
+        valueOf(student, "subjects")
+    );
+
+    const sourceSubjects = officeSubjects.length
+        ? officeSubjects
+        : studentSubjects;
+
+    const grade =
+        valueOf(office, "grade") ||
+        valueOf(student, "grade") ||
+        $("grade")?.value;
+
+    const feePerSubject = getFeePerSubject(grade);
+
+    const officeTeachers = valueOf(
+        office,
+        "subject_teacher",
+        "subjectTeacher",
+        "subject_teachers",
+        "subjectTeachers",
+        "teachers"
+    );
+
+    const studentTeachers = valueOf(student, "teachers");
+
+    const teacherSummary = valueOf(
+        student,
+        "teacher_summary",
+        "teacherSummary"
+    );
+
+    const result = [];
+    const seenSubjects = new Set();
+
+    sourceSubjects.forEach(item => {
+
+        const subject = typeof item === "string"
+            ? item
+            : valueOf(
+                item,
+                "subject",
+                "subject_name",
+                "subjectName",
+                "name"
+            );
+
+        const subjectName = String(subject || "").trim();
+
+        if (!subjectName) return;
+
+        const normalizedSubject = normalizeText(subjectName);
+
+        if (seenSubjects.has(normalizedSubject)) return;
+
+        seenSubjects.add(normalizedSubject);
+
+        const directTeacher = item && typeof item === "object"
+            ? valueOf(
+                item,
+                "teacher",
+                "subject_teacher",
+                "subjectTeacher",
+                "teacher_name",
+                "teacherName"
+            )
+            : "";
+
+        const teacher =
+            directTeacher ||
+            teacherFromSource(officeTeachers, subjectName) ||
+            teacherFromSource(studentTeachers, subjectName) ||
+            teacherFromSource(teacherSummary, subjectName);
+
+        result.push({
+            subject: subjectName,
+            teacher: String(teacher || "").trim(),
+            fee: feePerSubject
+        });
+    });
+
+    return result;
+}
+
+
+/* =====================================================
+   LOAD SELECTED STUDENT'S FEE DETAILS
+===================================================== */
+
+function fillFeeBill(studentId) {
+
+    const student = findStudent(studentId);
+
+    if (!student) {
+
+        selectedStudent = null;
+        selectedOfficeRecord = null;
+
+        clearBill();
+
+        return;
+    }
+
+    fillStudentDetails(student);
+
+    const office = findOfficeRecord(studentId);
+
+    if (!office) {
+
+        selectedOfficeRecord = null;
+        currentFeeItems = [];
+
+        renderFeeRows([], 0);
+        setField("discount", 0);
+
+        setStatus(
+            "No Office Form record was found for this student.",
+            "error"
+        );
+
+        return;
+    }
+
+    selectedOfficeRecord = office;
+
+    const grade =
+        valueOf(office, "grade") ||
+        valueOf(student, "grade");
+
+    setField("grade", grade);
+
+    const feePerSubject = getFeePerSubject(grade);
+
+    if (!feePerSubject) {
+
+        currentFeeItems = [];
+
+        renderFeeRows([], 0);
+
+        setStatus(
+            "Unrecognized grade fee rate: " + grade,
+            "error"
+        );
+
+        return;
+    }
+
+    setField(
+        "studentName",
+        valueOf(office, "student_name", "studentName") ||
+        valueOf(student, "student_name", "studentName", "name")
+    );
+
+    const subjects = getSubjectRows(student, office);
+
+    if (!subjects.length) {
+
+        currentFeeItems = [];
+
+        renderFeeRows([], 0);
+        setField("discount", 0);
+
+        setStatus(
+            "No subjects were found for this student.",
+            "error"
+        );
+
+        return;
+    }
+
+    currentFeeItems = subjects;
+
+    const totalFee = subjects.reduce(
+        (sum, item) => sum + item.fee,
+        0
+    );
+
+    const discount = Math.max(
+        0,
+        numericValue(valueOf(
+            office,
+            "applied_discount",
+            "appliedDiscount",
+            "discount"
+        ))
+    );
+
+    setField("discount", Math.min(discount, totalFee));
+
+    renderFeeRows(subjects, totalFee);
+
+    setStatus(
+        `Student loaded. ${subjects.length} subject(s), ` +
+        `${money(feePerSubject)} per subject.`,
+        "success"
+    );
+
+    console.log("Fee details loaded:", {
+        studentId: student.id,
+        grade,
+        subjects,
+        totalFee,
+        discount
+    });
+}
+
+
+/* =====================================================
+   RENDER SUBJECT TABLE
+===================================================== */
+
+function renderFeeRows(subjects, totalFee) {
+
+    const tbody = $("feeRows");
+
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    if (!subjects.length) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 3;
+        cell.textContent =
+            "No subject details found for this student.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+        updateFeeTotals(totalFee);
+
+        return;
+    }
+
+    subjects.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        const subjectCell = document.createElement("td");
+        subjectCell.textContent = item.subject;
+
+        const teacherCell = document.createElement("td");
+        teacherCell.textContent = item.teacher || "Not assigned";
+
+        const feeCell = document.createElement("td");
+        feeCell.className = "amount";
+        feeCell.textContent = money(item.fee);
+
+        row.append(subjectCell, teacherCell, feeCell);
+
+        tbody.appendChild(row);
+    });
+
+    updateFeeTotals(totalFee);
+}
+
+
+/* =====================================================
+   TOTAL FEE AND NET RECEIVABLE
+===================================================== */
+
+function updateFeeTotals(totalFee) {
+
+    const total = Math.max(0, numericValue(totalFee));
+
+    const discount = Math.max(
+        0,
+        numericValue($("discount")?.value)
+    );
+
+    const appliedDiscount = Math.min(discount, total);
+
+    const net = Math.max(0, total - appliedDiscount);
+
+    setField("totalFee", money(total));
+    setField("netFee", money(net));
+}
+
+
+/* =====================================================
+   CLEAR VOUCHER
+===================================================== */
+
+function clearBill() {
+
+    currentFeeItems = [];
+
+    [
+        "billId",
+        "studentName",
+        "grade"
+    ].forEach(id => setField(id, ""));
+
+    setField("discount", 0);
+
+    renderFeeRows([], 0);
+
+    setStatus("Select a student to load fee details.");
+}
+
+
+/* =====================================================
+   SAVE VOUCHER TO SINGLE fee_records TABLE
+===================================================== */
+
+async function saveFeeBill() {
+
+    if (!selectedStudent || !selectedOfficeRecord) {
+
+        alert(
+            "Please select a student with a saved Office Form record first."
+        );
+
+        return;
+    }
+
+    const studentId = Number(selectedStudent.id);
+
+    if (!Number.isSafeInteger(studentId) || studentId <= 0) {
+
+        alert("The selected student has an invalid database ID.");
+
+        return;
+    }
+
+    let billMonth;
+
+    try {
+
+        billMonth = normalizeBillMonth($("billMonth")?.value);
+
+    } catch (error) {
+
+        alert(error.message);
+        $("billMonth")?.focus();
+
+        return;
+    }
+
+    const dueDate = $("dueDate")?.value || "";
+
+    if (!dueDate) {
+
+        alert("Please select the bill due date.");
+        $("dueDate")?.focus();
+
+        return;
+    }
+
+    const grade =
+        valueOf(selectedOfficeRecord, "grade") ||
+        valueOf(selectedStudent, "grade") ||
+        $("grade")?.value;
+
+    const feePerSubject = getFeePerSubject(grade);
+
+    if (!feePerSubject) {
+
+        alert("The fee rate for this grade could not be determined.");
+
+        return;
+    }
+
+    const subjects = getSubjectRows(
+        selectedStudent,
+        selectedOfficeRecord
+    );
+
+    if (!subjects.length) {
+
+        alert("No subjects are available to save.");
+
+        return;
+    }
+
+    const feeItems = subjects.map(item => ({
+        subject: item.subject,
+        teacher: item.teacher || "",
+        fee: feePerSubject
+    }));
+
+    const totalFee = feeItems.reduce(
+        (sum, item) => sum + numericValue(item.fee),
+        0
+    );
+
+    const discount = numericValue($("discount")?.value);
+
+    if (!Number.isFinite(discount) || discount < 0) {
+
+        alert("Please enter a valid non-negative discount.");
+
+        return;
+    }
+
+    if (discount > totalFee) {
+
+        alert("The discount cannot exceed the total fee.");
+
+        return;
+    }
+
+    const netReceivable = totalFee - discount;
+
+    const studentName =
+        valueOf(
+            selectedOfficeRecord,
+            "student_name",
+            "studentName"
+        ) ||
+        valueOf(
+            selectedStudent,
+            "student_name",
+            "studentName",
+            "name"
+        );
+
+    /*
+       These fields match the single fee_records table:
+
+       student_id
+       due_date
+       bill_month
+       student_name
+       grade
+       subjects
+       teachers
+       subject_items
+       monthly_fee
+       total_fee
+       discount
+       net_receivable
+    */
+
+    const payload = {
+
+        student_id: studentId,
+
+        due_date: dueDate,
+        bill_month: billMonth,
+
+        student_name: studentName,
+        grade: grade,
+
+        subjects: feeItems.map(item => item.subject),
+
+        teachers: feeItems.map(item => ({
+            subject: item.subject,
+            teacher: item.teacher
+        })),
+
+        subject_items: feeItems.map(item => ({
+            subject: item.subject,
+            teacher: item.teacher,
+            fee: Number(item.fee)
+        })),
+
+        monthly_fee: feePerSubject,
+        total_fee: totalFee,
+        discount: discount,
+        net_receivable: netReceivable
+    };
+
+    const saveButton = $("saveBillBtn");
+
+    try {
+
+        if (saveButton) {
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+        }
+
+        setStatus("Saving fee voucher to the database...");
+
+        const result = await apiRequest("/api/fee-bills", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(payload)
+        });
+
+        /*
+           The server should return the AUTO_INCREMENT
+           id from fee_records as the Bill ID.
+        */
+
+        const savedBillId =
+            result.id ??
+            result.billid ??
+            result.billId ??
+            result.bill_id ??
+            result.insertId ??
+            result.data?.id ??
+            result.data?.billId ??
+            result.data?.insertId;
+
+        if (savedBillId !== undefined && savedBillId !== null) {
+
+            setField("billId", String(savedBillId));
+
+            setStatus(
+                `Fee Voucher #${savedBillId} saved successfully.`,
+                "success"
+            );
+
+            alert(
+                `Fee Voucher saved successfully!\n\nBill ID: ${savedBillId}`
+            );
+
+        } else {
+
+            /*
+               The API may have saved the bill but failed to
+               return its ID. Do not automatically submit again,
+               because that could create a duplicate bill.
+            */
+
+            setStatus(
+                "Voucher saved, but the server did not return the Bill ID. Check the server response.",
+                "error"
+            );
+
+            alert(
+                "The server responded successfully, but did not return the Bill ID.\n\n" +
+                "Please check your POST /api/fee-bills response. " +
+                "It should return the inserted row ID."
+            );
+        }
+
+        console.log("Fee Voucher save response:", result);
+        console.log("Fee Voucher payload:", payload);
+
+    } catch (error) {
+
+        console.error("Fee Voucher save error:", error);
+
+        setStatus(
+            "Fee Voucher could not be saved: " + error.message,
+            "error"
+        );
+
+        alert(
+            "Fee Voucher could not be saved.\n\n" +
+            error.message +
+            "\n\nCheck the POST /api/fee-bills route and your Node.js terminal."
+        );
+
+    } finally {
+
+        if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Bill";
+        }
+    }
+}
+
+
+/* =====================================================
+   PAGE INITIALIZATION
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const studentSelect = $("studentSelect");
+    const printButton = $("printBtn");
+    const saveButton = $("saveBillBtn");
+    const discountInput = $("discount");
+
+    // Student selection
+    if (studentSelect) {
+
+        studentSelect.addEventListener("change", event => {
+
+            const studentId = event.target.value;
+
+            if (studentId) {
+
+                fillFeeBill(studentId);
+
+            } else {
+
+                selectedStudent = null;
+                selectedOfficeRecord = null;
+
+                clearBill();
+            }
+        });
+    }
+
+    // Recalculate totals when discount changes
+    if (discountInput) {
+
+        discountInput.addEventListener("input", () => {
+
+            const total = currentFeeItems.reduce(
+                (sum, item) => sum + numericValue(item.fee),
+                0
+            );
+
+            updateFeeTotals(total);
+        });
+    }
+
+    // Print voucher
+    if (printButton) {
+
+        printButton.addEventListener("click", () => {
+            window.print();
+        });
+    }
+
+    // Save voucher
+    if (saveButton) {
+        saveButton.addEventListener("click", saveFeeBill);
+    }
+
+    // Load data from Express server
+    loadFeeBillData();
+
+});
+
+</script>
+
+</body>
+</html>

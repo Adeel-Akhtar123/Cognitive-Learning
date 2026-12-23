@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cognitive Learning | Daily Expense Entry</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0f172a;
+            --blue: #155e75;
+            --cyan: #0891b2;
+            --light-cyan: #ecfeff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* =====================================================
+           COGNITIVE LEARNING SHARED HEADER
+        ===================================================== */
+
+        .topbar {
+            background: linear-gradient(120deg, #0f172a, #155e75);
+            color: white;
+            padding: 17px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+        }
+
+        .brand-logo {
+            width: 57px;
+            height: 57px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background: white;
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-text strong {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .brand-text span {
+            color: #fff;
+        }
+
+        .brand-text small {
+            font-size: 10px;
+            color: #cbd5e1;
+            letter-spacing: 1.5px;
+            margin-top: 7px;
+            font-weight: 600;
+        }
+
+        .primary-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--cyan);
+            color: white;
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 5px;
+            background: white;
+            color: #0f172a;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+            width: min(1200px, 94%);
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .muted,
+        .field small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 7px;
+            padding: 12px;
+            font: inherit;
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            background: var(--cyan);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 19px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        button.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        button.secondary:hover {
+            background: #cbd5e1;
+        }
+
+        /* =====================================================
+           MESSAGES
+        ===================================================== */
+
+        #formMessage,
+        #reportMessage {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            color: #15803d;
+        }
+
+        .error-message {
+            color: #b91c1c;
+        }
+
+        /* =====================================================
+           EXPENSE TABLE
+        ===================================================== */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        thead th {
+            background: var(--light-cyan);
+            color: #155e75;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tfoot th {
+            background: #f1f5f9;
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           REPORT LINK
+        ===================================================== */
+
+        .report-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0e7490;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .report-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+            .topbar {
+                justify-content: center;
+            }
+
+            .brand {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .primary-nav {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 16px 12px;
+                gap: 15px;
+            }
+
+            .brand {
+                justify-content: flex-start;
+            }
+
+            .brand-logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .brand-text strong {
+                font-size: 19px;
+            }
+
+            .primary-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                gap: 7px;
+            }
+
+            .nav-link {
+                text-align: center;
+                padding: 10px 6px;
+                font-size: 12px;
+                white-space: normal;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .container {
+                margin: 18px auto;
+            }
+        }
+
+        /* =====================================================
+           PRINT CSS
+        ===================================================== */
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .topbar {
+                background: white !important;
+                color: black;
+                padding: 10px 0;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .brand-logo {
+                background: white;
+            }
+
+            .brand-text strong {
+                color: #003A70;
+            }
+
+            .brand-text span {
+                color: #003A70;
+            }
+
+            .brand-text small {
+                color: #555;
+            }
+
+            .primary-nav,
+            #filterForm,
+            #reportMessage,
+            .report-link,
+            .actions {
+                display: none !important;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .table-wrap {
+                overflow: visible;
+            }
+
+            table {
+                min-width: 0;
+                font-size: 10px;
+            }
+
+            th,
+            td {
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- =====================================================
+     SHARED COGNITIVE LEARNING HEADER
+===================================================== -->
+
+<header class="topbar">
+
+    <a href="Admin.html" class="brand" style="text-decoration:none;color:inherit;">
+
+        <img
+            src="Image/logo_CLC-removebg-preview.png"
+            alt="Cognitive Learning Centre Logo"
+            class="brand-logo"
+        >
+
+        <div class="brand-text">
+            <strong>COGNITIVE</strong>
+            <strong><span>LEARNING</span></strong>
+            <small>ADMINISTRATION WORKSPACE</small>
+        </div>
+
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+
+        <a class="nav-link" href="Admin.html">
+            Dashboard
+        </a>
+
+        <a
+            class="nav-link active"
+            href="/"
+            aria-current="page"
+        >
+            New Expense
+        </a>
+
+        <a class="nav-link" href="/report">
+            View Reports
+        </a>
+
+        <a class="nav-link" href="Fee Bill.html">
+            Fee Bill
+        </a>
+
+        <a class="nav-link" href="Fee Bill Report.html">
+            Fee Bill Report
+        </a>
+
+        <a class="nav-link" href="Office.html">
+            Office
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="container" id="main-content">
+
+    <!-- ADD EXPENSE FORM -->
+
+    <section class="card">
+
+        <h2>Add Daily Expense</h2>
+
+        <p class="muted">
+            Enter the expense information below.
+        </p>
+
+        <form id="expenseForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="ExpenseHead">
+                        Expense Head
+                    </label>
+
+                    <input
+                        id="ExpenseHead"
+                        name="ExpenseHead"
+                        list="expenseHeads"
+                        placeholder="Select or enter an expense"
+                    >
+
+                    <datalist id="expenseHeads">
+
+                        <option value="Salary Exp"></option>
+                        <option value="Electric Bill"></option>
+                        <option value="Internet Bill"></option>
+                        <option value="Water Tanker"></option>
+                        <option value="Drinking Water 19 Liter"></option>
+                        <option value="Printer Papers"></option>
+                        <option value="Tisue Boxes"></option>
+                        <option value="Floor Cleaning Liquid"></option>
+                        <option value="Disposable Glasses"></option>
+                        <option value="Tea & Refreshment"></option>
+                        <option value="Petrol for Genarator"></option>
+                        <option value="Air Freshner Sprey"></option>
+                        <option value="Finayial Liquid"></option>
+                        <option value="Dusters"></option>
+                        <option value="Moops"></option>
+                        <option value="Writing Pads"></option>
+
+                    </datalist>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="SPQty">
+                        SPQty / Quantity
+                    </label>
+
+                    <input
+                        id="SPQty"
+                        name="SPQty"
+                        placeholder="Enter the Quantity"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="ExpenseDate">
+                        Expense Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="ExpenseDate"
+                        name="ExpenseDate"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="ExpenseAmount">
+                        Expense Amount *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ExpenseAmount"
+                        name="ExpenseAmount"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+                <div class="field full">
+
+                    <label for="UnListedExtraExpense">
+                        UnListed Extra Expense
+                    </label>
+
+                    <textarea
+                        id="UnListedExtraExpense"
+                        name="UnListedExtraExpense"
+                        rows="3"
+                        placeholder="Unlisted Items"
+                    ></textarea>
+
+                    <small>
+                        If the expense is not listed, enter its name here.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button type="submit" id="saveButton">
+                    Save Expense
+                </button>
+
+                <button type="reset" class="secondary">
+                    Clear Form
+                </button>
+
+            </div>
+
+            <p
+                id="formMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+    </section>
+
+    <!-- RECENT EXPENSES -->
+
+    <section class="card">
+
+        <h2>Recent Expenses</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Expense Head</th>
+                        <th>SPQty</th>
+                        <th>Unlisted Extra Expense</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentExpenses">
+
+                    <tr>
+                        <td colspan="5">
+                            Loading expenses...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a class="report-link" href="/report">
+            View All Expenses →
+        </a>
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     ORIGINAL EXPENSE JAVASCRIPT
+===================================================== -->
+
+<script>
+
+const form = document.getElementById("expenseForm");
+
+const message = document.getElementById("formMessage");
+
+const saveButton = document.getElementById("saveButton");
+
+const recentExpenses = document.getElementById("recentExpenses");
+
+
+/* -------------------- FORMAT DATE -------------------- */
+
+function formatDate(value) {
+
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+    });
+
+}
+
+
+/* -------------------- FORMAT MONEY -------------------- */
+
+function formatMoney(value) {
+
+    return Number(value || 0).toLocaleString("en-PK", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+/* -------------------- TABLE CELL -------------------- */
+
+function addCell(row, value) {
+
+    const td = document.createElement("td");
+
+    td.textContent = value == null ? "" : String(value);
+
+    row.appendChild(td);
+
+}
+
+
+/* -------------------- LOAD RECENT EXPENSES -------------------- */
+
+async function loadRecentExpenses() {
+
+    try {
+
+        const response = await fetch("/api/expenses");
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "Could not load expenses."
+            );
+
+        }
+
+        recentExpenses.replaceChildren();
+
+        if (result.data.length === 0) {
+
+            const row = recentExpenses.insertRow();
+
+            const td = row.insertCell();
+
+            td.colSpan = 5;
+
+            td.textContent = "No expenses found.";
+
+            return;
+
+        }
+
+        result.data.slice(0, 20).forEach(expense => {
+
+            const row = recentExpenses.insertRow();
+
+            addCell(row, formatDate(expense.ExpenseDate));
+
+            addCell(row, expense.ExpenseHead);
+
+            addCell(row, expense.SPQty);
+
+            addCell(row, expense.UnListedExtraExpense);
+
+            addCell(row, formatMoney(expense.ExpenseAmount));
+
+        });
+
+    } catch (error) {
+
+        recentExpenses.replaceChildren();
+
+        const row = recentExpenses.insertRow();
+
+        const td = row.insertCell();
+
+        td.colSpan = 5;
+
+        td.textContent = error.message;
+
+    }
+
+}
+
+
+/* -------------------- SAVE EXPENSE -------------------- */
+
+form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    message.textContent = "";
+
+    message.className = "";
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = "Saving...";
+
+
+    const payload = {
+
+        ExpenseHead: form.elements.ExpenseHead.value.trim(),
+
+        SPQty: form.elements.SPQty.value.trim(),
+
+        ExpenseDate: form.elements.ExpenseDate.value,
+
+        ExpenseAmount: form.elements.ExpenseAmount.value,
+
+        UnListedExtraExpense:
+            form.elements.UnListedExtraExpense.value.trim()
+
+    };
+
+
+    try {
+
+        const response = await fetch("/api/expenses", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(payload)
+
+        });
+
+
+        const result = await response.json();
+
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "Could not save expense."
+            );
+
+        }
+
+
+        message.textContent = result.message;
+
+        message.className = "success-message";
+
+
+        form.reset();
+
+        await loadRecentExpenses();
+
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        message.className = "error-message";
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent = "Save Expense";
+
+    }
+
+});
+
+
+/* -------------------- RESET FORM -------------------- */
+
+form.addEventListener("reset", () => {
+
+    message.textContent = "";
+
+    message.className = "";
+
+});
+
+
+/* -------------------- INITIAL LOAD -------------------- */
+
+loadRecentExpenses();
+
+</script>
+
+</body>
+</html>

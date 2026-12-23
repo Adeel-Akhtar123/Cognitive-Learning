@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cognitive Learning | Expense Reports</title>
+
+    <style>
+
+/* =========================================
+   1. GLOBAL RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #0f172a;
+    --blue: #155e75;
+    --cyan: #0891b2;
+    --light-cyan: #ecfeff;
+    --text: #1e293b;
+    --muted: #64748b;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+/* =========================================
+   2. SHARED COGNITIVE LEARNING HEADER
+========================================= */
+
+.topbar {
+    background: linear-gradient(120deg, #0f172a, #155e75);
+    color: white;
+    padding: 17px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* Institute Branding */
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.site-brand-logo {
+    width: 57px;
+    height: 57px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.site-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.site-brand-text strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.site-brand-text span {
+    color: #fff;
+}
+
+.site-brand-text small {
+    font-size: 10px;
+    color: #cbd5e1;
+    letter-spacing: 1.5px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+/* =========================================
+   3. SHARED NAVIGATION
+========================================= */
+
+.primary-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #0891b2;
+    color: white;
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Skip Navigation */
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 5px;
+    background: white;
+    color: #0f172a;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* =========================================
+   4. MAIN CONTAINER
+========================================= */
+
+.container {
+    width: min(1200px, 94%);
+    margin: 30px auto;
+}
+
+/* =========================================
+   5. CARD DESIGN
+========================================= */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.muted,
+.field small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================
+   6. REPORT HEADER LAYOUT
+
+   The institute branding is now in the
+   shared top navigation.
+
+   Search and date filters use the full
+   available report card width.
+========================================= */
+
+.report-header-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 14px;
+    align-items: start;
+    width: 100%;
+}
+
+/* =========================================
+   7. ITEM SEARCH
+========================================= */
+
+.item-search-box {
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.item-search-box label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.item-search-box input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+
+    padding: 8px 11px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #0f172a;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.item-search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.item-search-box small {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   8. DATE SECTION
+========================================= */
+
+.report-date-section {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* From Date and To Date side by side */
+
+.date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+/* =========================================
+   9. FORM FIELDS
+========================================= */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+input,
+textarea {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 7px;
+
+    padding: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+/* Date inputs */
+
+.date-grid input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #0f172a;
+}
+
+/* Input focus effects */
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.item-search-box input:focus,
+.date-grid input:focus {
+    box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.12);
+}
+
+/* =========================================
+   10. ACTION BUTTONS
+========================================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+button {
+    background: #0891b2;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 11px 15px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.15s ease;
+}
+
+button:hover {
+    background: #0e7490;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Secondary buttons */
+
+button.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+button.secondary:hover {
+    background: #cbd5e1;
+}
+
+/* =========================================
+   11. STATUS MESSAGES
+========================================= */
+
+#formMessage,
+#reportMessage {
+    margin-top: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.report-date-section #reportMessage {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.success-message {
+    color: #15803d;
+}
+
+.error-message {
+    color: #b91c1c;
+}
+
+/* =========================================
+   12. REPORT TABLE WRAPPER
+========================================= */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background: #ecfeff;
+    color: #155e75;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================
+   13. YEAR AND MONTH HEADINGS
+========================================= */
+
+.year-month-row td {
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px;
+}
+
+/* =========================================
+   14. INDIVIDUAL EXPENSE DATE HEADINGS
+========================================= */
+
+.date-heading-row td {
+    background: #cffafe;
+    color: #155e75;
+    font-weight: 700;
+    padding: 11px 12px;
+}
+
+/* =========================================
+   15. GRAND TOTAL
+========================================= */
+
+tfoot th,
+tfoot td {
+    background: #0f172a;
+    color: white;
+    font-weight: 700;
+    padding: 14px 12px;
+    border-bottom: none;
+}
+
+/* =========================================
+   16. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .topbar {
+        justify-content: center;
+    }
+
+    .site-brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .primary-nav {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .topbar {
+        padding: 20px 4%;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .actions {
+        gap: 7px;
+    }
+
+    .actions button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   17. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        align-items: flex-start;
+        padding: 16px 12px;
+        gap: 15px;
+    }
+
+    .site-brand {
+        justify-content: flex-start;
+    }
+
+    .site-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-brand-text strong {
+        font-size: 19px;
+    }
+
+    .primary-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 7px;
+    }
+
+    .nav-link {
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .card {
+        padding: 16px;
+        margin-bottom: 18px;
+        border-radius: 9px;
+    }
+
+    .report-header-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 14px;
+    }
+
+    .item-search-box {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+    }
+
+    .item-search-box input {
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .item-search-box label {
+        font-size: 13px;
+    }
+
+    .item-search-box small {
+        font-size: 11px;
+    }
+
+    .report-date-section {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    .date-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .field label {
+        font-size: 12px;
+    }
+
+    .date-grid input {
+        height: 36px;
+        padding: 5px;
+        font-size: 11px;
+    }
+
+    .report-date-section .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .report-date-section .actions button {
+        width: 100%;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .report-date-section #reportMessage {
+        font-size: 12px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .table-wrap {
+        margin-top: 14px;
+    }
+
+    table {
+        min-width: 650px;
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 9px;
+    }
+
+    .year-month-row td {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   18. EXTRA SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .card {
+        padding: 12px;
+    }
+
+    .site-brand-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .site-brand-text strong {
+        font-size: 17px;
+    }
+
+    .date-grid {
+        gap: 6px;
+    }
+
+    .date-grid input {
+        font-size: 10px;
+        padding: 3px;
+    }
+
+    .nav-link {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   19. PRINT STYLES
+========================================= */
+
+@media print {
+
+    @page {
+        size: auto;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-size: 10px;
+    }
+
+    /* Print the shared institute branding */
+
+    .topbar {
+        background: white !important;
+        color: black;
+        padding: 10px 0;
+        display: flex;
+        justify-content: flex-start;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .site-brand-logo {
+        background: white;
+    }
+
+    .site-brand-text strong {
+        color: #003A70;
+    }
+
+    .site-brand-text span {
+        color: #003A70;
+    }
+
+    .site-brand-text small {
+        color: #555;
+    }
+
+    .primary-nav,
+    #filterForm,
+    #reportMessage,
+    #formMessage {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-radius: 0;
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+
+    .report-header-layout {
+        display: block;
+    }
+
+    .item-search-box {
+        display: none !important;
+    }
+
+    .table-wrap {
+        overflow: visible;
+        margin-top: 10px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        font-size: 9px;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 5px;
+        border: 1px solid #ddd;
+    }
+
+    thead th {
+        background: #ecfeff !important;
+        color: #155e75 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .year-month-row td {
+        background: #e2e8f0 !important;
+        color: black !important;
+        font-weight: 700;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .date-heading-row td {
+        background: #cffafe !important;
+        color: #155e75 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    tfoot th,
+    tfoot td {
+        background: #0f172a !important;
+        color: white !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    tbody tr:hover {
+        background: transparent;
+    }
+
+    button,
+    .actions {
+        display: none !important;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
+<!-- =====================================================
+     SHARED COGNITIVE LEARNING HEADER
+===================================================== -->
+
+<header class="topbar">
+
+    <a href="Admin.html" class="site-brand">
+
+        <img
+            src="Image/logo_CLC-removebg-preview.png"
+            alt="Cognitive Learning Centre Logo"
+            class="site-brand-logo"
+        >
+
+        <div class="site-brand-text">
+            <strong>COGNITIVE</strong>
+            <strong><span>LEARNING</span></strong>
+            <small>ADMINISTRATION WORKSPACE</small>
+        </div>
+
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+
+        <a class="nav-link" href="Admin.html">
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="/">
+            New Expense
+        </a>
+
+        <a
+            class="nav-link active"
+            href="/report"
+            aria-current="page"
+        >
+            View Reports
+        </a>
+
+        <a class="nav-link" href="Fee Bill.html">
+            Fee Bill
+        </a>
+
+        <a class="nav-link" href="Fee Bill Report.html">
+            Fee Bill Report
+        </a>
+
+        <a class="nav-link" href="Office.html">
+            Office
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="container" id="main-content">
+
+    <!-- REPORT FILTER CARD -->
+
+    <section class="card">
+
+        <div class="report-header-layout">
+
+            <!-- ITEM SEARCH -->
+
+            <div class="item-search-box">
+
+                <label for="itemSearch">
+                    Search Specific Item
+                </label>
+
+                <input
+                    type="text"
+                    id="itemSearch"
+                    placeholder="Search item name..."
+                    autocomplete="off"
+                >
+
+                <small>
+                    Search expense records by item name.
+                </small>
+
+            </div>
+
+            <!-- DATE FILTERS AND BUTTONS -->
+
+            <div class="report-date-section">
+
+                <form id="filterForm">
+
+                    <div class="date-grid">
+
+                        <div class="field">
+
+                            <label for="fromDate">
+                                From Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="fromDate"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="toDate">
+                                To Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="toDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Generate Report
+                        </button>
+
+                        <button
+                            type="button"
+                            id="allExpenses"
+                            class="secondary"
+                        >
+                            All Expenses
+                        </button>
+
+                        <button
+                            type="button"
+                            id="printReport"
+                            class="secondary"
+                        >
+                            Print
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="reportMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPENSE REPORT TABLE -->
+
+    <section class="card">
+
+        <h2 id="reportTitle">
+            All Expense Records
+        </h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Sr.</th>
+                        <th>Expense Date</th>
+                        <th>Expense Head</th>
+                        <th>SPQty</th>
+                        <th>Unlisted Extra Expense</th>
+                        <th>Amount</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportBody">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading expenses...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+                        <th colspan="5">
+                            Grand Total
+                        </th>
+
+                        <th id="tableTotal">
+                            0.00
+                        </th>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     EXPENSE REPORT JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ==============================
+    // 1. GET HTML ELEMENTS
+    // ==============================
+
+    const filterForm = document.getElementById("filterForm");
+
+    const fromDate = document.getElementById("fromDate");
+
+    const toDate = document.getElementById("toDate");
+
+    const itemSearch = document.getElementById("itemSearch");
+
+    const reportBody = document.getElementById("reportBody");
+
+    const reportMessage = document.getElementById("reportMessage");
+
+    const tableTotal = document.getElementById("tableTotal");
+
+    const reportTitle = document.getElementById("reportTitle");
+
+    const allExpensesButton =
+        document.getElementById("allExpenses");
+
+    const printReportButton =
+        document.getElementById("printReport");
+
+
+    // Stores the expenses currently loaded from the backend.
+
+    let allRecords = [];
+
+
+    // ==============================
+    // 2. FORMAT AMOUNTS
+    // ==============================
+
+    function money(value) {
+
+        const amount = Number(value || 0);
+
+        return amount.toLocaleString("en-PK", {
+
+            minimumFractionDigits: 2,
+
+            maximumFractionDigits: 2
+
+        });
+
+    }
+
+
+    // ==============================
+    // 3. HANDLE DATES SAFELY
+    // ==============================
+
+    function getDateParts(value) {
+
+        if (!value) return null;
+
+        // Handles MySQL DATE and DATETIME strings:
+        // 2026-10-14
+        // 2026-10-14 10:30:00
+        // 2026-10-14T10:30:00.000Z
+
+        const match = String(value).match(
+            /^(\d{4})-(\d{2})-(\d{2})/
+        );
+
+        if (match) {
+
+            const year = Number(match[1]);
+
+            const month = Number(match[2]);
+
+            const day = Number(match[3]);
+
+            const date = new Date(year, month - 1, day);
+
+            // Reject invalid dates.
+
+            if (
+                date.getFullYear() !== year ||
+                date.getMonth() !== month - 1 ||
+                date.getDate() !== day
+            ) {
+                return null;
+            }
+
+            return {
+
+                year,
+
+                month,
+
+                day,
+
+                key:
+                    `${year}-` +
+                    `${String(month).padStart(2, "0")}-` +
+                    `${String(day).padStart(2, "0")}`,
+
+                date
+
+            };
+
+        }
+
+
+        // Fallback for other date formats.
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return null;
+        }
+
+        const year = date.getFullYear();
+
+        const month = date.getMonth() + 1;
+
+        const day = date.getDate();
+
+        return {
+
+            year,
+
+            month,
+
+            day,
+
+            key:
+                `${year}-` +
+                `${String(month).padStart(2, "0")}-` +
+                `${String(day).padStart(2, "0")}`,
+
+            date: new Date(year, month - 1, day)
+
+        };
+
+    }
+
+
+    // ==============================
+    // 4. DISPLAY DATES
+    // ==============================
+
+    function displayDate(value) {
+
+        const parts = getDateParts(value);
+
+        if (!parts) {
+
+            return value ? String(value) : "No date";
+
+        }
+
+        return parts.date.toLocaleDateString("en-GB", {
+
+            day: "2-digit",
+
+            month: "long",
+
+            year: "numeric"
+
+        });
+
+    }
+
+
+    function monthName(month) {
+
+        return new Date(2000, month - 1, 1)
+
+            .toLocaleDateString("en-GB", {
+
+                month: "long"
+
+            });
+
+    }
+
+
+    // ==============================
+    // 5. CREATE TABLE CELLS
+    // ==============================
+
+    function addCell(row, value, colspan = 1) {
+
+        const cell = row.insertCell();
+
+        if (colspan > 1) {
+
+            cell.colSpan = colspan;
+
+        }
+
+        cell.textContent =
+            value === null || value === undefined
+                ? ""
+                : String(value);
+
+        return cell;
+
+    }
+
+
+    // Create a year/month or date heading.
+
+    function addHeading(text, className) {
+
+        const row = reportBody.insertRow();
+
+        row.className = className;
+
+        addCell(row, text, 6);
+
+    }
+
+
+    // Add one expense record.
+
+    function addExpenseRow(expense, index) {
+
+        const row = reportBody.insertRow();
+
+        addCell(row, index);
+
+        addCell(row, displayDate(expense.ExpenseDate));
+
+        addCell(row, expense.ExpenseHead);
+
+        addCell(row, expense.SPQty);
+
+        addCell(row, expense.UnListedExtraExpense);
+
+        addCell(row, money(expense.ExpenseAmount));
+
+    }
+
+
+    // ==============================
+    // 6. FILTER BY DATE AND ITEM
+    // ==============================
+
+    function getFilteredRecords() {
+
+        const from = fromDate.value;
+
+        const to = toDate.value;
+
+        const searchText = itemSearch.value
+            .trim()
+            .toLowerCase();
+
+        return allRecords
+
+            .map((expense, originalIndex) => ({
+
+                expense,
+
+                originalIndex,
+
+                parts: getDateParts(expense.ExpenseDate)
+
+            }))
+
+            .filter(record => {
+
+                const expense = record.expense;
+
+                const parts = record.parts;
+
+
+                // Exclude records without a valid expense date.
+
+                if (!parts) return false;
+
+
+                // Inclusive date filtering.
+
+                // Example: 1 October to 10 October
+                // includes both dates.
+
+                if (from && parts.key < from) return false;
+
+                if (to && parts.key > to) return false;
+
+
+                // Search main expense name and unlisted item name.
+
+                const itemName = String(
+                    expense.ExpenseHead || ""
+                ).toLowerCase();
+
+                const extraExpense = String(
+                    expense.UnListedExtraExpense || ""
+                ).toLowerCase();
+
+
+                if (
+                    searchText &&
+                    !itemName.includes(searchText) &&
+                    !extraExpense.includes(searchText)
+                ) {
+
+                    return false;
+
+                }
+
+                return true;
+
+            })
+
+            .sort((a, b) => {
+
+                return (
+
+                    a.parts.key.localeCompare(b.parts.key) ||
+
+                    a.originalIndex - b.originalIndex
+
+                );
+
+            });
+
+    }
+
+
+    // ==============================
+    // 7. DISPLAY GROUPED REPORT
+    // ==============================
+
+    function displayRecords() {
+
+        const sortedRecords = getFilteredRecords();
+
+        reportBody.replaceChildren();
+
+        let grand = 0;
+
+        let recordNumber = 0;
+
+        let currentYearMonth = "";
+
+        let currentDate = "";
+
+
+        if (sortedRecords.length === 0) {
+
+            const row = reportBody.insertRow();
+
+            const cell = row.insertCell();
+
+            cell.colSpan = 6;
+
+            cell.textContent =
+                "No expenses found for the selected dates or search.";
+
+        }
+
+
+        sortedRecords.forEach(record => {
+
+            const expense = record.expense;
+
+            const parts = record.parts;
+
+            const yearMonth =
+                `${parts.year}-${String(parts.month).padStart(2, "0")}`;
+
+            const dateKey = parts.key;
+
+
+            // Display a heading whenever the year/month changes.
+
+            if (yearMonth !== currentYearMonth) {
+
+                currentYearMonth = yearMonth;
+
+                currentDate = "";
+
+                addHeading(
+
+                    `${parts.year} — ${monthName(parts.month)}`,
+
+                    "year-month-row"
+
+                );
+
+            }
+
+
+            // Display a heading whenever the expense date changes.
+
+            if (dateKey !== currentDate) {
+
+                currentDate = dateKey;
+
+                addHeading(
+
+                    displayDate(expense.ExpenseDate),
+
+                    "date-heading-row"
+
+                );
+
+            }
+
+
+            recordNumber++;
+
+            addExpenseRow(expense, recordNumber);
+
+            grand += Number(expense.ExpenseAmount || 0);
+
+        });
+
+
+        // The only total shown is the Grand Total in the table footer.
+
+        tableTotal.textContent = money(grand);
+
+
+        const from = fromDate.value;
+
+        const to = toDate.value;
+
+        const searchText = itemSearch.value.trim();
+
+
+        if (from && to) {
+
+            reportTitle.textContent =
+                `Expenses: ${displayDate(from)} to ${displayDate(to)}`;
+
+        } else if (from) {
+
+            reportTitle.textContent =
+                `Expenses From ${displayDate(from)}`;
+
+        } else if (to) {
+
+            reportTitle.textContent =
+                `Expenses Until ${displayDate(to)}`;
+
+        } else {
+
+            reportTitle.textContent =
+                "Expenses Grouped by Year, Month and Date";
+
+        }
+
+
+        if (searchText) {
+
+            reportTitle.textContent += ` | Item: ${searchText}`;
+
+        }
+
+    }
+
+
+    // ==============================
+    // 8. CONNECT TO YOUR BACKEND
+    // ==============================
+
+    async function generateReport(from = "", to = "") {
+
+        if (from && to && from > to) {
+
+            reportMessage.textContent =
+                "From Date cannot be later than To Date.";
+
+            reportMessage.className = "error-message";
+
+            return;
+
+        }
+
+
+        reportMessage.textContent = "Loading report...";
+
+        reportMessage.className = "";
+
+
+        try {
+
+            const params = new URLSearchParams();
+
+
+            if (from) {
+
+                params.set("from", from);
+
+            }
+
+            if (to) {
+
+                params.set("to", to);
+
+            }
+
+
+            const query = params.toString();
+
+
+            // Keep the existing backend endpoint.
+
+            const url = query
+
+                ? `/api/expenses?${query}`
+
+                : "/api/expenses";
+
+
+            const response = await fetch(url);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    `Server error: ${response.status}`
+                );
+
+            }
+
+
+            const result = await response.json();
+
+
+            if (
+                !result.success ||
+                !Array.isArray(result.data)
+            ) {
+
+                throw new Error(
+                    result.message || "Invalid report data."
+                );
+
+            }
+
+
+            // Keep all records returned by the backend.
+            // Date and item filtering is applied in displayRecords().
+
+            allRecords = result.data;
+
+
+            displayRecords();
+
+
+            reportMessage.textContent =
+                "Report generated successfully.";
+
+            reportMessage.className = "success-message";
+
+
+        } catch (error) {
+
+            console.error("Report error:", error);
+
+
+            reportMessage.textContent =
+                error.message || "Unable to load expenses.";
+
+            reportMessage.className = "error-message";
+
+
+            // Reset report display when the request fails.
+
+            allRecords = [];
+
+            displayRecords();
+
+        }
+
+    }
+
+
+    // ==============================
+    // 9. GENERATE REPORT BUTTON
+    // ==============================
+
+    filterForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        generateReport(
+
+            fromDate.value,
+
+            toDate.value
+
+        );
+
+    });
+
+
+    // ==============================
+    // 10. LIVE ITEM SEARCH
+    // ==============================
+
+    itemSearch.addEventListener("input", () => {
+
+        displayRecords();
+
+    });
+
+
+    // ==============================
+    // 11. SHOW ALL EXPENSES
+    // ==============================
+
+    allExpensesButton.addEventListener("click", () => {
+
+        fromDate.value = "";
+
+        toDate.value = "";
+
+        itemSearch.value = "";
+
+        generateReport();
+
+    });
+
+
+    // ==============================
+    // 12. PRINT REPORT
+    // ==============================
+
+    printReportButton.addEventListener("click", () => {
+
+        window.print();
+
+    });
+
+
+    // ==============================
+    // 13. LOAD REPORT ON PAGE OPEN
+    // ==============================
+
+    generateReport();
+
+});
+
+</script>
+
+</body>
+</html>
