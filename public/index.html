@@ -1839,18 +1839,19 @@ input:focus-visible{
 <!-- ================= JAVASCRIPT ================= -->
 
 <script>
-
 "use strict";
 
 /* =========================================================
    COGNITIVE LEARNING
    COMPLETE HOMEPAGE JAVASCRIPT
 
-   TWO TEACHER ACCOUNTS
-   HOMEPAGE -> TEACHER PORTAL CONNECTION
+   TEACHER LOGIN + ADMIN LOGIN
+   HOMEPAGE -> TEACHER PORTAL
+   HOMEPAGE -> ADMIN DASHBOARD
 
-   LOGIN: LOCALSTORAGE
-   BACKEND: HEALTH CHECK
+   TEACHER SESSION: LOCALSTORAGE
+   ADMIN SESSION: SESSIONSTORAGE
+   BACKEND: VERCEL HEALTH CHECK
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -1876,7 +1877,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       2. TEACHER ACCOUNTS
+       2. ADMINISTRATOR ACCOUNT
+
+       CHANGE THE PASSWORD BEFORE DEPLOYMENT.
+    ===================================================== */
+
+    const ADMIN_ACCOUNT = {
+        name: "CLC Administrator",
+        email: "admin@cognitive-learning.com",
+        password: "CHANGE_THIS_ADMIN_PASSWORD",
+        role: "admin"
+    };
+
+
+    /* =====================================================
+       3. TEACHER ACCOUNTS
     ===================================================== */
 
     const TEACHER_ACCOUNTS = {
@@ -1928,7 +1943,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       3. ELEMENTS
+       4. PAGE ELEMENTS
     ===================================================== */
 
     const menuBtn = document.getElementById("menuBtn");
@@ -1953,7 +1968,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       4. DEMO CREDENTIALS
+       5. DEMO TEACHER CREDENTIALS
     ===================================================== */
 
     if (demoEmail) {
@@ -1970,15 +1985,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       5. MOBILE NAVIGATION
+       6. MOBILE NAVIGATION
     ===================================================== */
 
     function openMobileMenu() {
+
         if (!mobileMenu || !menuBtn) return;
 
         mobileMenu.classList.add("open");
 
         menuBtn.setAttribute("aria-expanded", "true");
+
         menuBtn.setAttribute(
             "aria-label",
             "Close navigation menu"
@@ -1987,12 +2004,15 @@ document.addEventListener("DOMContentLoaded", function () {
         menuBtn.innerHTML = "&times;";
     }
 
+
     function closeMobileMenu() {
+
         if (!mobileMenu || !menuBtn) return;
 
         mobileMenu.classList.remove("open");
 
         menuBtn.setAttribute("aria-expanded", "false");
+
         menuBtn.setAttribute(
             "aria-label",
             "Open navigation menu"
@@ -2001,21 +2021,29 @@ document.addEventListener("DOMContentLoaded", function () {
         menuBtn.innerHTML = "☰";
     }
 
+
     if (menuBtn && mobileMenu) {
 
         menuBtn.addEventListener("click", function () {
+
             if (mobileMenu.classList.contains("open")) {
                 closeMobileMenu();
             } else {
                 openMobileMenu();
             }
+
         });
+
 
         mobileMenu.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", closeMobileMenu);
+
         });
 
+
         document.addEventListener("click", function (event) {
+
             if (
                 mobileMenu.classList.contains("open") &&
                 !mobileMenu.contains(event.target) &&
@@ -2023,26 +2051,33 @@ document.addEventListener("DOMContentLoaded", function () {
             ) {
                 closeMobileMenu();
             }
+
         });
 
+
         window.addEventListener("resize", function () {
+
             if (window.innerWidth > 768) {
                 closeMobileMenu();
             }
+
         });
+
     }
 
 
     /* =====================================================
-       6. LOGIN POPUP
+       7. LOGIN POPUP
     ===================================================== */
 
     function openLogin() {
+
         if (!loginOverlay) return;
 
         closeMobileMenu();
 
         loginOverlay.classList.add("active");
+
         document.body.style.overflow = "hidden";
 
         if (loginMessage) {
@@ -2053,49 +2088,65 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(() => {
             loginEmail?.focus();
         }, 200);
+
     }
 
+
     function closeLogin() {
+
         if (!loginOverlay) return;
 
         loginOverlay.classList.remove("active");
+
         document.body.style.overflow = "";
+
     }
 
+
     openLoginBtn?.addEventListener("click", openLogin);
+
     loginClose?.addEventListener("click", closeLogin);
 
+
     if (loginOverlay) {
+
         loginOverlay.addEventListener("click", function (event) {
+
             if (event.target === loginOverlay) {
                 closeLogin();
             }
+
         });
+
     }
 
 
     /* =====================================================
-       7. ESCAPE KEY
+       8. ESCAPE KEY
     ===================================================== */
 
     document.addEventListener("keydown", function (event) {
+
         if (event.key === "Escape") {
             closeLogin();
             closeMobileMenu();
         }
+
     });
 
 
     /* =====================================================
-       8. PASSWORD VISIBILITY
+       9. PASSWORD VISIBILITY
     ===================================================== */
 
     function togglePassword() {
+
         if (!loginPassword || !passwordToggle) return;
 
         const icon = passwordToggle.querySelector("i");
 
         if (loginPassword.type === "password") {
+
             loginPassword.type = "text";
 
             passwordToggle.setAttribute(
@@ -2107,6 +2158,7 @@ document.addEventListener("DOMContentLoaded", function () {
             icon?.classList.add("fa-eye-slash");
 
         } else {
+
             loginPassword.type = "password";
 
             passwordToggle.setAttribute(
@@ -2116,8 +2168,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             icon?.classList.remove("fa-eye-slash");
             icon?.classList.add("fa-eye");
+
         }
+
     }
+
 
     passwordToggle?.addEventListener(
         "click",
@@ -2126,9 +2181,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       9. SAVE TEACHER SESSION
+       10. SAVE TEACHER SESSION
 
-       The portal reads the same CLC_USER_SESSION key.
+       Teacher Portal reads CLC_USER_SESSION
+       from LOCALSTORAGE.
     ===================================================== */
 
     function saveTeacherSession(teacher) {
@@ -2150,7 +2206,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 JSON.stringify(session)
             );
 
-            // Backward compatibility.
             localStorage.setItem(
                 "teacherLoggedIn",
                 "true"
@@ -2161,7 +2216,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 email
             );
 
-            // Save this teacher's individual page configuration.
             localStorage.setItem(
                 "CLC_ACTIVE_TEACHER_PAGES",
                 JSON.stringify(teacher.portalPages)
@@ -2172,31 +2226,80 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
 
             console.error(
-                "CLC session storage error:",
+                "CLC teacher session storage error:",
                 error
             );
 
             return false;
+
         }
+
     }
 
 
     /* =====================================================
-       10. RESET LOGIN BUTTON
+       11. SAVE ADMIN SESSION
+
+       Admin Dashboard reads CLC_USER_SESSION
+       from SESSIONSTORAGE.
+
+       This matches the dashboard's session protection.
+    ===================================================== */
+
+    function saveAdminSession() {
+
+        const adminSession = {
+            name: ADMIN_ACCOUNT.name,
+            email: ADMIN_ACCOUNT.email.toLowerCase(),
+            role: "admin",
+            loginTime: new Date().toISOString()
+        };
+
+        try {
+
+            sessionStorage.setItem(
+                CLC_CONFIG.sessionKey,
+                JSON.stringify(adminSession)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error(
+                "CLC admin session storage error:",
+                error
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       12. RESET LOGIN BUTTON
     ===================================================== */
 
     function resetLoginButton(button) {
+
         if (!button) return;
 
         button.disabled = false;
 
         button.innerHTML =
             '<i class="fas fa-sign-in-alt"></i> Login to Teacher Portal';
+
     }
 
 
     /* =====================================================
-       11. TEACHER LOGIN
+       13. ADMINISTRATOR + TEACHER LOGIN
+
+       ONE LOGIN FORM:
+       ADMIN EMAIL    -> ADMIN DASHBOARD
+       TEACHER EMAIL  -> PERSONAL TEACHER PORTAL
     ===================================================== */
 
     if (loginForm) {
@@ -2213,11 +2316,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+
             const enteredEmail =
                 loginEmail.value.trim().toLowerCase();
 
             const enteredPassword =
                 loginPassword.value;
+
 
             if (!enteredEmail || !enteredPassword) {
 
@@ -2227,21 +2332,96 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Please enter your email and password.";
 
                 return;
+
             }
+
 
             const submitButton =
                 loginForm.querySelector(".login-submit");
 
+
             if (submitButton?.disabled) return;
 
+
             if (submitButton) {
+
                 submitButton.disabled = true;
 
                 submitButton.innerHTML =
                     '<i class="fas fa-spinner fa-spin"></i> Please wait...';
+
             }
 
+
+            /* =============================================
+               13A. ADMINISTRATOR LOGIN
+            ============================================= */
+
+            if (
+                enteredEmail ===
+                ADMIN_ACCOUNT.email.toLowerCase()
+            ) {
+
+                if (enteredPassword !== ADMIN_ACCOUNT.password) {
+
+                    loginMessage.style.color = "#dc2626";
+
+                    loginMessage.textContent =
+                        "Invalid administrator password.";
+
+                    loginPassword.value = "";
+                    loginPassword.focus();
+
+                    resetLoginButton(submitButton);
+
+                    return;
+
+                }
+
+
+                const savedAdmin = saveAdminSession();
+
+
+                if (!savedAdmin) {
+
+                    loginMessage.style.color = "#dc2626";
+
+                    loginMessage.textContent =
+                        "Unable to create administrator session. Check browser storage.";
+
+                    resetLoginButton(submitButton);
+
+                    return;
+
+                }
+
+
+                loginMessage.style.color = "#16a34a";
+
+                loginMessage.textContent =
+                    "Administrator login successful. Opening Admin Dashboard...";
+
+
+                setTimeout(function () {
+
+                    window.location.assign(
+                        CLC_CONFIG.adminDashboard
+                    );
+
+                }, 700);
+
+
+                return;
+
+            }
+
+
+            /* =============================================
+               13B. TEACHER LOGIN
+            ============================================= */
+
             const teacher = TEACHER_ACCOUNTS[enteredEmail];
+
 
             if (
                 !teacher ||
@@ -2259,9 +2439,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 resetLoginButton(submitButton);
 
                 return;
+
             }
 
+
             const saved = saveTeacherSession(teacher);
+
 
             if (!saved) {
 
@@ -2273,55 +2456,65 @@ document.addEventListener("DOMContentLoaded", function () {
                 resetLoginButton(submitButton);
 
                 return;
+
             }
+
 
             loginMessage.style.color = "#16a34a";
 
             loginMessage.textContent =
                 `Welcome ${teacher.name}! Opening your personal Teacher Portal...`;
 
-            // Construct the portal URL relative to the homepage.
+
             const portalURL = new URL(
                 CLC_CONFIG.teacherPortal,
                 window.location.href
             );
+
 
             portalURL.searchParams.set(
                 "teacherEmail",
                 teacher.email.toLowerCase()
             );
 
-            // The portal also reads the saved session.
+
             setTimeout(function () {
+
                 window.location.assign(portalURL.href);
+
             }, 700);
 
         });
+
     }
 
 
     /* =====================================================
-       12. STUDENT REGISTRATION
+       14. STUDENT REGISTRATION
     ===================================================== */
 
     studentSignup?.addEventListener("click", function () {
+
         window.location.href =
             CLC_CONFIG.studentRegistration;
+
     });
 
 
     /* =====================================================
-       13. TEACHER REGISTRATION
+       15. TEACHER REGISTRATION
     ===================================================== */
 
     teacherSignup?.addEventListener("click", function () {
+
         window.location.href =
             CLC_CONFIG.teacherRegistration;
+
     });
 
 
     /* =====================================================
-       14. PRICING / ENROLLMENT BUTTONS
+       16. PRICING / ENROLLMENT BUTTONS
     ===================================================== */
 
     document.querySelectorAll(
@@ -2344,11 +2537,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 CLC_CONFIG.studentRegistration;
 
         });
+
     });
 
 
     /* =====================================================
-       15. COURSE FREE DEMO BUTTONS
+       17. COURSE FREE DEMO BUTTONS
     ===================================================== */
 
     document.querySelectorAll(
@@ -2369,16 +2563,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? courseTitle.textContent.trim()
                 : "Short Course";
 
+
             const message =
                 "Hello Cognitive Learning! I would like to book a free demo for the " +
                 courseName +
                 " course.";
+
 
             const whatsappURL =
                 "https://wa.me/" +
                 CLC_CONFIG.whatsappNumber +
                 "?text=" +
                 encodeURIComponent(message);
+
 
             window.open(
                 whatsappURL,
@@ -2387,11 +2584,12 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         });
+
     });
 
 
     /* =====================================================
-       16. CARD ANIMATIONS
+       18. CARD ANIMATIONS
     ===================================================== */
 
     function animateCards(selector, delay = 150) {
@@ -2400,24 +2598,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!cards.length) return;
 
+
         const reducedMotion =
             window.matchMedia &&
             window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches;
 
+
         if (
             reducedMotion ||
             !("IntersectionObserver" in window)
         ) {
+
             cards.forEach(card => {
                 card.classList.add("show");
             });
 
             return;
+
         }
 
+
         const observer = new IntersectionObserver(
+
             function (entries, currentObserver) {
 
                 entries.forEach(entry => {
@@ -2429,40 +2633,52 @@ document.addEventListener("DOMContentLoaded", function () {
                     const index =
                         Array.from(cards).indexOf(card);
 
+
                     setTimeout(() => {
+
                         card.classList.add("show");
+
                     }, index * delay);
+
 
                     currentObserver.unobserve(card);
 
                 });
+
             },
+
             {
                 threshold: 0.12
             }
+
         );
+
 
         cards.forEach(card => {
             observer.observe(card);
         });
+
     }
 
 
     /* =====================================================
-       17. INITIALIZE CARD ANIMATIONS
+       19. INITIALIZE CARD ANIMATIONS
     ===================================================== */
 
     animateCards(".why-us-card", 180);
+
     animateCards(".tuition-card", 180);
+
     animateCards(".pricing-cards .card", 180);
 
 
     /* =====================================================
-       18. HERO VIDEO
+       20. HERO VIDEO
     ===================================================== */
 
     const heroVideo =
         document.querySelector(".hero-video");
+
 
     if (heroVideo) {
 
@@ -2470,46 +2686,57 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const playVideo = heroVideo.play();
 
+
         if (playVideo !== undefined) {
 
             playVideo.catch(error => {
+
                 console.log(
                     "Hero video autoplay was blocked:",
                     error.message
                 );
+
             });
+
         }
+
     }
 
 
     /* =====================================================
-       19. BACKEND HEALTH CHECK
+       21. BACKEND HEALTH CHECK
 
-       Preserves your existing API connection.
+       Preserves your existing Vercel backend connection.
+
        This checks backend availability only.
-       It does not authenticate the teacher.
+       It does not authenticate teachers or administrators.
     ===================================================== */
 
     fetch(
         CLC_CONFIG.backendURL + "/api/health",
         {
             method: "GET",
+
             headers: {
                 "Accept": "application/json"
             }
         }
     )
+
     .then(response => {
 
         if (!response.ok) {
+
             throw new Error(
                 "Backend HTTP status: " + response.status
             );
+
         }
 
         return response.json();
 
     })
+
     .then(data => {
 
         console.log(
@@ -2518,11 +2745,12 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
     })
+
     .catch(error => {
 
         console.warn(
             "CLC backend health check unavailable. " +
-            "Local teacher login remains independent.",
+            "Local login remains independent.",
             error.message
         );
 
@@ -2530,32 +2758,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       20. INITIAL PAGE STATE
+       22. INITIAL PAGE STATE
     ===================================================== */
 
     closeMobileMenu();
 
+
     console.log(
         "Cognitive Learning Homepage JavaScript Loaded."
     );
+
 
     console.log(
         "Teacher Accounts:",
         Object.keys(TEACHER_ACCOUNTS)
     );
 
+
+    console.log(
+        "Administrator Account:",
+        ADMIN_ACCOUNT.email
+    );
+
+
     console.log(
         "Teacher Portal:",
         CLC_CONFIG.teacherPortal
     );
 
+
+    console.log(
+        "Admin Dashboard:",
+        CLC_CONFIG.adminDashboard
+    );
+
+
     console.log(
         "Teacher Authentication: LOCAL STORAGE"
     );
 
+
+    console.log(
+        "Administrator Authentication: SESSION STORAGE"
+    );
+
+
     console.log(
         "Backend Health Check: ENABLED"
     );
+
 
     console.log(
         "Teacher Portal Pages: 6 per teacher"
@@ -2565,7 +2816,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /* =========================================================
-   21. GLOBAL OPEN LOGIN
+   23. GLOBAL OPEN LOGIN
 ========================================================= */
 
 window.openLogin = function () {
@@ -2575,21 +2826,26 @@ window.openLogin = function () {
 
     if (!overlay) return;
 
+
     overlay.classList.add("active");
 
     document.body.style.overflow = "hidden";
 
+
     const message =
         document.getElementById("loginMessage");
 
+
     if (message) {
         message.textContent = "";
+        message.style.color = "";
     }
+
 };
 
 
 /* =========================================================
-   22. GLOBAL CLOSE LOGIN
+   24. GLOBAL CLOSE LOGIN
 ========================================================= */
 
 window.closeLogin = function () {
@@ -2599,14 +2855,16 @@ window.closeLogin = function () {
 
     if (!overlay) return;
 
+
     overlay.classList.remove("active");
 
     document.body.style.overflow = "";
+
 };
 
 
 /* =========================================================
-   23. GLOBAL PASSWORD TOGGLE
+   25. GLOBAL PASSWORD TOGGLE
 ========================================================= */
 
 window.togglePassword = function () {
@@ -2617,10 +2875,13 @@ window.togglePassword = function () {
     const toggleButton =
         document.getElementById("passwordToggle");
 
+
     if (!passwordInput || !toggleButton) return;
+
 
     const icon =
         toggleButton.querySelector("i");
+
 
     if (passwordInput.type === "password") {
 
@@ -2632,6 +2893,7 @@ window.togglePassword = function () {
         );
 
         icon?.classList.remove("fa-eye");
+
         icon?.classList.add("fa-eye-slash");
 
     } else {
@@ -2644,34 +2906,38 @@ window.togglePassword = function () {
         );
 
         icon?.classList.remove("fa-eye-slash");
+
         icon?.classList.add("fa-eye");
 
     }
+
 };
 
 
-/* =====================================================
-   24. GLOBAL SUBSCRIBE FUNCTION
-===================================================== */
+/* =========================================================
+   26. GLOBAL SUBSCRIBE FUNCTION
+========================================================= */
 
 window.subscribe = function (planName) {
 
     if (!planName) return;
+
 
     localStorage.setItem(
         "selectedPlan",
         planName
     );
 
+
     window.location.href =
         "./Student Registration form.html";
+
 };
 
 
 /* =========================================================
    END OF CLC HOMEPAGE JAVASCRIPT
 ========================================================= */
-
 </script>
 
 </body>
