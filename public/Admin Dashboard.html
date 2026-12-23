@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#062B55">
-<title>Cognitive Learning | Admin Portal</title>
+<title>Cognitive Learning | Administration Portal</title>
 
 <style>
 :root{
@@ -231,6 +231,74 @@ tbody tr:hover{background:#F8FBFE}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ==========================================================
+   SCREENSHOT-INSPIRED CLC DASHBOARD THEME
+   Keeps the original portal content and JavaScript intact.
+========================================================== */
+:root{
+ --navy:#062b55;--navy2:#031d3a;--blue:#0864ad;--cyan:#18b6cb;
+ --bg:#f0f5fb;--white:#fff;--text:#18334f;--muted:#8291a5;
+ --border:#e3ebf4;--green:#17a66a;--red:#e34d59;--orange:#e99a32;
+ --purple:#8060d5;--shadow:0 3px 12px rgba(0,40,80,.07);--radius:10px;
+}
+body{background:#f0f5fb;color:#18334f;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.sidebar{
+ width:218px;padding:14px 11px;
+ background:linear-gradient(180deg,#062b55 0%,#031d3a 100%);
+ box-shadow:3px 0 16px rgba(0,28,57,.08)
+}
+.main{margin-left:218px;width:calc(100% - 218px);padding:12px 16px;gap:11px}
+.brand{padding:5px 7px 16px}
+.brand-logo{width:45px;height:45px}
+.nav-label{padding:16px 10px 7px;color:#91b4d1}
+.nav-link{padding:9px 10px;margin:2px 0;border-radius:7px;font-size:10px}
+.nav-link:hover,.nav-link.active{background:#0878bd}
+.nav-link.active{box-shadow:inset 3px 0 #18b6cb}
+.topbar{min-height:50px;padding:8px 13px;border-radius:9px;background:#fff}
+.topbar h1{font-size:15px}
+.breadcrumb{font-size:9px}
+.search-wrap input{border-radius:7px;background:#f9fbfe}
+.welcome{
+ min-height:137px;padding:18px 22px;border-radius:11px;
+ background:linear-gradient(105deg,#062b55 0%,#075b9c 58%,#159cb9 100%);
+ box-shadow:0 4px 14px rgba(0,40,80,.10)
+}
+.welcome h2{font-size:22px}
+.welcome p{font-size:10px;max-width:650px}
+.welcome-tag{background:#ffffff20;border-color:#ffffff42}
+.section-heading h2{font-size:13px}
+.stats{gap:9px}
+.stat-card{
+ padding:11px;border-radius:9px;background:#fff;
+ border:1px solid #e3ebf4;box-shadow:0 3px 12px rgba(0,40,80,.06)
+}
+.stat-card:hover{transform:translateY(-2px)}
+.stat-label{font-size:9px}
+.stat-value{font-size:22px}
+.grid-2,.grid-3{gap:10px}
+.panel{padding:12px;border-radius:9px;box-shadow:0 3px 12px rgba(0,40,80,.06)}
+.panel-head h3{font-size:11px}
+.quick-grid{gap:8px}
+.quick-link{border-radius:8px;padding:9px;background:#fbfdff}
+.quick-link:hover{background:#f1faff;border-color:#9bdde6}
+.quick-icon{border-radius:8px}
+th{background:#f1f6fc;color:#60758d}
+td{padding:9px 8px}
+.field{border-radius:7px}
+.btn{border-radius:7px}
+.btn-primary{background:#0864ad}
+.btn-primary:hover{background:#062b55}
+.footer{padding-top:9px}
+@media(max-width:1100px){
+ .sidebar{width:205px}
+ .main{margin-left:205px;width:calc(100% - 205px)}
+}
+@media(max-width:750px){
+ .sidebar{width:260px}
+ .main{width:100%;margin-left:0;padding:9px}
+}
+
 </style>
 </head>
 
